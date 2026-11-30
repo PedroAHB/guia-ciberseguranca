@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas DevSecOps para automatizar SAST, segurança de contêineres e análise de infraestrutura como código."
+description: "Ferramentas para encontrar problemas de segurança em código, contêineres e infraestrutura: para que servem e quando usar cada uma."
 ---
 
 # 11. DevSecOps e Automação de Segurança
 
-Esta seção final rompe com o paradigma reativo do *pentest* tradicional (auditoria pontual sobre um sistema já implantado) para adotar uma postura preventiva e contínua. O foco recai sobre ferramentas operáveis via CLI, projetadas para integração nativa em *pipelines* de Integração e Entrega Contínuas (CI/CD), permitindo a detecção automatizada de vulnerabilidades em artefatos de *software*, imagens de contêiner e definições de Infraestrutura como Código (IaC) antes que atinjam o ambiente de produção.
+Reúne ferramentas que encontram problemas de segurança em código, contêineres e infraestrutura antes da publicação. São usadas por equipes de desenvolvimento e operação, no terminal ou em *pipelines* de CI/CD. Trivy analisa imagens, dependências e configurações, Checkov se concentra em infraestrutura como código e Semgrep analisa o código-fonte.
 
 !!! tip "Use códigos de saída como *quality gates*"
     Configure as ferramentas para retornar um código diferente de zero quando os critérios de risco forem violados. Dessa forma, o próprio sistema de CI bloqueia a promoção do artefato sem depender de análise manual.

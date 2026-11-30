@@ -1,10 +1,10 @@
 ---
-description: "Técnicas e ferramentas de pós-exploração, enumeração local e escalonamento de privilégios."
+description: "Ferramentas para revisar permissões, credenciais e privilégios em Linux, Windows e Active Directory: para que servem e quando usar cada uma."
 ---
 
 # 6. Pós-Exploração e Escalonamento de Privilégios
 
-Uma vez estabelecido o acesso inicial, geralmente restrito a um usuário de baixo privilégio, esta fase concentra-se na enumeração exaustiva do sistema comprometido para identificar vetores de escalonamento (*misconfigurations*, falhas de *kernel*, credenciais em cache) e no *bypass* de mecanismos de controle de acesso, com o objetivo final de obter privilégios administrativos (root/SYSTEM) e mapear a estrutura de confiança do domínio.
+Reúne ferramentas que mostram como permissões, configurações e credenciais podem levar a privilégios altos. Equipes de defesa e auditoria as usam para encontrar o que corrigir. PEASS-ng revisa uma máquina Linux ou Windows, Mimikatz demonstra o risco de credenciais na memória e BloodHound mostra as relações do *Active Directory*.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |

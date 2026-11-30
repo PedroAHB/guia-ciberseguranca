@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas para auditoria autorizada de redes sem fio, captura de tráfego e análise de sinais."
+description: "Ferramentas para monitorar e avaliar redes Wi-Fi e dispositivos sem fio: para que servem e quando usar cada uma."
 ---
 
 # 9. Auditoria de Redes Sem Fio (Wireless/RF)
 
-Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diretamente na Camada 1 e 2 do modelo OSI, através da manipulação de interfaces de rádio frequência. O foco recai sobre a interceptação passiva de tráfego eletromagnético, a exploração de falhas criptográficas e de implementação nos protocolos de segurança Wi-Fi (WEP/WPA/WPA2/WPS) e a auditoria de outros meios de comunicação sem fio, como Bluetooth.
+Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem fio. Administradores as usam para conferir a segurança da própria rede e encontrar equipamentos desconhecidos, e também servem a auditorias e estudo. Aircrack-ng dá controle sobre cada parte da avaliação, Wifite automatiza o trabalho e Kismet monitora de forma passiva.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |

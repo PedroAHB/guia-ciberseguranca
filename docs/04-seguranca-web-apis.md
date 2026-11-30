@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas para análise dinâmica, fuzzing e exploração ética de aplicações web e APIs."
+description: "Ferramentas para analisar a segurança de sites, aplicações web e APIs: para que servem e quando usar cada uma."
 ---
 
 # 4. Segurança de Aplicações Web e APIs
 
-Diferente das fases anteriores, voltadas à infraestrutura e rede, esta seção opera exclusivamente na Camada 7 do modelo OSI. O objetivo tático é a análise dinâmica (DAST) e a exploração lógica da aplicação para identificar vulnerabilidades inerentes ao código (como mapeadas pelo *OWASP Top 10*), incluindo injeções (SQLi, XSS), falhas de controle de acesso, SSRF e quebras de autenticação.
+Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores e auditores as usam para encontrar falhas como as do *OWASP Top 10*. Burp Suite favorece testes manuais, ZAP automatiza a análise com código aberto, SQLmap trata de injeção de SQL e ffuf descobre conteúdo e parâmetros.
 
 !!! warning "Proteja dados e ambientes produtivos"
     Testes ativos podem alterar dados, disparar transações e degradar aplicações. Prefira ambientes de homologação, use contas dedicadas e registre limites claros para ataques automatizados.

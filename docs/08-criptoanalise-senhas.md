@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas de auditoria offline de hashes, recuperação de senhas e geração direcionada de wordlists."
+description: "Ferramentas para avaliar a força de senhas a partir de hashes e gerar listas de palavras: para que servem e quando usar cada uma."
 ---
 
 # 8. Criptoanálise e Quebra de Senhas
 
-Ao longo das fases anteriores, diversos artefatos criptográficos são coletados (hashes NTLM extraídos via [Mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz), arquivos de captura de handshakes Wi-Fi, hashes de banco de dados extraídos via [SQLmap](04-seguranca-web-apis.md#43-sqlmap)). Esta seção concentra-se na auditoria *offline* desses artefatos e na geração e mutação inteligente de listas de palavras candidatas. Ataques *online* contra serviços ativos são tratados na seção sobre [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra).
+Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram listas de palavras. São usadas em auditorias de política de senhas, recuperação autorizada e estudo. Hashcat aproveita a GPU, John the Ripper reconhece muitos formatos e arquivos protegidos, e Crunch gera listas sob medida.
 
 !!! warning "Respeite o escopo e proteja credenciais"
     Trabalhe apenas com hashes e capturas obtidos de forma autorizada. Trate senhas recuperadas como dados sensíveis, limite sua exposição e elimine os artefatos conforme as regras do engajamento.

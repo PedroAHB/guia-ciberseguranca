@@ -1,10 +1,10 @@
 ---
-description: "Técnicas e ferramentas de reconhecimento passivo e OSINT para mapear superfícies de ataque sem interação direta com o alvo."
+description: "Ferramentas de OSINT para reunir informações públicas sobre domínios, e-mails e organizações: para que servem e quando usar cada uma."
 ---
 
 # 1. Reconhecimento Passivo e OSINT
 
-Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, esta etapa concentra-se na coleta de informações em fontes abertas (*Open Source Intelligence* — OSINT) e na correlação de inteligência de ameaças, sem interação direta com a infraestrutura do alvo (técnicas que geram consultas ativas, como a força bruta de DNS, são indicadas nos respectivos exemplos). O objetivo é mapear a superfície de ataque externa — domínios, subdomínios, endereços de e-mail, credenciais expostas e relações organizacionais — minimizando a probabilidade de detecção e maximizando o volume de contexto disponível antes das fases subsequentes, que exigem varreduras e interação ativa contra o ambiente avaliado.
+Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre domínios, e-mails e organizações. Administradores as usam para conhecer a própria exposição, e também servem a auditorias e estudo. theHarvester faz coletas rápidas, Amass aprofunda subdomínios, Recon-ng e SpiderFoot automatizam pesquisas, e Maltego mostra relações em grafo. Algumas opções, indicadas nas fichas, fazem consultas ativas.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |

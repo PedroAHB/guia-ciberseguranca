@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas para identificar, validar e priorizar vulnerabilidades em infraestruturas e aplicações."
+description: "Ferramentas para encontrar vulnerabilidades e configurações inseguras em sistemas e servidores: para que servem e quando usar cada uma."
 ---
 
 # 3. Análise de Vulnerabilidades
 
-Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico realizado na fase anterior](02-enumeracao-mapeamento-rede.md) para a identificação ativa e triagem de falhas de segurança. O objetivo é correlacionar os serviços e versões descobertos com bancos de dados de vulnerabilidades conhecidas (CVEs), além de auditar configurações sistêmicas (*misconfigurations*) e credenciais padrão.
+Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações inseguras em sistemas, redes e servidores web. São usadas em auditorias, conformidade e rotinas de correção. Nessus e OpenVAS gerenciam varreduras completas, um comercial e outro aberto; Nuclei faz verificações rápidas com modelos; e Nikto se concentra em servidores web.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |

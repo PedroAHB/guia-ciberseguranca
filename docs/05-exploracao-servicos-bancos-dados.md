@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas para exploração autorizada de serviços de rede, credenciais e bancos de dados."
+description: "Ferramentas para validar falhas e avaliar senhas em serviços de rede, com autorização: para que servem e quando usar cada uma."
 ---
 
 # 5. Exploração de Serviços e Bancos de Dados
 
-Esta fase representa o ponto de transição entre a identificação teórica de falhas e a obtenção prática de acesso não autorizado. O objetivo é operacionalizar as vulnerabilidades mapeadas nas fases anteriores através da execução de *exploits*, ataques de injeção e tentativas de autenticação, culminando no comprometimento inicial (*Initial Access*) de um serviço, host ou banco de dados.
+Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem serviços de rede. São usadas em auditorias autorizadas e em laboratórios de estudo. SearchSploit pesquisa *exploits* públicos, Metasploit valida vulnerabilidades, Hydra avalia senhas em muitos protocolos e NetExec se concentra em redes Windows e *Active Directory*.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |

@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas para pivoting, tunelamento, movimentação lateral e acesso remoto em ambientes autorizados."
+description: "Ferramentas de túneis, proxies e acesso remoto a redes internas: para que servem e quando usar cada uma."
 ---
 
 # 7. Movimentação Lateral e Persistência
 
-Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta fase concentra-se em expandir o alcance do comprometimento através de segmentos de rede internos inacessíveis diretamente, bem como em garantir mecanismos de acesso remoto duradouros. O foco técnico recai sobre o tunelamento de tráfego, o roteamento de ferramentas ofensivas através de hosts pivô e o estabelecimento de canais de acesso persistentes.
+Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sistemas em redes internas. São usadas em administração, auditorias e laboratórios. Chisel cria o túnel, Proxychains faz outros programas usarem um *proxy* e Evil-WinRM abre um terminal em máquinas Windows.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |

@@ -1,10 +1,10 @@
 ---
-description: "Ferramentas de enumeração ativa e mapeamento de redes, hosts, portas, serviços e sistemas operacionais."
+description: "Ferramentas para descobrir dispositivos, portas, serviços e sistemas em uma rede: para que servem e quando usar cada uma."
 ---
 
 # 2. Enumeração Ativa e Mapeamento de Rede
 
-Diferente do reconhecimento passivo, esta fase exige interação direta com a infraestrutura do alvo. O objetivo é enviar pacotes de rede forjados e analisar as respostas para mapear a topologia, identificar *hosts* vivos, determinar o estado de portas (abertas, fechadas, filtradas por *firewalls*) e realizar o *fingerprinting* de serviços e sistemas operacionais.
+Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. Administradores as usam para inventário e diagnóstico, e auditores, para conferir o que está exposto. Nmap traz mais detalhes, Masscan prioriza a velocidade em faixas grandes, Netdiscover encontra dispositivos na rede local e Legion reúne várias ferramentas em uma interface gráfica.
 
 !!! warning "Exija autorização e controle a intensidade"
     Varreduras ativas geram tráfego diretamente contra o ambiente avaliado. Confirme o escopo por escrito, defina limites de taxa e acompanhe a disponibilidade dos serviços críticos durante a execução.
