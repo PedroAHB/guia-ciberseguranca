@@ -30,9 +30,11 @@ jobs:
       - name: Verificar links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          # --include-verbatim: as fontes dos quadros "Instalação avulsa" ficam indentadas e, sem
+          # essa opção, seriam tratadas como bloco de código e ignoradas.
           # 403 e 429: sites que bloqueiam clientes automatizados, mas abrem no navegador.
           args: >-
-            --no-progress
+            --no-progress --verbose --include-verbatim
             --scheme https --scheme http
             --max-retries 3 --timeout 30
             --accept 200..=299,403,429
