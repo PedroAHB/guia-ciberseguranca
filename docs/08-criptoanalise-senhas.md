@@ -4,7 +4,7 @@ description: "Ferramentas para avaliar a força de senhas a partir de hashes e g
 
 # 8. Criptoanálise e Quebra de Senhas
 
-Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram listas de palavras. São usadas em auditorias de política de senhas, recuperação autorizada e estudo. Hashcat aproveita a GPU, John the Ripper reconhece muitos formatos e arquivos protegidos, e Crunch gera listas sob medida.
+Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram listas de palavras. São usadas em auditorias de política de senhas, recuperação autorizada e estudo. Hashcat aproveita a GPU, John the Ripper reconhece muitos formatos e arquivos protegidos, Crunch gera listas sob medida e CeWL monta listas com as palavras de um site.
 
 !!! warning "Respeite o escopo e proteja credenciais"
     Trabalhe apenas com hashes e capturas obtidos de forma autorizada. Trate senhas recuperadas como dados sensíveis, limite sua exposição e elimine os artefatos conforme as regras do engajamento.
@@ -14,6 +14,7 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 | [Hashcat](#81-hashcat) | Avaliar a força de senhas a partir de *hashes*, usando GPU. | Grandes volumes e algoritmos bem identificados; processamento: GPU; ponto forte: desempenho, máscaras e regras | Terminal | Livre (MIT) | Já vem instalada |
 | [John the Ripper](#82-john-the-ripper) | Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos. | Formatos variados e arquivos protegidos; processamento: CPU e OpenCL na edição Jumbo; ponto forte: detecção de formato e conversores `*2john` | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
 | [Crunch](#83-crunch) | Gerar listas de palavras com tamanho e caracteres definidos. | Padrões previsíveis e *wordlists* direcionadas; processamento: CPU/geração de arquivo; ponto forte: controle exato de comprimento e caracteres | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [CeWL](#84-cewl) | Criar listas de palavras a partir do texto de um site. | Listas ligadas ao vocabulário de uma organização; processamento: leitura de páginas; ponto forte: palavras reais do próprio site | Terminal | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) | Já vem instalada |
 
 **Também úteis nesta categoria:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra), para avaliar senhas diretamente em serviços de rede.
 
@@ -208,3 +209,62 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 ```
 
 **O que observar:** O tamanho do arquivo e o total de 1.000 combinações, informados antes da geração, de `Exemplo000` a `Exemplo999`.
+
+## 8.4 CeWL — v6.2.1 { #84-cewl }
+
+<span class="tool-tag">senhas</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
+
+**Para que serve:** Criar listas de palavras a partir do texto de um site.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `cewl`) |
+| Site oficial | [digi.ninja/projects/cewl](https://digi.ninja/projects/cewl) |
+| Documentação | [README do projeto](https://github.com/digininja/CeWL#readme) |
+
+??? info "Como funciona"
+
+    O CeWL é um programa em Ruby que percorre um site até uma profundidade definida, por padrão dois níveis, e reúne as palavras únicas encontradas. Por padrão, ele não sai do site informado.
+
+    A lista resultante reflete o vocabulário da organização, como nomes de produtos e siglas, que costuma aparecer em senhas. Também é possível coletar endereços de e-mail e metadados de documentos.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Coleta de palavras | Montar uma lista com o vocabulário de um site. |
+| Profundidade e limites | Escolher até onde percorrer e se outros sites podem ser visitados. |
+| Filtros de palavras | Definir tamanho mínimo e máximo e aceitar números. |
+| E-mails e metadados | Reunir endereços e autores citados em páginas e documentos. |
+| Contagem e grupos | Ver as palavras mais frequentes e expressões com mais de uma palavra. |
+| Autenticação e *proxy* | Ler sites com acesso restrito ou por meio de um *proxy*. |
+
+**Escolha quando:** quiser saber se as senhas usam o vocabulário da própria organização.
+
+**Prefira outra quando:** já souber o tamanho ou o padrão da lista: use o [Crunch](#83-crunch).
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Lista com a profundidade padrão
+cewl -w [lista.txt] [https://site]
+
+# Palavras com pelo menos seis letras, até um nível
+cewl -d 1 -m 6 -w [lista.txt] [https://site]
+
+# Palavras com números e contagem de cada uma
+cewl --with-numbers -c [https://site]
+```
+
+**Exemplo de uso:**
+
+**Situação:** Montar uma lista com as palavras de um site seu.
+
+```bash
+cewl -d 1 -m 6 -w lista_site.txt https://site.example
+```
+
+**O que observar:** O arquivo gerado, com uma palavra por linha; nomes de produtos e da organização que apareçam nele não devem fazer parte de senhas.

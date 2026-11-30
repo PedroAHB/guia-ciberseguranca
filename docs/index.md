@@ -20,7 +20,7 @@ Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada 
     Execute as técnicas somente em laboratórios próprios ou ambientes cobertos por autorização formal e regras de engajamento. O operador é responsável por respeitar a legislação, o escopo acordado e a disponibilidade dos sistemas avaliados.
 
 !!! info "Nota sobre versionamento"
-    Ao lado do nome de cada ferramenta é indicada a versão estável mais recente identificada em julho de 2026. Essa referência serve como baseline para identificar eventuais mudanças de sintaxe, *flags* descontinuadas ou funcionalidades ausentes em instalações mais antigas. Como diversos projetos possuem ciclos de lançamento contínuos (*rolling release*), recomenda-se sempre confirmar a versão instalada localmente (geralmente via `--version`, `-v` ou `-h`) antes de aplicar os comandos deste documento.
+    Ao lado do nome de cada ferramenta é indicada a versão estável mais recente identificada em julho de 2026 ou, nas ferramentas acrescentadas depois, na data da inclusão. Essa referência serve como baseline para identificar eventuais mudanças de sintaxe, *flags* descontinuadas ou funcionalidades ausentes em instalações mais antigas. Como diversos projetos possuem ciclos de lançamento contínuos (*rolling release*), recomenda-se sempre confirmar a versão instalada localmente (geralmente via `--version`, `-v` ou `-h`) antes de aplicar os comandos deste documento.
 
 ## Categorias
 
@@ -60,7 +60,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) ·
     [Nessus](03-analise-vulnerabilidades.md#32-nessus)\* ·
     [OpenVAS/GVM](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management)\* ·
-    [Nikto](03-analise-vulnerabilidades.md#34-nikto)
+    [Nikto](03-analise-vulnerabilidades.md#34-nikto) ·
+    [SSLyze](03-analise-vulnerabilidades.md#35-sslyze)
 
 -   :material-web:{ .lg .middle } **[4. Segurança de Aplicações Web e APIs](04-seguranca-web-apis.md)**
 
@@ -71,9 +72,10 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [Burp Suite](04-seguranca-web-apis.md#41-burp-suite) ·
     [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* ·
     [SQLmap](04-seguranca-web-apis.md#43-sqlmap) ·
-    [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool)
+    [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) ·
+    [WPScan](04-seguranca-web-apis.md#45-wpscan)
 
--   :material-server-security:{ .lg .middle } **[5. Exploração de Serviços e Bancos de Dados](05-exploracao-servicos-bancos-dados.md)**
+-   :material-server-security:{ .lg .middle } **[5. Validação de Falhas e Senhas em Serviços de Rede](05-exploracao-servicos-bancos-dados.md)**
 
     ---
 
@@ -112,7 +114,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     [Hashcat](08-criptoanalise-senhas.md#81-hashcat) ·
     [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) ·
-    [Crunch](08-criptoanalise-senhas.md#83-crunch)
+    [Crunch](08-criptoanalise-senhas.md#83-crunch) ·
+    [CeWL](08-criptoanalise-senhas.md#84-cewl)
 
 -   :material-wifi:{ .lg .middle } **[9. Auditoria de Redes Sem Fio (Wireless/RF)](09-auditoria-redes-wireless.md)**
 
@@ -132,7 +135,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* ·
     [Radare2](10-engenharia-reversa-malware.md#102-radare2) ·
-    [Wireshark](10-engenharia-reversa-malware.md#103-wireshark)
+    [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) ·
+    [Binwalk](10-engenharia-reversa-malware.md#104-binwalk)
 
 -   :material-source-branch-check:{ .lg .middle } **[11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md)**
 
@@ -152,7 +156,7 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
 ## Instalação das ferramentas
 
-Das 39 ferramentas do guia, 29 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
+Das 43 ferramentas do guia, 33 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
 
 | Instalação avulsa | Capítulo | Como é instalada |
 | --- | --- | --- |

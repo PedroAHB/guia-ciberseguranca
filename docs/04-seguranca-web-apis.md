@@ -4,7 +4,7 @@ description: "Ferramentas para analisar a segurança de sites, aplicações web 
 
 # 4. Segurança de Aplicações Web e APIs
 
-Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores e auditores as usam para encontrar falhas como as do *OWASP Top 10*. Burp Suite favorece testes manuais, ZAP automatiza a análise com código aberto, SQLmap trata de injeção de SQL e ffuf descobre conteúdo e parâmetros.
+Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores e auditores as usam para encontrar falhas como as do *OWASP Top 10*. Burp Suite favorece testes manuais, ZAP automatiza a análise com código aberto, SQLmap trata de injeção de SQL, ffuf descobre conteúdo e parâmetros e WPScan se dedica ao WordPress.
 
 !!! warning "Proteja dados e ambientes produtivos"
     Testes ativos podem alterar dados, disparar transações e degradar aplicações. Prefira ambientes de homologação, use contas dedicadas e registre limites claros para ataques automatizados.
@@ -15,6 +15,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 | [ZAP](#42-zap-zed-attack-proxy) | Testar aplicações web com *proxy* e *scanner* automático de código aberto. | Varredura automatizada em esteiras CI/CD; abordagem: proxy e DAST aberto; automação: alta, com CLI, API e Automation Framework | Gráfica e terminal | Livre (Apache-2.0) | [Instalação avulsa](#42-zap-zed-attack-proxy) |
 | [SQLmap](#43-sqlmap) | Detectar e confirmar falhas de injeção SQL em aplicações web. | Confirmação e enumeração controlada de injeções SQL; abordagem: exploração especializada de SQLi; automação: alta, orientada a parâmetros/requisições | Terminal | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) | Já vem instalada |
 | [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada | Terminal | Livre (MIT) | Já vem instalada |
+| [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
 
 ## 4.1 Burp Suite — v2026.7 { #41-burp-suite }
 
@@ -275,3 +276,65 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 ```
 
 **O que observar:** Código, tamanho e número de palavras de cada resposta; diferenças de tamanho ajudam a separar o que existe do que não existe.
+
+## 4.5 WPScan — v4.2.1 { #45-wpscan }
+
+<span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
+
+**Para que serve:** Verificar a segurança de sites WordPress, com seus temas e extensões.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Própria (WPScan Public Source License): gratuita, exceto para uso comercial |
+| Sistemas | Linux e macOS (Windows: não confirmado) |
+| No Kali | Já vem instalada (pacote `wpscan`) |
+| Site oficial | [wpscan.com](https://wpscan.com/) |
+| Documentação | [Wiki do projeto](https://github.com/wpscanteam/wpscan/wiki/WPScan-User-Documentation) |
+
+??? info "Como funciona"
+
+    O WPScan é um *scanner* em Ruby dedicado ao WordPress. Ele identifica a versão do sistema, o tema e as extensões a partir do que o site expõe publicamente, com detecção passiva, ativa ou mista.
+
+    Para relacionar o que encontrou a vulnerabilidades conhecidas, consulta a base da WPScan por meio de um *token* de API, com cota gratuita diária. Sem o *token*, a identificação continua funcionando, mas os dados de vulnerabilidade não aparecem.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Detecção de versão | Saber se o WordPress está atualizado. |
+| Extensões e temas | Identificar componentes instalados e os que têm falhas conhecidas. |
+| Consulta à base de vulnerabilidades | Ver quais falhas afetam as versões encontradas, com *token* de API. |
+| Arquivos expostos | Encontrar cópias de configuração e exportações de banco acessíveis. |
+| Listagem de usuários | Conferir se o site revela nomes de usuário. |
+| Formatos de saída | Guardar o resultado em texto ou JSON. |
+
+**Escolha quando:** o site usar WordPress.
+
+**Prefira outra quando:** o site não usar WordPress ou quiser analisar a aplicação inteira: use o [ZAP](#42-zap-zed-attack-proxy).
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Atualização da base local
+wpscan --update
+
+# Verificação padrão de um site
+wpscan --url [https://site]
+
+# Extensões e temas vulneráveis, com token de API
+wpscan --url [https://site] --enumerate vp,vt --api-token [token]
+
+# Resultado salvo em JSON
+wpscan --url [https://site] --format json --output [resultado.json]
+```
+
+**Exemplo de uso:**
+
+**Situação:** Verificar um site WordPress do seu laboratório.
+
+```bash
+wpscan --url http://192.168.56.45 --enumerate vp,vt --format cli
+```
+
+**O que observar:** A versão do WordPress, o tema e as extensões encontradas; sem *token* de API, a saída avisa que os dados de vulnerabilidade não foram consultados.

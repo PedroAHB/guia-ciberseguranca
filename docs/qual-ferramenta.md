@@ -30,6 +30,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Procurar vulnerabilidades em servidores e redes | [Nessus](03-analise-vulnerabilidades.md#32-nessus)\* · [OpenVAS](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management)\* · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | Nessus se aceitar um produto comercial; OpenVAS para uma plataforma aberta; Nuclei para verificações rápidas com modelos YAML. |
 | Verificar configurações inseguras de um servidor web | [Nikto](03-analise-vulnerabilidades.md#34-nikto) · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | Nikto para cabeçalhos, diretórios e arquivos expostos; Nuclei para filtrar verificações por tema e severidade. |
+| Conferir a configuração TLS de um servidor | [SSLyze](03-analise-vulnerabilidades.md#35-sslyze) | Quiser ver certificado, protocolos, cifras e falhas conhecidas de TLS. |
 | Saber se existe *exploit* público para uma versão | [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) | Quiser consultar o Exploit-DB sem usar a internet. |
 | Validar uma vulnerabilidade conhecida em laboratório | [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) | Precisar de uma grande biblioteca de módulos para várias plataformas. |
 
@@ -41,6 +42,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Automatizar a análise de uma aplicação em CI/CD | [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | ZAP para percorrer e analisar a aplicação; Nuclei para verificações conhecidas com modelos. |
 | Descobrir páginas, arquivos e parâmetros | [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) | Quiser testar listas de nomes e filtrar as respostas. |
 | Conferir se um parâmetro permite injeção de SQL | [sqlmap](04-seguranca-web-apis.md#43-sqlmap) | O foco for só injeção de SQL, em vários bancos de dados. |
+| Verificar um site WordPress | [WPScan](04-seguranca-web-apis.md#45-wpscan) | O site usar WordPress, com seus temas e extensões. |
 
 ## Avaliar senhas
 
@@ -48,7 +50,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Avaliar a força de senhas a partir de *hashes* | [hashcat](08-criptoanalise-senhas.md#81-hashcat) · [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) | hashcat para grandes volumes com GPU; John the Ripper para identificar formatos e ler arquivos protegidos. |
 | Encontrar senhas fracas em serviços de rede | [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) · [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) | Hydra para muitos protocolos, como SSH e FTP; NetExec para redes Windows e *Active Directory*. |
-| Gerar listas de palavras | [Crunch](08-criptoanalise-senhas.md#83-crunch) | Souber o tamanho, os caracteres ou o padrão desejado. |
+| Gerar listas de palavras | [Crunch](08-criptoanalise-senhas.md#83-crunch) · [CeWL](08-criptoanalise-senhas.md#84-cewl) | Crunch quando souber o tamanho ou o padrão; CeWL para usar o vocabulário de um site. |
 
 ## Avaliar Wi-Fi
 
@@ -62,6 +64,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
 | Entender o que um programa faz | [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* · [Radare2](10-engenharia-reversa-malware.md#102-radare2) | Ghidra para descompilar em interface gráfica; Radare2 para trabalhar e depurar na linha de comando. |
+| Ver o que há dentro de um *firmware* | [Binwalk](10-engenharia-reversa-malware.md#104-binwalk) | Quiser identificar e extrair arquivos contidos em outro arquivo. |
 | Ver o tráfego que passa na rede | [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) | Quiser capturar, filtrar e remontar conversas entre sistemas. |
 
 ## Proteger código e contêineres

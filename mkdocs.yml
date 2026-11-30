@@ -98,7 +98,7 @@ nav:
   - 2. Enumeração Ativa e Mapeamento de Rede: 02-enumeracao-mapeamento-rede.md
   - 3. Análise de Vulnerabilidades: 03-analise-vulnerabilidades.md
   - 4. Segurança de Aplicações Web e APIs: 04-seguranca-web-apis.md
-  - 5. Exploração de Serviços e Bancos de Dados: 05-exploracao-servicos-bancos-dados.md
+  - 5. Validação de Falhas e Senhas em Serviços de Rede: 05-exploracao-servicos-bancos-dados.md
   - 6. Pós-Exploração e Escalonamento de Privilégios: 06-pos-exploracao-escalonamento.md
   - 7. Movimentação Lateral e Persistência: 07-movimentacao-lateral-persistencia.md
   - 8. Criptoanálise e Quebra de Senhas: 08-criptoanalise-senhas.md

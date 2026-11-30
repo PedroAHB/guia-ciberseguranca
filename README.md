@@ -21,7 +21,7 @@ O guia é dividido em 11 capítulos, cada um cobrindo uma categoria de ferrament
 2. Enumeração Ativa e Mapeamento de Rede
 3. Análise de Vulnerabilidades
 4. Segurança de Aplicações Web e APIs
-5. Exploração de Serviços e Bancos de Dados
+5. Validação de Falhas e Senhas em Serviços de Rede
 6. Pós-Exploração e Escalonamento de Privilégios
 7. Movimentação Lateral e Persistência
 8. Criptoanálise e Quebra de Senhas

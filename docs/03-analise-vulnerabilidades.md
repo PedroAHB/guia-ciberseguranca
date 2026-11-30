@@ -4,7 +4,7 @@ description: "Ferramentas para encontrar vulnerabilidades e configurações inse
 
 # 3. Análise de Vulnerabilidades
 
-Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações inseguras em sistemas, redes e servidores web. São usadas em auditorias, conformidade e rotinas de correção. Nessus e OpenVAS gerenciam varreduras completas, um comercial e outro aberto; Nuclei faz verificações rápidas com modelos; e Nikto se concentra em servidores web.
+Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações inseguras em sistemas, redes e servidores web. São usadas em auditorias, conformidade e rotinas de correção. Nessus e OpenVAS gerenciam varreduras completas, um comercial e outro aberto; Nuclei faz verificações rápidas com modelos; Nikto se concentra em servidores web; e SSLyze confere a configuração TLS.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 | [Nessus](#32-nessus) | Analisar vulnerabilidades e conformidade em sistemas, com produto comercial e interface web. | Conformidade (CIS, PCI-DSS) e varreduras com credenciais; escopo: rede e auditoria autenticada do sistema | Web | Comercial (proprietária; edição Essentials gratuita) | [Instalação avulsa](#32-nessus) |
 | [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) | Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web. | Gestão de vulnerabilidades *open source* com varreduras autenticadas; escopo: arquitetura de serviços com feed comunitário | Web | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
 | [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
+| [SSLyze](#35-sslyze) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas | Terminal | Livre (AGPL-3.0) | Já vem instalada |
 
 ## 3.1 Nuclei — v3.11.0 { #31-nuclei }
 
@@ -309,3 +310,65 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 ```
 
 **O que observar:** Cabeçalhos ausentes, arquivos expostos e versões antigas; cada item precisa ser confirmado.
+
+## 3.5 SSLyze — v7.0.0 { #35-sslyze }
+
+<span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
+
+**Para que serve:** Verificar a configuração TLS de servidores, como certificado, protocolos e cifras.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (AGPL-3.0) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `sslyze`) |
+| Site oficial | [github.com/nabla-c0d3/sslyze](https://github.com/nabla-c0d3/sslyze) |
+| Documentação | [nabla-c0d3.github.io/sslyze](https://nabla-c0d3.github.io/sslyze/documentation/) |
+
+??? info "Como funciona"
+
+    O SSLyze é uma ferramenta de linha de comando e uma biblioteca em Python que avalia a configuração SSL/TLS de um servidor conectando-se a ele. Cada verificação é independente: versões de protocolo aceitas, conjuntos de cifras, cadeia do certificado e resistência a falhas conhecidas, como Heartbleed e ROBOT.
+
+    O resultado é comparado com uma configuração de referência, e o código de saída muda quando o servidor não a atende, o que permite usar a ferramenta em *pipelines*. Além de HTTPS, ela analisa serviços como SMTP, LDAP, RDP e FTP.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Protocolos e cifras | Saber se o servidor ainda aceita versões antigas ou cifras fracas. |
+| Análise do certificado | Conferir validade, cadeia de confiança e nomes do certificado. |
+| Falhas conhecidas | Verificar problemas como Heartbleed, ROBOT e renegociação insegura. |
+| Comparação com referência | Ver o que falta para atender a uma configuração recomendada. |
+| Outros serviços | Analisar também SMTP, LDAP, RDP, FTP e outros serviços com TLS. |
+| Saída em JSON | Guardar e comparar resultados ao longo do tempo. |
+
+**Escolha quando:** quiser conferir a configuração TLS de um ou mais servidores.
+
+**Prefira outra quando:** quiser procurar outras falhas do servidor web: use o [Nikto](#34-nikto).
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Verificação com o conjunto padrão de testes
+sslyze [servidor:porta]
+
+# Apenas a análise do certificado
+sslyze --certinfo [servidor:porta]
+
+# Serviço de e-mail com STARTTLS
+sslyze --starttls smtp [servidor:porta]
+
+# Resultado salvo em JSON
+sslyze --json_out=[resultado.json] [servidor:porta]
+```
+
+**Exemplo de uso:**
+
+**Situação:** Conferir a configuração TLS de um servidor seu.
+
+```bash
+sslyze --json_out=resultado_tls.json site.example:443
+```
+
+**O que observar:** Os protocolos e cifras aceitos, os dados do certificado e, ao final, se o servidor atende à configuração de referência.

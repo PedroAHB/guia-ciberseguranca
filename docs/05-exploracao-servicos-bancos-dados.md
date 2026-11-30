@@ -2,7 +2,7 @@
 description: "Ferramentas para validar falhas e avaliar senhas em serviços de rede, com autorização: para que servem e quando usar cada uma."
 ---
 
-# 5. Exploração de Serviços e Bancos de Dados
+# 5. Validação de Falhas e Senhas em Serviços de Rede { #5-exploracao-de-servicos-e-bancos-de-dados }
 
 Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem serviços de rede. São usadas em auditorias autorizadas e em laboratórios de estudo. SearchSploit pesquisa *exploits* públicos, Metasploit valida vulnerabilidades, Hydra avalia senhas em muitos protocolos e NetExec se concentra em redes Windows e *Active Directory*.
 
