@@ -13,6 +13,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
     outra ficha;
   - "Exemplo de uso" com até 90 palavras, situação em uma frase, um bloco de comando e "O que observar"
     com até 40 palavras;
+  - "Veja também" no fim da ficha, com 2 ou 3 links para outras fichas, cada um marcado como alternativa ou
+    complemento e com até 8 palavras, sem repetir a de "Prefira outra quando";
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
   - uma linha na tabela de abertura do capítulo, com as colunas de COLUNAS, o nome ligado à ficha e os
     mesmos valores de "Para que serve", Interface e Licença da ficha;
@@ -40,6 +42,7 @@ CAMPOS = [
     "Exemplo de uso:",
     "Situação:",
     "O que observar:",
+    "Veja também:",
 ]
 # Vocabulário fechado de etiquetas (no máximo 15). Documentado no CONTRIBUTING.md.
 ASSUNTO = {
@@ -93,6 +96,8 @@ def ler_etiquetas(onde: str, linha: str) -> list[str]:
 etiquetas: dict[tuple[str, str], list[str]] = {}
 utilidades: dict[tuple[str, str], str] = {}
 alternativas: dict[tuple[str, str], tuple[str, str]] = {}
+vejas: dict[tuple[str, str], list[tuple[str, str]]] = {}
+VEJA = re.compile(r"\[[^\]]+\]\(([^)#]*)#([^)]+)\) \((?:alternativa|complemento): ([^()]+)\)")
 
 
 def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int, dict[str, str]]:
@@ -209,7 +214,20 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         else:
             alternativas[(arquivo.name, ancora)] = (m_outra.group(1) or arquivo.name, m_outra.group(2))
 
-        exemplo = corpo.partition("**Exemplo de uso:**")[2]
+        exemplo, _, veja = corpo.partition("**Exemplo de uso:**")[2].partition("**Veja também:**")
+        itens = [VEJA.fullmatch(i) for i in veja.strip().split(" · ")]
+        if not all(itens) or not 2 <= len(itens) <= 3:
+            erro(onde, '"Veja também" deve ter 2 ou 3 links "[Nome](#id) (alternativa|complemento: texto)", no fim da ficha')
+        else:
+            destinos = [(i.group(1) or arquivo.name, i.group(2)) for i in itens]
+            vejas[(arquivo.name, ancora)] = destinos
+            if len(set(destinos)) != len(destinos) or (arquivo.name, ancora) in destinos:
+                erro(onde, '"Veja também" com ferramenta repetida ou com a própria ficha')
+            if alternativas.get((arquivo.name, ancora)) in destinos:
+                erro(onde, '"Veja também" repete a ferramenta de "Prefira outra quando"')
+            if any(len(i.group(3).split()) > 8 for i in itens):
+                erro(onde, '"Veja também" com explicação de mais de 8 palavras')
+
         m_ex = re.fullmatch(
             r"\s*\*\*Situação:\*\* ([^\n]+)\n\n```[^\n]+\n.+?\n```\n\n\*\*O que observar:\*\* ([^\n]+)\s*", exemplo, re.S
         )
@@ -342,6 +360,11 @@ def main() -> int:
     for ficha, alvo in alternativas.items():
         if alvo == ficha or alvo not in todas:
             erro(ficha[0], f'"Prefira outra quando" de #{ficha[1]} não aponta para outra ficha: {alvo}')
+    recebidos = {d for destinos in vejas.values() for d in destinos}
+    for arq, ancora in sorted(recebidos - todas):
+        erro(arq, f'"Veja também" aponta para ficha inexistente: #{ancora}')
+    for arq, ancora in sorted(todas - recebidos):
+        erro(arq, f'#{ancora} não recebe nenhum link de "Veja também"')
     verificar_home(docs / "index.md", todas, total, avulsas)
     verificar_indice(docs / "indice-ferramentas.md", todas, avulsas)
     verificar_necessidades(docs / "qual-ferramenta.md", todas, avulsas)

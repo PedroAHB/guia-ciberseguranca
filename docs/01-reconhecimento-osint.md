@@ -70,6 +70,8 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 
 **O que observar:** A lista de subdomínios, endereços IP e e-mails encontrados, também salva em XML e JSON; confirme cada item, porque as fontes podem estar desatualizadas.
 
+**Veja também:** [Recon-ng](#12-recon-ng) (alternativa: pesquisas modulares com banco próprio) · [SpiderFoot](#15-spiderfoot) (alternativa: coleta automática com interface web) · [Maltego](#14-maltego) (complemento: mostra as relações em grafo)
+
 ## 1.2 Recon-ng — v5.1.2 { #12-recon-ng }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
@@ -149,6 +151,8 @@ show hosts
 
 **O que observar:** A tabela `hosts`, com nomes e endereços encontrados; este módulo faz consultas DNS ativas.
 
+**Veja também:** [theHarvester](#11-theharvester) (alternativa: coleta rápida de e-mails e subdomínios) · [Amass](#13-owasp-amass) (alternativa: inventário mais profundo de subdomínios) · [Maltego](#14-maltego) (complemento: mostra as relações em grafo)
+
 ## 1.3 OWASP Amass — v5.1.3 { #13-owasp-amass }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
@@ -215,6 +219,8 @@ amass subs -names -d site.example
 ```
 
 **O que observar:** O primeiro comando mostra o andamento e o segundo, a lista de nomes; compare com os subdomínios que você conhece para achar ativos esquecidos.
+
+**Veja também:** [SpiderFoot](#15-spiderfoot) (alternativa: pesquisa automática em muitas fontes) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços) · [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) (complemento: procura *virtual hosts* com listas de nomes)
 
 ## 1.4 Maltego — v4.14.1 { #14-maltego }
 
@@ -304,6 +310,8 @@ maltego
 
 **O que observar:** Ao inserir uma entidade *Domain* e executar transformações, o grafo mostra subdomínios, e-mails e outros itens ligados a ela.
 
+**Veja também:** [Recon-ng](#12-recon-ng) (alternativa: pesquisas no terminal com banco próprio) · [Amass](#13-owasp-amass) (complemento: inventário de subdomínios) · [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound) (complemento: relações do *Active Directory* em grafo)
+
 ## 1.5 SpiderFoot — v4.0 { #15-spiderfoot }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
@@ -365,3 +373,5 @@ spiderfoot -l 127.0.0.1:5001
 ```
 
 **O que observar:** Em `http://127.0.0.1:5001`, crie uma varredura e acompanhe os resultados por tipo de dado e nos gráficos de relacionamento.
+
+**Veja também:** [Maltego](#14-maltego) (alternativa: exploração visual em grafo) · [theHarvester](#11-theharvester) (alternativa: coleta rápida no terminal) · [Amass](#13-owasp-amass) (complemento: inventário profundo de subdomínios)

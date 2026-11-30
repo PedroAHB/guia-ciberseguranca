@@ -165,6 +165,7 @@ Cada ficha traz, abaixo do nome, da versão e das etiquetas:
 - **Atenção:** o principal cuidado, quando houver.
 - **Sintaxe e Comandos Principais:** formato dos comandos.
 - **Exemplo de uso:** um caso curto em laboratório.
+- **Veja também:** outras opções e complementos.
 
 Nos comandos, troque `<marcador>` pelo seu valor, sem os sinais `<` e `>`; o resto é digitado como aparece. O `sudo` indica que o comando precisa de privilégios de administrador.
 

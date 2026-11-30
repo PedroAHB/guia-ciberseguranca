@@ -97,6 +97,8 @@ chisel client 203.0.113.50:8000 R:socks
 
 **O que observar:** O servidor registra a sessão aberta e passa a oferecer um *proxy* SOCKS5 local em `127.0.0.1:1080`.
 
+**Veja também:** [Evil-WinRM](#73-evil-winrm) (complemento: acesso remoto a máquinas Windows) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego do túnel)
+
 ## 7.2 Proxychains — v4.18 (proxychains-ng) { #72-proxychains }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
@@ -156,6 +158,8 @@ proxychains nmap -sT -Pn 192.168.20.10
 ```
 
 **O que observar:** Cada conexão aparece em uma linha com a cadeia de *proxies* usada, seguida do resultado normal do Nmap.
+
+**Veja também:** [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: verifica portas por meio do *proxy*) · [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) (complemento: avalia redes Windows por meio do *proxy*)
 
 ## 7.3 Evil-WinRM — v4.1 { #73-evil-winrm }
 
@@ -221,3 +225,5 @@ evil-winrm -i 192.168.56.20 -u aluno -p 'SenhaDeTeste'
 ```
 
 **O que observar:** O *prompt* passa a mostrar `*Evil-WinRM* PS` e o diretório do usuário, indicando que os comandos são executados na máquina remota.
+
+**Veja também:** [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) (alternativa: módulos para vários sistemas) · [Chisel](#71-chisel) (complemento: cria túneis até redes internas) · [PEAS Suite](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) (complemento: revisa a configuração da máquina)

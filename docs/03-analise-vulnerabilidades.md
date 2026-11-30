@@ -76,6 +76,8 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 **O que observar:** Cada linha traz o modelo acionado, a severidade e o endereço; confirme manualmente antes de tratar como falha.
 
+**Veja também:** [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) (alternativa: varreduras autenticadas em plataforma aberta) · [Nikto](#34-nikto) (alternativa: verificação rápida de servidores web) · [SSLyze](#35-sslyze) (complemento: detalha a configuração TLS)
+
 ## 3.2 Nessus — v10.12.7 { #32-nessus }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
@@ -159,6 +161,8 @@ sudo systemctl start nessusd
 ```
 
 **O que observar:** Em `https://localhost:8834`, crie uma varredura a partir de um modelo e veja os resultados agrupados por severidade e por máquina.
+
+**Veja também:** [Nuclei](#31-nuclei) (alternativa: verificações rápidas com modelos) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços da rede)
 
 ## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.43 { #33-openvas-greenbone-vulnerability-management }
 
@@ -250,6 +254,8 @@ sudo gvm-start
 
 **O que observar:** Em `https://127.0.0.1:9392`, crie um alvo e uma tarefa; o relatório lista vulnerabilidades com a nota CVSS e a correção sugerida.
 
+**Veja também:** [Nessus](#32-nessus) (alternativa: produto comercial com relatórios de conformidade) · [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) (complemento: valida vulnerabilidades conhecidas) · [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) (complemento: pesquisa *exploits* públicos por versão)
+
 ## 3.4 Nikto — v2.6.1 { #34-nikto }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
@@ -314,6 +320,8 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 
 **O que observar:** Cabeçalhos ausentes, arquivos expostos e versões antigas; cada item precisa ser confirmado.
 
+**Veja também:** [WPScan](04-seguranca-web-apis.md#45-wpscan) (alternativa: análise dedicada a WordPress) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (alternativa: percorre e analisa a aplicação web) · [SSLyze](#35-sslyze) (complemento: confere a configuração TLS do servidor)
+
 ## 3.5 SSLyze — v7.0.0 { #35-sslyze }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
@@ -375,3 +383,5 @@ sslyze --json_out=resultado_tls.json site.example:443
 ```
 
 **O que observar:** Os protocolos e cifras aceitos, os dados do certificado e, ao final, se o servidor atende à configuração de referência.
+
+**Veja também:** [Nuclei](#31-nuclei) (complemento: verifica outras configurações inseguras conhecidas) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: inspeciona o tráfego TLS)

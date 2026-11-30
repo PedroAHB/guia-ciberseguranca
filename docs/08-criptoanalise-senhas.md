@@ -79,6 +79,8 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 **O que observar:** A velocidade, o progresso e, ao final, quantos *hashes* foram recuperados; senhas encontradas rapidamente são fracas.
 
+**Veja também:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) (alternativa: testa senhas em serviços de rede) · [Aircrack-ng](09-auditoria-redes-wireless.md#91-aircrack-ng) (alternativa: avalia senhas de redes Wi-Fi) · [Crunch](#83-crunch) (complemento: gera listas por tamanho e padrão)
+
 ## 8.2 John the Ripper — v1.9.0-Jumbo-1 { #82-john-the-ripper }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
@@ -146,6 +148,8 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 **O que observar:** O formato de *hash* identificado e as senhas encontradas, ao lado do nome da conta.
 
+**Veja também:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) (alternativa: testa senhas em serviços de rede) · [CeWL](#84-cewl) (complemento: cria listas com palavras de um site)
+
 ## 8.3 Crunch — v3.6 { #83-crunch }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
@@ -210,6 +214,8 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 
 **O que observar:** O tamanho do arquivo e o total de 1.000 combinações, informados antes da geração, de `Exemplo000` a `Exemplo999`.
 
+**Veja também:** [CeWL](#84-cewl) (alternativa: cria listas com palavras de um site) · [John the Ripper](#82-john-the-ripper) (complemento: avalia senhas com listas)
+
 ## 8.4 CeWL — v6.2.1 { #84-cewl }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
@@ -268,3 +274,5 @@ cewl -d 1 -m 6 -w lista_site.txt https://site.example
 ```
 
 **O que observar:** O arquivo gerado, com uma palavra por linha; nomes de produtos e da organização que apareçam nele não devem fazer parte de senhas.
+
+**Veja também:** [Hashcat](#81-hashcat) (alternativa: varia palavras de listas com regras) · [John the Ripper](#82-john-the-ripper) (complemento: avalia senhas com listas)

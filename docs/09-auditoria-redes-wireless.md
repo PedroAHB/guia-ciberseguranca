@@ -80,6 +80,8 @@ sudo airodump-ng wlan0mon
 
 **O que observar:** O nome, o canal, a força do sinal e o tipo de criptografia de cada rede; redes com WEP ou abertas merecem correção.
 
+**Veja também:** [Kismet](#93-kismet) (alternativa: monitoramento passivo de vários protocolos) · [Hashcat](08-criptoanalise-senhas.md#81-hashcat) (complemento: avalia senhas WPA com GPU) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra as capturas em detalhes)
+
 ## 9.2 Wifite — v3.0.0 { #92-wifite }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
@@ -143,6 +145,8 @@ sudo wifite -b AA:BB:CC:DD:EE:FF
 
 **O que observar:** Os testes executados e o resultado de cada um; se o WPS ou a senha forem fracos, o resultado mostra o que corrigir.
 
+**Veja também:** [Kismet](#93-kismet) (alternativa: monitora redes sem interagir com elas) · [Hashcat](08-criptoanalise-senhas.md#81-hashcat) (complemento: avalia senhas WPA com GPU)
+
 ## 9.3 Kismet — 2026-10-R1 { #93-kismet }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">interface-gráfica</span>
@@ -204,3 +208,5 @@ kismet -c wlan0
 ```
 
 **O que observar:** Em `http://localhost:2501`, a lista de redes e dispositivos e os alertas, como redes com o mesmo nome em equipamentos diferentes.
+
+**Veja também:** [Wifite](#92-wifite) (alternativa: avaliação automatizada de redes Wi-Fi) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra as capturas em detalhes) · [Netdiscover](02-enumeracao-mapeamento-rede.md#23-netdiscover) (complemento: lista dispositivos da rede local por ARP)

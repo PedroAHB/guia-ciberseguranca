@@ -93,6 +93,8 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 **O que observar:** A tabela com pacote, versão instalada, versão corrigida e CVE; o código de saída 1 indica que algo foi encontrado.
 
+**Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (complemento: verifica aplicações em execução)
+
 ## 11.2 Checkov — v3.4.12 { #112-checkov }
 
 <span class="tool-tag">código</span> <span class="tool-tag">contêineres</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
@@ -170,6 +172,8 @@ checkov -d ./infraestrutura_terraform --compact
 ```
 
 **O que observar:** O total de verificações aprovadas e reprovadas e, para cada reprovação, o identificador, o arquivo e as linhas.
+
+**Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Nessus](03-analise-vulnerabilidades.md#32-nessus) (complemento: confere conformidade de sistemas em operação)
 
 ## 11.3 Semgrep — v1.187.0 { #113-semgrep }
 
@@ -250,6 +254,8 @@ semgrep --config p/python --config p/owasp-top-ten ./src
 ```
 
 **O que observar:** Cada achado traz a regra, o arquivo, a linha e a explicação do problema.
+
+**Veja também:** [Checkov](#112-checkov) (complemento: verifica infraestrutura como código) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (complemento: analisa a aplicação em execução)
 
 ## 11.4 Pipeline integrado no GitHub Actions
 

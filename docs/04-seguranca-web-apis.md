@@ -74,6 +74,8 @@ burpsuite
 
 **O que observar:** Com o navegador usando o *proxy* `127.0.0.1:8080`, cada requisição aparece na aba *Proxy* e pode ser repetida e alterada no *Repeater*.
 
+**Veja também:** [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: avalia injeção de SQL)
+
 ## 4.2 ZAP (Zed Attack Proxy) — v2.17.1 { #42-zap-zed-attack-proxy }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
@@ -154,6 +156,8 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 **O que observar:** O progresso no terminal e, ao final, um relatório com os alertas por nível de risco.
 
+**Veja também:** [Nikto](03-analise-vulnerabilidades.md#34-nikto) (alternativa: verifica só a configuração do servidor) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: aprofunda a avaliação de injeção de SQL)
+
 ## 4.3 SQLmap — v1.10.11 { #43-sqlmap }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
@@ -216,6 +220,8 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 **O que observar:** A indicação de que o parâmetro é vulnerável ou não, o tipo de injeção, o banco de dados identificado e os nomes dos bancos.
 
+**Veja também:** [Burp Suite](#41-burp-suite) (alternativa: testes manuais em cada requisição) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre parâmetros da aplicação)
+
 ## 4.4 ffuf (Fuzz Faster U Fool) — v2.3.0 { #44-ffuf-fuzz-faster-u-fool }
 
 <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
@@ -276,6 +282,8 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 ```
 
 **O que observar:** Código, tamanho e número de palavras de cada resposta; diferenças de tamanho ajudam a separar o que existe do que não existe.
+
+**Veja também:** [Burp Suite](#41-burp-suite) (alternativa: testa muitos valores em uma requisição) · [CeWL](08-criptoanalise-senhas.md#84-cewl) (complemento: cria listas com palavras do site) · [Crunch](08-criptoanalise-senhas.md#83-crunch) (complemento: gera listas por tamanho e padrão)
 
 ## 4.5 WPScan — v4.2.1 { #45-wpscan }
 
@@ -338,3 +346,5 @@ wpscan --url http://192.168.56.45 --enumerate vp,vt --format cli
 ```
 
 **O que observar:** A versão do WordPress, o tema e as extensões encontradas; sem *token* de API, a saída avisa que os dados de vulnerabilidade não foram consultados.
+
+**Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verificações com modelos prontos) · [Nikto](03-analise-vulnerabilidades.md#34-nikto) (complemento: confere a configuração do servidor web)

@@ -63,6 +63,7 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 9. `**Atenção:**`, opcional, com o principal cuidado em uma frase
 10. `Sintaxe e Comandos Principais`
 11. `**Exemplo de uso:**`, com até 90 palavras: `**Situação:**` (uma frase, em laboratório próprio e sem história de invasão), um bloco de comando e `**O que observar:**` (até 40 palavras). Cada exemplo vale sozinho, sem depender de outra ficha
+12. `**Veja também:**`, com 2 ou 3 links para outras fichas separados por ` · `, cada um seguido de `(alternativa: …)` ou `(complemento: …)`, com até 8 palavras. Não repita a de "Prefira outra quando" nem descreva sequência de uso; toda ferramenta precisa receber ao menos um desses links
 
 As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
 

@@ -89,6 +89,8 @@ show options
 
 **O que observar:** A lista de módulos encontrados, com tipo e data, e depois as opções obrigatórias do módulo escolhido.
 
+**Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verifica falhas conhecidas com modelos) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra serviços e versões)
+
 ## 5.2 SearchSploit — exploitdb 2026-11-30 { #52-searchsploit }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
@@ -151,6 +153,8 @@ searchsploit proftpd 1.3.5
 
 **O que observar:** O título e o caminho local de cada registro; a existência de um *exploit* indica que a versão deve ser atualizada.
 
+**Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verifica CVEs no próprio sistema) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: identifica versões de serviços)
+
 ## 5.3 Hydra — v9.9 { #53-hydra }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
@@ -212,6 +216,8 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 ```
 
 **O que observar:** Se a senha estiver na lista, o par encontrado aparece em destaque e a execução para; no servidor, confira os registros das tentativas.
+
+**Veja também:** [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) (alternativa: avalia senhas a partir de *hashes*) · [CeWL](08-criptoanalise-senhas.md#84-cewl) (complemento: cria listas com palavras de um site) · [Crunch](08-criptoanalise-senhas.md#83-crunch) (complemento: gera listas por tamanho e padrão)
 
 ## 5.4 NetExec (NXC) — v1.5.1 { #54-netexec-nxc }
 
@@ -277,3 +283,5 @@ nxc smb 192.168.56.0/24 -u aluno -p 'SenhaDeTeste' --continue-on-success
 ```
 
 **O que observar:** Uma linha por máquina, com nome e versão do sistema; `[+]` indica que a conta foi aceita e `[-]`, que foi recusada.
+
+**Veja também:** [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) (alternativa: terminal remoto em uma máquina Windows) · [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound) (complemento: mostra relações do *Active Directory* em grafo) · [Proxychains-ng](07-movimentacao-lateral-persistencia.md#72-proxychains) (complemento: permite o uso por um *proxy*)

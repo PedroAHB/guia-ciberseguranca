@@ -81,6 +81,8 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 **O que observar:** Para cada dispositivo, as portas abertas e a versão de cada serviço; o resultado também fica salvo em três formatos.
 
+**Veja também:** [Netdiscover](#23-netdiscover) (alternativa: lista dispositivos da rede local por ARP) · [Legion](#24-legion) (complemento: reúne resultados em um painel) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego em detalhes)
+
 ## 2.2 Masscan — v1.3.2 { #22-masscan }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
@@ -137,6 +139,8 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 ```
 
 **O que observar:** As portas abertas encontradas e o progresso da varredura; o arquivo gerado pode ser lido por outras ferramentas.
+
+**Veja também:** [Legion](#24-legion) (alternativa: varredura em painel no navegador) · [Netdiscover](#23-netdiscover) (complemento: lista dispositivos da rede local por ARP)
 
 ## 2.3 Netdiscover — v0.21 { #23-netdiscover }
 
@@ -195,6 +199,8 @@ sudo netdiscover -p -i eth0
 
 **O que observar:** A tabela cresce com IP, MAC e fabricante conforme os dispositivos se comunicam; nenhum pacote é enviado.
 
+**Veja também:** [Masscan](#22-masscan) (complemento: verifica portas em faixas grandes) · [Kismet](09-auditoria-redes-wireless.md#93-kismet) (complemento: mostra dispositivos sem fio ao redor) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: detalha o tráfego da rede)
+
 ## 2.4 Legion — v0.8.1 { #24-legion }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
@@ -249,3 +255,5 @@ sudo legion --web
 ```
 
 **O que observar:** Em `http://127.0.0.1:5000`, ao adicionar a rede ao escopo, os dispositivos aparecem com suas portas e serviços, e cada ferramenta acionada mostra a própria saída.
+
+**Veja também:** [Masscan](#22-masscan) (alternativa: varredura rápida de portas no terminal) · [OpenVAS/GVM](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management) (alternativa: gestão de vulnerabilidades em interface web) · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (complemento: verificações com modelos prontos)
