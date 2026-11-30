@@ -14,7 +14,9 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - "Exemplo de uso" com até 90 palavras, situação em uma frase, um bloco de comando e "O que observar"
     com até 40 palavras;
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
-  - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
+  - uma linha na tabela de abertura do capítulo, com as colunas de COLUNAS, o nome ligado à ficha e os
+    mesmos valores de "Para que serve", Interface e Licença da ficha;
+  - "Atenção", opcional, logo depois de "Prefira outra quando";
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
     com o link apontando para a própria ficha;
   - o quadro de instalação tem passos numerados e pelo menos uma fonte.
@@ -49,6 +51,7 @@ ETIQUETA = re.compile(r'<span class="tool-tag">([^<]+)</span>')
 # Seções numeradas que não são fichas de ferramenta.
 NAO_SAO_FICHAS = {"11.4"}
 QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
+COLUNAS = ["Ferramenta", "Para que serve", "Destaca-se em", "Interface", "Licença", "No Kali"]
 FICHA_RAPIDA = ["Interface", "Licença", "Sistemas", "No Kali", "Site oficial", "Documentação"]
 DETALHE = '??? info "Como funciona"'
 JA_VEM = "Já vem instalada"
@@ -104,8 +107,8 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         erro(arquivo.name, "tabela comparativa ausente")
     else:
         cabecalho = celulas(tabela[0])
-        if cabecalho[0] != "Ferramenta" or cabecalho[-1] != "No Kali":
-            erro(arquivo.name, 'a tabela deve começar em "Ferramenta" e terminar em "No Kali"')
+        if cabecalho != COLUNAS:
+            erro(arquivo.name, f"a tabela deve ter as colunas {COLUNAS}")
         for l in tabela[2:]:
             c = celulas(l)
             if len(c) != len(cabecalho) or not all(c):
@@ -167,6 +170,15 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             esperado = "Instalação avulsa (" if ancora in avulsas_tabela else JA_VEM + " ("
             if not valores["No Kali"].startswith(esperado):
                 erro(onde, '"No Kali" da ficha rápida diferente da tabela do capítulo')
+            linha = linhas[fichas - 1] if fichas <= len(linhas) else []
+            if len(linha) == len(COLUNAS):
+                m_nome = re.fullmatch(r"\[([^\]]+)\]\(#([^)]+)\)", linha[0])
+                if not m_nome or m_nome.group(2) != ancora:
+                    erro(onde, f"o nome na tabela deve ser um link para #{ancora}")
+                if [linha[1], linha[3], linha[4]] != [uso, valores["Interface"], valores["Licença"]]:
+                    erro(onde, "Para que serve, Interface ou Licença da tabela diferentes da ficha")
+        if "**Atenção:**" in corpo and not re.search(r"(?m)^\*\*Prefira outra quando:\*\* .+\n\n\*\*Atenção:\*\* .+\.\n\n\*\*Sintaxe", corpo):
+            erro(onde, '"Atenção" deve vir logo depois de "Prefira outra quando"')
         detalhe = re.findall(r"(?m)^" + re.escape(DETALHE) + r"\n\n((?:    [^\n]+\n|\n)+)", corpo)
         if len(detalhe) != 1:
             erro(onde, f'bloco "Como funciona" aparece {len(detalhe)} vez(es); esperado 1')

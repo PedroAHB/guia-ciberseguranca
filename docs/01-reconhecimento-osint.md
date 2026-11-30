@@ -6,13 +6,13 @@ description: "Técnicas e ferramentas de reconhecimento passivo e OSINT para map
 
 Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, esta etapa concentra-se na coleta de informações em fontes abertas (*Open Source Intelligence* — OSINT) e na correlação de inteligência de ameaças, sem interação direta com a infraestrutura do alvo (técnicas que geram consultas ativas, como a força bruta de DNS, são indicadas nos respectivos exemplos). O objetivo é mapear a superfície de ataque externa — domínios, subdomínios, endereços de e-mail, credenciais expostas e relações organizacionais — minimizando a probabilidade de detecção e maximizando o volume de contexto disponível antes das fases subsequentes, que exigem varreduras e interação ativa contra o ambiente avaliado.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
-| --- | --- | --- | --- | --- |
-| theHarvester | Camada 7, fontes públicas e APIs | Coleta inicial de e-mails, subdomínios e IPs de um domínio | Várias fontes exigem chaves de API; os resultados precisam de validação | Já vem instalada |
-| Recon-ng | *Framework* modular com banco SQLite | Centralizar e correlacionar descobertas por *workspace* | Alguns módulos geram consultas ativas, como a força bruta de DNS | Já vem instalada |
-| Amass | Superfície externa: DNS, ASN e *CT logs* | Inventário profundo de subdomínios e ativos | O modo ativo interage com a infraestrutura do alvo; exige escopo autorizado | Já vem instalada |
-| Maltego | Análise de vínculos em grafo | Correlacionar entidades e visualizar relações | *Transforms* podem rodar em servidores de terceiros, que recebem as consultas | [Instalação avulsa](#14-maltego) |
-| SpiderFoot | Automação OSINT orientada a eventos | Varreduras recursivas e monitoramento contínuo | Execuções amplas geram grande volume de dados para triagem | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [theHarvester](#11-theharvester) | Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas. | Coleta inicial de e-mails, subdomínios e IPs de um domínio; escopo: camada 7, fontes públicas e APIs | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Recon-ng](#12-recon-ng) | Reunir e organizar pesquisas em fontes abertas, com módulos e banco de dados próprio. | Centralizar e correlacionar descobertas por *workspace*; escopo: *Framework* modular com banco SQLite | Terminal | Livre (GPL-3.0) | Já vem instalada |
+| [Amass](#13-owasp-amass) | Mapear subdomínios e outros ativos que uma organização expõe na internet. | Inventário profundo de subdomínios e ativos; escopo: superfície externa: DNS, ASN e *CT logs* | Terminal | Livre (Apache-2.0) | Já vem instalada |
+| [Maltego](#14-maltego) | Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades. | Correlacionar entidades e visualizar relações; escopo: análise de vínculos em grafo | Gráfica | Comercial (proprietária; plano Basic gratuito) | [Instalação avulsa](#14-maltego) |
+| [SpiderFoot](#15-spiderfoot) | Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome. | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos | Web e terminal | Livre (MIT) | Já vem instalada |
 
 ## 1.1 TheHarvester — v4.11.1 { #11-theharvester }
 
@@ -47,6 +47,8 @@ Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, est
 **Escolha quando:** quiser uma coleta inicial e rápida sobre um domínio.
 
 **Prefira outra quando:** precisar de um inventário mais profundo de subdomínios: use o [Amass](#13-owasp-amass).
+
+**Atenção:** Várias fontes exigem chaves de API; os resultados precisam de validação.
 
 **Sintaxe e Comandos Principais:**
 
@@ -104,6 +106,8 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 **Escolha quando:** quiser organizar pesquisas em um ambiente modular com banco próprio.
 
 **Prefira outra quando:** preferir varreduras automáticas com interface web: use o [SpiderFoot](#15-spiderfoot).
+
+**Atenção:** Alguns módulos geram consultas ativas, como a força bruta de DNS.
 
 **Sintaxe e Comandos Principais:**
 
@@ -177,6 +181,8 @@ show hosts
 **Escolha quando:** precisar de um inventário profundo de subdomínios e acompanhar mudanças.
 
 **Prefira outra quando:** só precisar de e-mails e de uma coleta rápida: use o [theHarvester](#11-theharvester).
+
+**Atenção:** O modo ativo interage com a infraestrutura do alvo; exige escopo autorizado.
 
 **Sintaxe e Comandos Principais:**
 
@@ -267,6 +273,8 @@ amass enum -passive -d site.example
 
 **Prefira outra quando:** quiser automatizar a coleta em muitas fontes: use o [SpiderFoot](#15-spiderfoot).
 
+**Atenção:** *Transforms* podem rodar em servidores de terceiros, que recebem as consultas.
+
 **Sintaxe e Comandos Principais:** Apesar de sua natureza inerentemente gráfica, o fluxo de inicialização e o desenvolvimento de módulos customizados (*transforms*) em sistemas *Unix-like* podem ser manipulados via terminal:
 
 ```bash
@@ -326,6 +334,8 @@ maltego
 **Escolha quando:** quiser automatizar pesquisas e ver os resultados no navegador.
 
 **Prefira outra quando:** quiser escolher cada módulo da pesquisa: use o [Recon-ng](#12-recon-ng).
+
+**Atenção:** Execuções amplas geram grande volume de dados para triagem.
 
 **Sintaxe e Comandos Principais:**
 

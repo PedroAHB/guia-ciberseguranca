@@ -9,11 +9,11 @@ Ao longo das fases anteriores, diversos artefatos criptográficos são coletados
 !!! warning "Respeite o escopo e proteja credenciais"
     Trabalhe apenas com hashes e capturas obtidos de forma autorizada. Trate senhas recuperadas como dados sensíveis, limite sua exposição e elimine os artefatos conforme as regras do engajamento.
 
-| Ferramenta | Processamento principal | Melhor aplicação | Ponto forte | No Kali |
-| --- | --- | --- | --- | --- |
-| Hashcat | GPU | Grandes volumes e algoritmos bem identificados | Desempenho, máscaras e regras | Já vem instalada |
-| John the Ripper | CPU e OpenCL na edição Jumbo | Formatos variados e arquivos protegidos | Detecção de formato e conversores `*2john` | Já vem instalada |
-| Crunch | CPU/geração de arquivo | Padrões previsíveis e *wordlists* direcionadas | Controle exato de comprimento e caracteres | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Hashcat](#81-hashcat) | Avaliar a força de senhas a partir de *hashes*, usando GPU. | Grandes volumes e algoritmos bem identificados; processamento: GPU; ponto forte: desempenho, máscaras e regras | Terminal | Livre (MIT) | Já vem instalada |
+| [John the Ripper](#82-john-the-ripper) | Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos. | Formatos variados e arquivos protegidos; processamento: CPU e OpenCL na edição Jumbo; ponto forte: detecção de formato e conversores `*2john` | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
+| [Crunch](#83-crunch) | Gerar listas de palavras com tamanho e caracteres definidos. | Padrões previsíveis e *wordlists* direcionadas; processamento: CPU/geração de arquivo; ponto forte: controle exato de comprimento e caracteres | Terminal | Livre (GPL-2.0) | Já vem instalada |
 
 ## 8.1 Hashcat — v7.1.2 { #81-hashcat }
 

@@ -9,12 +9,12 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 !!! warning "Exija autorização e controle a intensidade"
     Varreduras ativas geram tráfego diretamente contra o ambiente avaliado. Confirme o escopo por escrito, defina limites de taxa e acompanhe a disponibilidade dos serviços críticos durante a execução.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
-| --- | --- | --- | --- | --- |
-| Nmap | Camadas 3–7 | Descoberta detalhada, versões, SO e NSE | Varreduras agressivas podem gerar alertas ou impacto | Já vem instalada |
-| Masscan | Camadas 3–4, grande escala | Triagem extremamente rápida de portas | Taxas elevadas podem saturar links e equipamentos | Já vem instalada |
-| Netdiscover | Camada 2, rede local | Descoberta ARP ativa ou passiva | Limitado ao domínio de broadcast | Já vem instalada |
-| Legion | Orquestração gráfica | Centralizar enumeração e evidências | Automação deve ser revisada antes da execução | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Nmap](#21-nmap-network-mapper) | Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede. | Descoberta detalhada, versões, SO e NSE; escopo: camadas 3–7 | Terminal (gráfica com o Zenmap) | Livre, com licença própria (NPSL) | Já vem instalada |
+| [Masscan](#22-masscan) | Varrer portas em faixas de rede muito grandes com alta velocidade. | Triagem extremamente rápida de portas; escopo: camadas 3–4, grande escala | Terminal | Livre (AGPL-3.0) | Já vem instalada |
+| [Netdiscover](#23-netdiscover) | Encontrar dispositivos ativos na rede local por meio do protocolo ARP. | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local | Terminal | Livre (GPL-3.0) | Já vem instalada |
+| [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Centralizar enumeração e evidências; escopo: orquestração gráfica | Gráfica e web | Livre (GPL-3.0) | Já vem instalada |
 
 ## 2.1 Nmap (Network Mapper) — v7.99 { #21-nmap-network-mapper }
 
@@ -50,6 +50,8 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 **Escolha quando:** precisar de detalhes sobre dispositivos, portas e serviços de uma rede.
 
 **Prefira outra quando:** só precisar verificar portas em faixas enormes com rapidez: use o [Masscan](#22-masscan).
+
+**Atenção:** Varreduras agressivas podem gerar alertas ou impacto.
 
 **Sintaxe e Comandos Principais:**
 
@@ -112,6 +114,8 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 **Prefira outra quando:** precisar de versões, sistema operacional ou verificações detalhadas: use o [Nmap](#21-nmap-network-mapper).
 
+**Atenção:** Taxas elevadas podem saturar links e equipamentos.
+
 **Sintaxe e Comandos Principais:**
 
 ```bash
@@ -163,6 +167,8 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 **Escolha quando:** quiser listar rapidamente os dispositivos da rede local.
 
 **Prefira outra quando:** precisar ver portas e serviços ou alcançar outras redes: use o [Nmap](#21-nmap-network-mapper).
+
+**Atenção:** Limitado ao domínio de broadcast.
 
 **Sintaxe e Comandos Principais:**
 
@@ -222,6 +228,8 @@ sudo netdiscover -p -i eth0
 **Escolha quando:** preferir uma interface gráfica que reúna várias ferramentas.
 
 **Prefira outra quando:** quiser controlar cada varredura no terminal: use o [Nmap](#21-nmap-network-mapper).
+
+**Atenção:** Automação deve ser revisada antes da execução.
 
 **Sintaxe e Comandos Principais:** Sendo uma aplicação estritamente gráfica, a interação via CLI é limitada à inicialização com privilégios elevados para garantir o funcionamento adequado dos manipuladores de rede (*raw sockets*) do Nmap e Masscan.
 

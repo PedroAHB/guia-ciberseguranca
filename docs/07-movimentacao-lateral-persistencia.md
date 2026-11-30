@@ -6,11 +6,11 @@ description: "Ferramentas para pivoting, tunelamento, movimentação lateral e a
 
 Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta fase concentra-se em expandir o alcance do comprometimento através de segmentos de rede internos inacessíveis diretamente, bem como em garantir mecanismos de acesso remoto duradouros. O foco técnico recai sobre o tunelamento de tráfego, o roteamento de ferramentas ofensivas através de hosts pivô e o estabelecimento de canais de acesso persistentes.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
-| --- | --- | --- | --- | --- |
-| Chisel | Tunelamento TCP/UDP sobre HTTP/WebSocket | Alcançar segmentos internos a partir de um host pivô | Contorna *firewalls* de saída; mantenha apenas durante o teste autorizado | [Instalação avulsa](#71-chisel) |
-| Proxychains-ng | Redirecionamento de conexões por cadeia de *proxies* | Rotear ferramentas sem suporte nativo a *proxy* | Depende de um *proxy* já estabelecido, como um túnel SOCKS5 | Já vem instalada |
-| Evil-WinRM | *Shell* remota via WinRM (portas 5985/5986) | Acesso interativo a hosts Windows | Exige credenciais válidas e WinRM habilitado no alvo | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Chisel](#71-chisel) | Criar túneis TCP e UDP sobre HTTP entre duas máquinas. | Alcançar segmentos internos a partir de um host pivô; escopo: tunelamento TCP/UDP sobre HTTP/WebSocket | Terminal | Livre (MIT) | [Instalação avulsa](#71-chisel) |
+| [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) | Terminal | Livre (LGPL-3.0) | Já vem instalada |
 
 ## 7.1 Chisel — v1.11.8 { #71-chisel }
 
@@ -67,6 +67,8 @@ Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta 
 **Escolha quando:** precisar criar um túnel entre duas máquinas.
 
 **Prefira outra quando:** já tiver um *proxy* e só precisar que um programa o use: use o [ProxyChains-NG](#72-proxychains).
+
+**Atenção:** Contorna *firewalls* de saída; mantenha apenas durante o teste autorizado.
 
 **Sintaxe e Comandos Principais:**
 
@@ -129,6 +131,8 @@ chisel client 203.0.113.50:8000 R:socks
 
 **Prefira outra quando:** precisar criar o túnel: use o [Chisel](#71-chisel).
 
+**Atenção:** Depende de um *proxy* já estabelecido, como um túnel SOCKS5.
+
 **Sintaxe e Comandos Principais:**
 
 ```bash
@@ -187,6 +191,8 @@ proxychains nmap -sT -Pn 192.168.20.10
 **Escolha quando:** precisar de um terminal remoto em uma máquina Windows com WinRM.
 
 **Prefira outra quando:** precisar verificar várias máquinas de uma vez: use o [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc).
+
+**Atenção:** Exige credenciais válidas e WinRM habilitado no alvo.
 
 **Sintaxe e Comandos Principais:**
 

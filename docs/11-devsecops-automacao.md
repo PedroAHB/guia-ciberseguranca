@@ -9,11 +9,11 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 !!! tip "Use códigos de saída como *quality gates*"
     Configure as ferramentas para retornar um código diferente de zero quando os critérios de risco forem violados. Dessa forma, o próprio sistema de CI bloqueia a promoção do artefato sem depender de análise manual.
 
-| Ferramenta | Categoria | Analisa | Saída útil em CI | No Kali |
-| --- | --- | --- | --- | --- |
-| Trivy | SCA, contêineres e IaC | Imagens, dependências, segredos e configurações | SARIF, JSON, SBOM e código de saída | [Instalação avulsa](#111-trivy) |
-| Checkov | IaC | Terraform, Kubernetes, CloudFormation e outros | CLI, JSON, JUnit XML e SARIF | [Instalação avulsa](#112-checkov) |
-| Semgrep | SAST | Código-fonte por padrões e análise semântica | SARIF, JSON e resultados incrementais | [Instalação avulsa](#113-semgrep) |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Trivy](#111-trivy) | Encontrar vulnerabilidades, segredos e erros de configuração em contêineres, código e infraestrutura. | Imagens, dependências, segredos e configurações; categoria: SCA, contêineres e IaC; saída em CI: SARIF, JSON, SBOM e código de saída | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#111-trivy) |
+| [Checkov](#112-checkov) | Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes. | Terraform, Kubernetes, CloudFormation e outros; categoria: IaC; saída em CI: CLI, JSON, JUnit XML e SARIF | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#112-checkov) |
+| [Semgrep](#113-semgrep) | Encontrar falhas e padrões inseguros em código-fonte. | Código-fonte por padrões e análise semântica; categoria: SAST; saída em CI: SARIF, JSON e resultados incrementais | Terminal | Livre (LGPL-2.1, edição Community) | [Instalação avulsa](#113-semgrep) |
 
 ## 11.1 Trivy — v0.72.0 { #111-trivy }
 

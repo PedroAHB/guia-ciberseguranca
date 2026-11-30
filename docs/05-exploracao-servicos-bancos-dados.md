@@ -6,12 +6,12 @@ description: "Ferramentas para exploração autorizada de serviços de rede, cre
 
 Esta fase representa o ponto de transição entre a identificação teórica de falhas e a obtenção prática de acesso não autorizado. O objetivo é operacionalizar as vulnerabilidades mapeadas nas fases anteriores através da execução de *exploits*, ataques de injeção e tentativas de autenticação, culminando no comprometimento inicial (*Initial Access*) de um serviço, host ou banco de dados.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
-| --- | --- | --- | --- | --- |
-| Metasploit Framework | Exploração modular e pós-exploração | Validar vulnerabilidades conhecidas de forma controlada | *Exploits* podem afetar a disponibilidade; use apenas no escopo autorizado | Já vem instalada |
-| SearchSploit | Consulta *offline* ao Exploit-DB | Verificar se há *exploit* público para uma versão | Revise o código público antes de qualquer execução | Já vem instalada |
-| Hydra | Autenticação *online* em serviços de rede | Testar senhas fracas em serviços expostos | Sujeito a *rate limiting*, bloqueio de contas e detecção por IDS/IPS | Já vem instalada |
-| NetExec | *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Validar credenciais e privilégios em escala | Tentativas em massa podem bloquear contas e gerar alertas | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Metasploit Framework](#51-metasploit-framework) | Verificar e validar vulnerabilidades conhecidas com uma grande biblioteca de módulos. | Validar vulnerabilidades conhecidas de forma controlada; escopo: exploração modular e pós-exploração | Terminal | Livre (BSD-3-Clause) | Já vem instalada |
+| [SearchSploit](#52-searchsploit) | Pesquisar, sem internet, *exploits* e provas de conceito publicados no Exploit-DB. | Verificar se há *exploit* público para uma versão; escopo: consulta *offline* ao Exploit-DB | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
+| [Hydra](#53-hydra) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede | Terminal (gráfica com o xHydra) | Livre (AGPL-3.0) | Já vem instalada |
+| [NetExec](#54-netexec-nxc) | Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*. | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Terminal | Livre (BSD-2-Clause) | Já vem instalada |
 
 ## 5.1 Metasploit Framework — v6.4.145 { #51-metasploit-framework }
 
@@ -49,6 +49,8 @@ Esta fase representa o ponto de transição entre a identificação teórica de 
 **Escolha quando:** quiser validar vulnerabilidades em laboratório com uma grande biblioteca.
 
 **Prefira outra quando:** só quiser saber se existe *exploit* público: use o [SearchSploit](#52-searchsploit).
+
+**Atenção:** *Exploits* podem afetar a disponibilidade; use apenas no escopo autorizado.
 
 **Sintaxe e Comandos Principais:**
 
@@ -115,6 +117,8 @@ show options
 
 **Prefira outra quando:** quiser validar a falha com módulos prontos: use o [Metasploit Framework](#51-metasploit-framework).
 
+**Atenção:** Revise o código público antes de qualquer execução.
+
 **Sintaxe e Comandos Principais:**
 
 ```bash
@@ -178,6 +182,8 @@ searchsploit proftpd 1.3.5
 
 **Prefira outra quando:** o ambiente for Windows ou *Active Directory*: use o [NetExec](#54-netexec-nxc).
 
+**Atenção:** Sujeito a *rate limiting*, bloqueio de contas e detecção por IDS/IPS.
+
 **Sintaxe e Comandos Principais:**
 
 ```bash
@@ -237,6 +243,8 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 **Escolha quando:** quiser avaliar credenciais e permissões em muitas máquinas Windows.
 
 **Prefira outra quando:** precisar testar senhas em protocolos variados: use o [Hydra](#53-hydra).
+
+**Atenção:** Tentativas em massa podem bloquear contas e gerar alertas.
 
 **Sintaxe e Comandos Principais:**
 

@@ -6,11 +6,11 @@ description: "Ferramentas para auditoria autorizada de redes sem fio, captura de
 
 Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diretamente na Camada 1 e 2 do modelo OSI, através da manipulação de interfaces de rádio frequência. O foco recai sobre a interceptação passiva de tráfego eletromagnético, a exploração de falhas criptográficas e de implementação nos protocolos de segurança Wi-Fi (WEP/WPA/WPA2/WPS) e a auditoria de outros meios de comunicação sem fio, como Bluetooth.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
-| --- | --- | --- | --- | --- |
-| Aircrack-ng | Camadas 1–2, Wi-Fi 802.11 | Auditar a robustez de redes WEP/WPA/WPA2 | Exige placa com modo monitor; a desautenticação interrompe clientes legítimos | Já vem instalada |
-| Wifite | Orquestração de ferramentas *wireless* | Automatizar auditorias de redes sem fio | A automação ampla pode atingir redes fora do escopo; defina o alvo | Já vem instalada |
-| Kismet | *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Inventário e detecção de redes e dispositivos sem fio | Captura tráfego de terceiros dentro do alcance do rádio | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Aircrack-ng](#91-aircrack-ng) | Monitorar redes Wi-Fi e avaliar a segurança de WEP, WPA e WPA2. | Auditar a robustez de redes WEP/WPA/WPA2; escopo: camadas 1–2, Wi-Fi 802.11 | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Wifite](#92-wifite) | Automatizar a avaliação de redes Wi-Fi com outras ferramentas. | Automatizar auditorias de redes sem fio; escopo: orquestração de ferramentas *wireless* | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Kismet](#93-kismet) | Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio. | Inventário e detecção de redes e dispositivos sem fio; escopo: *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Web | Livre (GPL-2.0) | Já vem instalada |
 
 ## 9.1 Aircrack-ng — v1.7 { #91-aircrack-ng }
 
@@ -46,6 +46,8 @@ Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diret
 **Escolha quando:** quiser controlar cada parte da avaliação de uma rede Wi-Fi.
 
 **Prefira outra quando:** preferir automatizar a avaliação: use o [Wifite](#92-wifite).
+
+**Atenção:** Exige placa com modo monitor; a desautenticação interrompe clientes legítimos.
 
 **Sintaxe e Comandos Principais:**
 
@@ -113,6 +115,8 @@ sudo airodump-ng wlan0mon
 
 **Prefira outra quando:** quiser controlar cada ferramenta: use o [Aircrack-ng](#91-aircrack-ng).
 
+**Atenção:** A automação ampla pode atingir redes fora do escopo; defina o alvo.
+
 **Sintaxe e Comandos Principais:**
 
 ```bash
@@ -173,6 +177,8 @@ sudo wifite --bssid AA:BB:CC:DD:EE:FF
 **Escolha quando:** quiser monitorar redes e dispositivos sem fio de forma passiva.
 
 **Prefira outra quando:** precisar avaliar a senha de uma rede Wi-Fi: use o [Aircrack-ng](#91-aircrack-ng).
+
+**Atenção:** Captura tráfego de terceiros dentro do alcance do rádio.
 
 **Sintaxe e Comandos Principais:**
 

@@ -6,12 +6,12 @@ description: "Ferramentas para identificar, validar e priorizar vulnerabilidades
 
 Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico realizado na fase anterior](02-enumeracao-mapeamento-rede.md) para a identificação ativa e triagem de falhas de segurança. O objetivo é correlacionar os serviços e versões descobertos com bancos de dados de vulnerabilidades conhecidas (CVEs), além de auditar configurações sistêmicas (*misconfigurations*) e credenciais padrão.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
-| --- | --- | --- | --- | --- |
-| Nuclei | Camada 7 e protocolos de rede, via *templates* YAML | Verificações rápidas e automatizadas em esteiras CI/CD | *Templates* enviam requisições reais; filtre por *tags* e severidade | Já vem instalada |
-| Nessus | Rede e auditoria autenticada do sistema | Conformidade (CIS, PCI-DSS) e varreduras com credenciais | Solução proprietária; varreduras autenticadas exigem credenciais dedicadas | [Instalação avulsa](#32-nessus) |
-| OpenVAS/GVM | Arquitetura de serviços com feed comunitário | Gestão de vulnerabilidades *open source* com varreduras autenticadas | Exige sincronizar os feeds e validar a instalação antes do uso | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
-| Nikto | Servidores HTTP/HTTPS | Encontrar falhas de configuração triviais em servidores web | Ferramenta ruidosa, com grande volume de requisições | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Nuclei](#31-nuclei) | Procurar vulnerabilidades e configurações inseguras conhecidas com modelos prontos ou personalizados. | Verificações rápidas e automatizadas em esteiras CI/CD; escopo: camada 7 e protocolos de rede, via *templates* YAML | Terminal | Livre (MIT) | Já vem instalada |
+| [Nessus](#32-nessus) | Analisar vulnerabilidades e conformidade em sistemas, com produto comercial e interface web. | Conformidade (CIS, PCI-DSS) e varreduras com credenciais; escopo: rede e auditoria autenticada do sistema | Web | Comercial (proprietária; edição Essentials gratuita) | [Instalação avulsa](#32-nessus) |
+| [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) | Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web. | Gestão de vulnerabilidades *open source* com varreduras autenticadas; escopo: arquitetura de serviços com feed comunitário | Web | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
+| [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
 
 ## 3.1 Nuclei — v3.11.0 { #31-nuclei }
 
@@ -46,6 +46,8 @@ Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico rea
 **Escolha quando:** quiser verificações rápidas e automatizadas com modelos.
 
 **Prefira outra quando:** precisar de varreduras autenticadas e relatórios de conformidade: use o [Nessus](#32-nessus).
+
+**Atenção:** *Templates* enviam requisições reais; filtre por *tags* e severidade.
 
 **Sintaxe e Comandos Principais:**
 
@@ -128,6 +130,8 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 **Escolha quando:** precisar de conformidade e relatórios em um produto comercial.
 
 **Prefira outra quando:** quiser uma plataforma de código aberto: use o [OpenVAS](#33-openvas-greenbone-vulnerability-management).
+
+**Atenção:** Solução proprietária; varreduras autenticadas exigem credenciais dedicadas.
 
 **Sintaxe e Comandos Principais:** Sendo uma plataforma *Enterprise* cuja operação interativa ocorre primariamente através de sua interface gráfica (GUI), a interação via terminal no Kali Linux restringe-se ao controle do *daemon* e manutenção do *backend*:
 
@@ -217,6 +221,8 @@ sudo systemctl start nessusd
 
 **Prefira outra quando:** só precisar de verificações rápidas no terminal: use o [Nuclei](#31-nuclei).
 
+**Atenção:** Exige sincronizar os feeds e validar a instalação antes do uso.
+
 **Sintaxe e Comandos Principais:** A interação em terminal no Kali Linux é primariamente focada na gestão da infraestrutura da ferramenta, sendo a execução de varreduras conduzida pela interface web:
 
 ```bash
@@ -274,6 +280,8 @@ sudo gvm-start
 **Escolha quando:** quiser conferir rapidamente a configuração de um servidor web.
 
 **Prefira outra quando:** quiser escolher verificações por tema e severidade: use o [Nuclei](#31-nuclei).
+
+**Atenção:** Ferramenta ruidosa, com grande volume de requisições.
 
 **Sintaxe e Comandos Principais:**
 

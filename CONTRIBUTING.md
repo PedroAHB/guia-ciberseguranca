@@ -60,8 +60,9 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 6. Bloco recolhível `??? info "Como funciona"`, com a descrição técnica em 2 ou 3 parágrafos
 7. `Principais Funcionalidades`, em tabela `Função` / `Para que é útil`, sem detalhar como executar
 8. `**Escolha quando:**` e `**Prefira outra quando:**`, uma frase cada; a segunda termina com link para outra ferramenta do guia
-9. `Sintaxe e Comandos Principais`
-10. `**Exemplo de uso:**`, com até 90 palavras: `**Situação:**` (uma frase, em laboratório próprio e sem história de invasão), um bloco de comando e `**O que observar:**` (até 40 palavras). Cada exemplo vale sozinho, sem depender de outra ficha
+9. `**Atenção:**`, opcional, com o principal cuidado em uma frase
+10. `Sintaxe e Comandos Principais`
+11. `**Exemplo de uso:**`, com até 90 palavras: `**Situação:**` (uma frase, em laboratório próprio e sem história de invasão), um bloco de comando e `**O que observar:**` (até 40 palavras). Cada exemplo vale sozinho, sem depender de outra ficha
 
 As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
 
@@ -72,7 +73,7 @@ As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "E
 
 Para mudar o vocabulário, atualize esta tabela e as constantes `ASSUNTO` e `FORMA` do script.
 
-A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida. Inclua-a também no cartão da categoria, na home, e no [índice de ferramentas](docs/indice-ferramentas.md), em ordem alfabética, e em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md). Se for de instalação avulsa, marque-a com um asterisco nesses três lugares e acrescente-a à seção "Instalação das ferramentas". Outros quadros de aviso são opcionais.
+A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com o nome ligado à ficha, os mesmos "Para que serve", Interface e Licença da ficha e a coluna "No Kali" preenchida. Inclua-a também no cartão da categoria, na home, e no [índice de ferramentas](docs/indice-ferramentas.md), em ordem alfabética, e em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md). Se for de instalação avulsa, marque-a com um asterisco nesses três lugares e acrescente-a à seção "Instalação das ferramentas". Outros quadros de aviso são opcionais.
 
 O build check confere esse formato em cada PR. Para rodar localmente:
 

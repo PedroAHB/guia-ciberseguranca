@@ -9,12 +9,12 @@ Diferente das fases anteriores, voltadas à infraestrutura e rede, esta seção 
 !!! warning "Proteja dados e ambientes produtivos"
     Testes ativos podem alterar dados, disparar transações e degradar aplicações. Prefira ambientes de homologação, use contas dedicadas e registre limites claros para ataques automatizados.
 
-| Ferramenta | Abordagem | Melhor aplicação | Automação | No Kali |
-| --- | --- | --- | --- | --- |
-| Burp Suite | Proxy e testes manuais/assistidos | Validação lógica e manipulação fina de requisições | Parcial; recursos avançados dependem da edição | Já vem instalada |
-| ZAP | Proxy e DAST aberto | Varredura automatizada em esteiras CI/CD | Alta, com CLI, API e Automation Framework | [Instalação avulsa](#42-zap-zed-attack-proxy) |
-| SQLmap | Exploração especializada de SQLi | Confirmação e enumeração controlada de injeções SQL | Alta, orientada a parâmetros/requisições | Já vem instalada |
-| ffuf | *Fuzzing* HTTP | Descoberta de conteúdo, parâmetros e *virtual hosts* | Alta, com filtros e saída estruturada | Já vem instalada |
+| Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
+| --- | --- | --- | --- | --- | --- |
+| [Burp Suite](#41-burp-suite) | Interceptar, inspecionar e modificar o tráfego de aplicações web durante testes. | Validação lógica e manipulação fina de requisições; abordagem: proxy e testes manuais/assistidos; automação: parcial; recursos avançados dependem da edição | Gráfica | Comercial (proprietária; edição Community gratuita) | Já vem instalada |
+| [ZAP](#42-zap-zed-attack-proxy) | Testar aplicações web com *proxy* e *scanner* automático de código aberto. | Varredura automatizada em esteiras CI/CD; abordagem: proxy e DAST aberto; automação: alta, com CLI, API e Automation Framework | Gráfica e terminal | Livre (Apache-2.0) | [Instalação avulsa](#42-zap-zed-attack-proxy) |
+| [SQLmap](#43-sqlmap) | Detectar e confirmar falhas de injeção SQL em aplicações web. | Confirmação e enumeração controlada de injeções SQL; abordagem: exploração especializada de SQLi; automação: alta, orientada a parâmetros/requisições | Terminal | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) | Já vem instalada |
+| [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada | Terminal | Livre (MIT) | Já vem instalada |
 
 ## 4.1 Burp Suite — v2026.7 { #41-burp-suite }
 
