@@ -40,7 +40,7 @@ O hook do [gitleaks](https://github.com/gitleaks/gitleaks) roda em todo commit e
 
 | Caminho | Conteúdo |
 | ------- | -------- |
-| `docs/NN-*.md` | Capítulos do guia, na ordem do ciclo de vida do pentest |
+| `docs/NN-*.md` | Capítulos do guia, um por categoria de ferramentas |
 | `docs/assets/` | Imagens e CSS |
 | `overrides/` | Templates customizados do tema Material |
 | `mkdocs.yml` | Configuração do site e navegação (`nav:`) |

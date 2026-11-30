@@ -1,5 +1,5 @@
 site_name: Guia Cibersegurança Kali
-site_description: Guia técnico e acadêmico de ferramentas de cibersegurança para Kali Linux, organizado segundo o ciclo de vida do pentest.
+site_description: "Catálogo das principais ferramentas de cibersegurança para Kali Linux, em 11 categorias: o que cada uma faz, para que serve e como é o uso básico."
 site_author: Pedro Augusto Hackner Bittencourt
 site_url: https://PedroAHB.github.io/guia-ciberseguranca/
 

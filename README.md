@@ -7,15 +7,15 @@
 [![CodeQL](https://github.com/PedroAHB/guia-ciberseguranca/actions/workflows/codeql.yml/badge.svg)](https://github.com/PedroAHB/guia-ciberseguranca/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/PedroAHB/guia-ciberseguranca/badge)](https://scorecard.dev/viewer/?uri=github.com/PedroAHB/guia-ciberseguranca)
 
-Guia técnico e acadêmico para a exploração sistemática do ecossistema Kali Linux, documentando de forma estruturada e progressiva o ferramental aplicado em auditorias de cibersegurança, gestão de infraestrutura de TI e integração de práticas DevSecOps.
+Guia que reúne as principais ferramentas de cibersegurança para Kali Linux, divididas em 11 categorias, e explica o que cada uma faz, para que serve e como é o uso básico.
 
-Fundamentado em metodologias padrão da indústria, como o *Penetration Testing Execution Standard* (PTES) e a *Cyber Kill Chain*, o guia categoriza as ferramentas em conformidade com o ciclo de vida do *pentest* — evoluindo do mapeamento inicial da superfície de ataque (OSINT) até a automação contínua de segurança em *pipelines* CI/CD.
+Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada uma tem sua própria ficha, com descrição, principais funcionalidades, comandos básicos e um exemplo. Consulte as categorias em qualquer ordem, conforme o que você precisa encontrar.
 
 **Site publicado:** https://PedroAHB.github.io/guia-ciberseguranca/
 
 ## Estrutura do conteúdo
 
-O guia é dividido em 11 capítulos, cada um cobrindo uma fase do ciclo de vida do pentest:
+O guia é dividido em 11 capítulos, cada um cobrindo uma categoria de ferramentas:
 
 1. Reconhecimento Passivo e OSINT
 2. Enumeração Ativa e Mapeamento de Rede
