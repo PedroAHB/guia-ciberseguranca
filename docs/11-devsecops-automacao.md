@@ -15,7 +15,7 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 | [Checkov](#112-checkov) | Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes. | Terraform, Kubernetes, CloudFormation e outros; categoria: IaC; saída em CI: CLI, JSON, JUnit XML e SARIF | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#112-checkov) |
 | [Semgrep](#113-semgrep) | Encontrar falhas e padrões inseguros em código-fonte. | Código-fonte por padrões e análise semântica; categoria: SAST; saída em CI: SARIF, JSON e resultados incrementais | Terminal | Livre (LGPL-2.1, edição Community) | [Instalação avulsa](#113-semgrep) |
 
-## 11.1 Trivy — v0.72.0 { #111-trivy }
+## 11.1 Trivy — v0.76.2 { #111-trivy }
 
 <span class="tool-tag">contêineres</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -49,9 +49,9 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 
 ??? info "Como funciona"
 
-    O Trivy, desenvolvido em Go pela Aqua Security, é um *scanner* de segurança unificado e abrangente, projetado para consolidar múltiplas superfícies de análise (imagens de contêiner, sistemas de arquivos, repositórios Git e definições IaC) em uma única ferramenta de execução rápida.
+    O Trivy, desenvolvido em Go pela Aqua Security, é um *scanner* de segurança que analisa, com a mesma ferramenta, imagens de contêiner, sistemas de arquivos, repositórios Git, *clusters* Kubernetes e definições IaC.
 
-    Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) mantidos em cache local para varreduras subsequentes de alta velocidade, sem exigir conectividade repetida com serviços externos.
+    Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) baixados e atualizados automaticamente e mantidos em cache local.
 
 **Principais Funcionalidades:**
 
@@ -93,7 +93,7 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 **O que observar:** A tabela com pacote, versão instalada, versão corrigida e CVE; o código de saída 1 indica que algo foi encontrado.
 
-## 11.2 Checkov — v3.3.8 { #112-checkov }
+## 11.2 Checkov — v3.4.12 { #112-checkov }
 
 <span class="tool-tag">código</span> <span class="tool-tag">contêineres</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -127,18 +127,18 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 ??? info "Como funciona"
 
-    O Checkov, desenvolvido em Python pela Bridgecrew (Palo Alto Networks), é uma ferramenta de análise estática (SAST) especializada exclusivamente na auditoria de Infraestrutura como Código (IaC). Em baixo nível, a ferramenta realiza o *parsing* sintático completo de arquivos de definição de infraestrutura (Terraform, CloudFormation, Kubernetes YAML, ARM Templates, Dockerfile), convertendo-os em uma representação de grafo abstrato de recursos e suas propriedades.
+    O Checkov, desenvolvido em Python pela Bridgecrew (Palo Alto Networks), é uma ferramenta de análise estática voltada a Infraestrutura como Código (IaC), que também procura segredos e analisa dependências. Em baixo nível, a ferramenta realiza o *parsing* sintático completo de arquivos de definição de infraestrutura (Terraform, CloudFormation, Kubernetes YAML, ARM Templates, Dockerfile), convertendo-os em uma representação de grafo abstrato de recursos e suas propriedades.
 
-    Sobre essa representação estruturada, a ferramenta aplica centenas de políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
+    Sobre essa representação estruturada, a ferramenta aplica mais de mil políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
 
 **Principais Funcionalidades:**
 
 | Função | Para que é útil |
 | --- | --- |
-| Políticas prontas | Verificar centenas de regras em Terraform, CloudFormation, Kubernetes, Helm, Dockerfile e ARM. |
+| Políticas prontas | Verificar mais de mil regras em Terraform, CloudFormation, Kubernetes, Helm, Dockerfile e ARM. |
 | Segredos | Achar senhas e chaves em arquivos de infraestrutura. |
 | Políticas próprias | Criar regras da organização em Python ou YAML. |
-| Conformidade | Relacionar resultados a CIS, PCI-DSS, SOC2 e HIPAA. |
+| Conformidade | Verificar itens de referências como o CIS e o AWS Foundations Benchmark. |
 | Exceções registradas | Ignorar casos justificados sem perder o histórico. |
 
 **Escolha quando:** o foco for infraestrutura como código, com políticas e conformidade.
@@ -157,7 +157,7 @@ checkov -f [caminho_do_arquivo.tf] -o junitxml
 # Varredura ignorando explicitamente uma verificação específica pelo seu identificador
 checkov -d [caminho_do_diretorio] --skip-check [ID_da_verificacao]
 
-# Varredura filtrando exclusivamente por um framework de conformidade regulatório específico
+# Varredura só de arquivos Terraform, com saída compacta
 checkov -d [caminho_do_diretorio] --framework terraform --compact
 ```
 
@@ -171,7 +171,7 @@ checkov -d ./infraestrutura_terraform --compact
 
 **O que observar:** O total de verificações aprovadas e reprovadas e, para cada reprovação, o identificador, o arquivo e as linhas.
 
-## 11.3 Semgrep — v1.170.0 { #113-semgrep }
+## 11.3 Semgrep — v1.187.0 { #113-semgrep }
 
 <span class="tool-tag">código</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -209,17 +209,17 @@ checkov -d ./infraestrutura_terraform --compact
 
     Em baixo nível, a ferramenta realiza o *parsing* do código-fonte em uma Árvore de Sintaxe Abstrata (AST) genérica e independente de linguagem, sobre a qual aplica regras de correspondência de padrões (*pattern matching*) escritas em uma sintaxe declarativa YAML que se assemelha intencionalmente ao próprio código-fonte alvo, mas com suporte a metavariáveis (ex: $VAR) que capturam expressões arbitrárias.
 
-    Essa abordagem permite que analistas de segurança escrevam regras customizadas de detecção (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada) com uma curva de aprendizado significativamente menor do que a exigida por ferramentas SAST tradicionais baseadas em análise de fluxo de dados complexa.
+    Isso permite escrever regras próprias (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada). Na edição Community, a análise se limita a uma função ou a um arquivo por vez.
 
 **Principais Funcionalidades:**
 
 | Função | Para que é útil |
 | --- | --- |
-| Várias linguagens | Analisar código em Python, JavaScript, Go, Java, C e outras. |
+| Várias linguagens | Analisar código em mais de 30 linguagens, como Python, JavaScript, Go, Java e C. |
 | Regras em YAML | Escrever padrões legíveis e flexíveis. |
 | Registro de regras | Usar regras prontas, relacionadas ao *OWASP Top 10* e à CWE. |
 | Falhas por linguagem | Encontrar problemas como injeção de comandos e desserialização insegura. |
-| Execução incremental | Analisar só o que mudou, em *pipelines* de CI/CD. |
+| Execução incremental | Ver só os achados novos desde um *commit*, em *pipelines* de CI/CD. |
 
 **Escolha quando:** quiser encontrar falhas no código-fonte da aplicação.
 
@@ -234,7 +234,7 @@ semgrep --config p/owasp-top-ten [caminho_do_diretorio]
 # Varredura utilizando um arquivo de regras customizado escrito pelo próprio analista
 semgrep --config [caminho_regra_customizada.yaml] [caminho_do_diretorio]
 
-# Varredura restrita exclusivamente aos arquivos alterados em relação a uma branch base (análise incremental)
+# Exibição apenas dos achados que não existiam no commit de base (análise incremental)
 semgrep --config auto --baseline-commit [hash_do_commit_base]
 
 # Varredura com saída estruturada em formato SARIF, integrável a plataformas de gestão de vulnerabilidades

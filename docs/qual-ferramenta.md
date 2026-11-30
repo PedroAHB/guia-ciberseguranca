@@ -72,7 +72,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
 | Procurar vulnerabilidades em uma imagem de contêiner | [Trivy](11-devsecops-automacao.md#111-trivy)\* | Quiser analisar o sistema da imagem e as dependências, ou gerar um SBOM. |
-| Revisar Terraform, Kubernetes e outras definições de infraestrutura | [Checkov](11-devsecops-automacao.md#112-checkov)\* · [Trivy](11-devsecops-automacao.md#111-trivy)\* | Checkov para políticas personalizadas e relatórios de conformidade; Trivy para reunir essa e outras análises em uma ferramenta. |
+| Revisar Terraform, Kubernetes e outras definições de infraestrutura | [Checkov](11-devsecops-automacao.md#112-checkov)\* · [Trivy](11-devsecops-automacao.md#111-trivy)\* | Checkov para políticas personalizadas e referências como o CIS; Trivy para reunir essa e outras análises em uma ferramenta. |
 | Encontrar segredos expostos | [Trivy](11-devsecops-automacao.md#111-trivy)\* · [Checkov](11-devsecops-automacao.md#112-checkov)\* | Trivy para código e imagens; Checkov para arquivos de infraestrutura. |
 | Encontrar falhas no código-fonte | [Semgrep](11-devsecops-automacao.md#113-semgrep)\* | Quiser regras prontas ou próprias para várias linguagens. |
 
