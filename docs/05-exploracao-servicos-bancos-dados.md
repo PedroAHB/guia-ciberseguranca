@@ -15,7 +15,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 
 **Também úteis nesta categoria:** [SQLmap](04-seguranca-web-apis.md#43-sqlmap), para avaliar falhas de injeção que expõem bancos de dados.
 
-## 5.1 Metasploit Framework — v6.4.145 { #51-metasploit-framework }
+## 5.1 Metasploit Framework — v6.5.13 { #51-metasploit-framework }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -32,7 +32,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 
 ??? info "Como funciona"
 
-    O Metasploit Framework, mantido pela Rapid7 e desenvolvido primariamente em Ruby, é a plataforma de exploração modular mais consolidada da indústria, estruturando o ciclo completo de um ataque em componentes reutilizáveis e interoperáveis.
+    O Metasploit Framework, mantido pela Rapid7 e desenvolvido primariamente em Ruby, é uma plataforma modular que organiza *exploits*, *payloads* e utilitários em componentes reutilizáveis.
 
     Em baixo nível, sua arquitetura é dividida em módulos de *exploits* (código que abusa de uma vulnerabilidade específica), *payloads* (a carga útil executada após o sucesso, ex: *reverse shells*), *encoders* (ofuscação de *payloads* para evasão de antivírus/IDS) e *auxiliary* (varreduras e utilitários que não necessariamente concedem acesso).
 
@@ -57,7 +57,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 **Sintaxe e Comandos Principais:**
 
 ```bash
-# Inicialização da console interativa principal (requer banco de dados ativo)
+# Inicialização da console interativa principal (o banco de dados é opcional; -n inicia sem ele)
 msfconsole
 ```
 
@@ -89,7 +89,7 @@ show options
 
 **O que observar:** A lista de módulos encontrados, com tipo e data, e depois as opções obrigatórias do módulo escolhido.
 
-## 5.2 SearchSploit — exploitdb 2026-06-09 { #52-searchsploit }
+## 5.2 SearchSploit — exploitdb 2026-11-30 { #52-searchsploit }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -106,7 +106,7 @@ show options
 
 ??? info "Como funciona"
 
-    O SearchSploit é a ferramenta de linha de comando oficial para consulta *offline* ao *Exploit Database* (Exploit-DB), desenvolvida em *shell script* e Python, mantida pela Offensive Security. Em baixo nível, ela opera sobre uma cópia local espelhada (via Git) de todo o repositório de *exploits*, *shellcodes* e artigos técnicos do Exploit-DB, eliminando a dependência de conectividade com a internet durante engajamentos em redes segmentadas ou *air-gapped*.
+    O SearchSploit é a ferramenta de linha de comando oficial para consulta *offline* ao *Exploit Database* (Exploit-DB), escrita em Bash e mantida pela Offensive Security. Em baixo nível, ela opera sobre uma cópia local espelhada (via Git) de todo o repositório de *exploits*, *shellcodes* e artigos técnicos do Exploit-DB, eliminando a dependência de conectividade com a internet durante engajamentos em redes segmentadas ou *air-gapped*.
 
     As consultas são processadas através de um índice de metadados estruturado em CSV (files_exploits.csv), permitindo buscas rápidas por título, plataforma, tipo de vulnerabilidade ou identificador CVE, retornando o caminho exato do código-fonte do *exploit* correspondente no sistema de arquivos local para inspeção ou execução imediata.
 
@@ -135,10 +135,10 @@ searchsploit [termo_de_busca]
 searchsploit --cve [numero_do_cve]
 
 # Exibição do código-fonte completo do exploit diretamente no terminal
-searchsploit -x [caminho_do_exploit]
+searchsploit -x [EDB-ID]
 
 # Cópia do exploit e de seus arquivos associados (mirror) para o diretório atual
-searchsploit -m [caminho_do_exploit]
+searchsploit -m [EDB-ID]
 ```
 
 **Exemplo de uso:**
@@ -151,7 +151,7 @@ searchsploit proftpd 1.3.5
 
 **O que observar:** O título e o caminho local de cada registro; a existência de um *exploit* indica que a versão deve ser atualizada.
 
-## 5.3 Hydra — v9.7 { #53-hydra }
+## 5.3 Hydra — v9.9 { #53-hydra }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -168,9 +168,9 @@ searchsploit proftpd 1.3.5
 
 ??? info "Como funciona"
 
-    O Hydra (THC-Hydra) é uma ferramenta de ataque de força bruta e dicionário *online*, escrita em C, projetada para testar credenciais de autenticação contra uma vasta gama de protocolos e serviços de rede em tempo real.
+    O Hydra (THC-Hydra) é uma ferramenta de ataque de força bruta e dicionário *online*, escrita em C, projetada para testar credenciais de autenticação em dezenas de protocolos e serviços de rede.
 
-    Em baixo nível, sua arquitetura é fundamentada em *módulos de protocolo* independentes e um núcleo altamente paralelizado baseado em *threads* (pthreads), que estabelece múltiplas conexões TCP/UDP simultâneas contra o serviço alvo, submetendo combinações de usuário/senha e analisando o código de retorno ou a mensagem de resposta do *daemon* (ex: "530 Login incorrect" via FTP, ou o código de status HTTP de um formulário web) para inferir o sucesso ou falha da tentativa.
+    Em baixo nível, sua arquitetura é fundamentada em *módulos de protocolo* independentes e em processos paralelos (criados com fork), que estabelecem múltiplas conexões TCP/UDP simultâneas com o serviço, enviam combinações de usuário/senha e analisam o código de retorno ou a mensagem de resposta do *daemon* (ex: "530 Login incorrect" via FTP, ou o código de status HTTP de um formulário web) para inferir o sucesso ou falha da tentativa.
 
     Diferente de ataques *offline* contra hashes, o Hydra interage diretamente com o serviço em produção, tornando-o suscetível a mecanismos de defesa como *rate limiting*, *account lockout* e detecção por IDS/IPS.
 
@@ -232,7 +232,7 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 
     O NetExec, sucessor direto e mantido ativamente do descontinuado CrackMapExec (CME), é um *framework* de exploração e enumeração pós-comprometimento para ambientes *Active Directory*, desenvolvido em Python. Sua arquitetura é centrada na automação de tarefas administrativas em escala através dos protocolos SMB, WinRM, MSSQL, SSH e LDAP.
 
-    Em baixo nível, a ferramenta implementa os protocolos de autenticação NTLM e Kerberos de forma nativa (sem depender de binários do sistema como o *smbclient*), permitindo a validação massiva e paralela de credenciais (senhas em texto claro, hashes NTLM ou tíquetes Kerberos) contra centenas de *hosts* simultaneamente.
+    Em baixo nível, a ferramenta implementa os protocolos de autenticação NTLM e Kerberos de forma nativa (sem depender de binários do sistema como o *smbclient*), permitindo validar credenciais (senhas em texto claro, hashes NTLM ou tíquetes Kerberos) em vários *hosts* ao mesmo tempo.
 
     Sua extensibilidade modular embute funcionalidades avançadas de pós-exploração, como a extração remota do banco SAM/LSA, execução de comandos via WMI/SMBExec e coleta de dados para posterior análise de caminhos de ataque no BloodHound.
 
