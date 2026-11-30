@@ -43,9 +43,31 @@ O hook do [gitleaks](https://github.com/gitleaks/gitleaks) roda em todo commit e
 | `docs/NN-*.md` | Capítulos do guia, um por categoria de ferramentas |
 | `docs/assets/` | Imagens e CSS |
 | `overrides/` | Templates customizados do tema Material |
+| `scripts/` | Verificações usadas no CI |
 | `mkdocs.yml` | Configuração do site e navegação (`nav:`) |
 
 Ao criar uma página nova, adicione-a ao `nav:` do `mkdocs.yml`.
+
+## Modelo de ficha
+
+Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
+
+1. Título `## N.M Nome — versão { #id-estável }`
+2. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
+3. `Descrição Acadêmica/Técnica`
+4. `Principais Funcionalidades`
+5. `Sintaxe e Comandos Principais`
+6. `Exemplo Prático de Aplicação`
+
+A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida. Se for de instalação avulsa, inclua-a na seção "Instalação das ferramentas" da home. Outros quadros de aviso são opcionais.
+
+O build check confere esse formato em cada PR. Para rodar localmente:
+
+```bash
+python scripts/check_fichas.py
+```
+
+Ao adotar um campo novo no modelo, atualize a lista `CAMPOS` do script.
 
 ## Padrões de conteúdo
 

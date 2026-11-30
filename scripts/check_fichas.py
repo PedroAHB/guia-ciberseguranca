@@ -1,0 +1,163 @@
+"""Verifica o formato das fichas de ferramentas em docs/NN-*.md (só biblioteca padrão).
+
+Uso: python scripts/check_fichas.py [pasta_docs]
+
+Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
+  - título com versão e id estável, sem repetição na página;
+  - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
+  - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
+  - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
+    com o link apontando para a própria ficha;
+  - o quadro de instalação tem passos numerados e pelo menos uma fonte.
+Na home, a lista de instalação avulsa e os totais precisam bater com os capítulos.
+
+Ao adotar um campo novo no modelo de ficha, acrescente-o em CAMPOS.
+"""
+import pathlib
+import re
+import sys
+
+CAMPOS = [
+    "Descrição Acadêmica/Técnica:",
+    "Principais Funcionalidades:",
+    "Sintaxe e Comandos Principais:",
+    "Exemplo Prático de Aplicação:",
+]
+# Seções numeradas que não são fichas de ferramenta.
+NAO_SAO_FICHAS = {"11.4"}
+QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
+JA_VEM = "Já vem instalada"
+AVULSA = re.compile(r"^\[Instalação avulsa\]\(#([^)]+)\)$")
+TITULO = re.compile(r"^(\d+)\.(\d+) (.+?) — (.+?) \{ #([a-z0-9-]+) \}$")
+
+erros: list[str] = []
+
+
+def erro(onde: str, msg: str) -> None:
+    erros.append(f"{onde}: {msg}")
+
+
+def sem_codigo(texto: str) -> str:
+    """Remove blocos de código, para não confundir comandos com Markdown."""
+    return re.sub(r"(?ms)^[ ]*```.*?^[ ]*```[ ]*$", "", texto)
+
+
+def celulas(linha: str) -> list[str]:
+    return [c.strip() for c in linha.strip().strip("|").split("|")]
+
+
+def verificar_capitulo(arquivo: pathlib.Path) -> tuple[int, dict[str, str]]:
+    """Devolve (número de fichas, {âncora: arquivo} das fichas de instalação avulsa)."""
+    texto = arquivo.read_text(encoding="utf-8")
+    capitulo = int(arquivo.name[:2])
+    abertura, *secoes = re.split(r"(?m)^## ", texto)
+
+    tabela = [l for l in abertura.splitlines() if l.startswith("|")]
+    linhas: list[list[str]] = []
+    if len(tabela) < 3:
+        erro(arquivo.name, "tabela comparativa ausente")
+    else:
+        cabecalho = celulas(tabela[0])
+        if cabecalho[0] != "Ferramenta" or cabecalho[-1] != "No Kali":
+            erro(arquivo.name, 'a tabela deve começar em "Ferramenta" e terminar em "No Kali"')
+        for l in tabela[2:]:
+            c = celulas(l)
+            if len(c) != len(cabecalho) or not all(c):
+                erro(arquivo.name, f"linha da tabela incompleta: {c[0]}")
+            linhas.append(c)
+
+    avulsas_tabela: set[str] = set()
+    for c in linhas:
+        m = AVULSA.match(c[-1])
+        if m:
+            avulsas_tabela.add(m.group(1))
+        elif c[-1] != JA_VEM:
+            erro(arquivo.name, f'"No Kali" inválido em {c[0]}: {c[-1]!r}')
+
+    fichas = 0
+    ids: set[str] = set()
+    avulsas_fichas: set[str] = set()
+    for secao in secoes:
+        titulo, _, corpo = secao.partition("\n")
+        titulo = titulo.strip()
+        numero = titulo.split(" ")[0]
+        if numero in NAO_SAO_FICHAS:
+            continue
+        onde = f"{arquivo.name} [{numero}]"
+        fichas += 1
+        m = TITULO.match(titulo)
+        if not m:
+            erro(onde, f"título fora do padrão 'N.M Nome — versão {{ #id }}': {titulo}")
+            continue
+        if (int(m.group(1)), int(m.group(2))) != (capitulo, fichas):
+            erro(onde, f"numeração esperada {capitulo}.{fichas}")
+        ancora = m.group(5)
+        if ancora in ids:
+            erro(onde, f"id repetido: {ancora}")
+        ids.add(ancora)
+
+        limpo = sem_codigo(corpo)
+        posicoes = []
+        for campo in CAMPOS:
+            n = limpo.count(f"**{campo}**")
+            if n != 1:
+                erro(onde, f'campo "{campo}" aparece {n} vez(es); esperado 1')
+            else:
+                posicoes.append(limpo.index(f"**{campo}**"))
+        if posicoes != sorted(posicoes):
+            erro(onde, "campos fora de ordem")
+
+        if QUADRO in limpo:
+            avulsas_fichas.add(ancora)
+            if limpo.lstrip().split("\n")[0].strip() != QUADRO:
+                erro(onde, "o quadro de instalação deve vir logo abaixo do título")
+            quadro = limpo.split(QUADRO, 1)[1].split("\n* **", 1)[0]
+            if not re.search(r"(?m)^    1\. ", quadro):
+                erro(onde, "quadro de instalação sem passos numerados")
+            if not re.search(r"Fontes?: .*\]\(https://", quadro):
+                erro(onde, "quadro de instalação sem fonte")
+
+    if len(linhas) != fichas:
+        erro(arquivo.name, f"{len(linhas)} linhas na tabela para {fichas} fichas")
+    for a in sorted(avulsas_tabela - avulsas_fichas):
+        erro(arquivo.name, f"#{a} está como avulsa na tabela, mas a ficha não tem o quadro de instalação")
+    for a in sorted(avulsas_fichas - avulsas_tabela):
+        erro(arquivo.name, f"#{a} tem quadro de instalação, mas não está como avulsa na tabela")
+    return fichas, {a: arquivo.name for a in avulsas_fichas}
+
+
+def verificar_home(home: pathlib.Path, total: int, avulsas: dict[str, str]) -> None:
+    texto = home.read_text(encoding="utf-8")
+    if "## Instalação das ferramentas" not in texto:
+        erro(home.name, 'seção "Instalação das ferramentas" ausente')
+        return
+    secao = texto.split("## Instalação das ferramentas", 1)[1].split("\n## ", 1)[0]
+    listadas = {a: f for f, a in re.findall(r"^\| \[[^\]]+\]\(([^)#]+)#([^)]+)\)", secao, re.M)}
+    if listadas != avulsas:
+        diferenca = sorted(set(listadas.items()) ^ set(avulsas.items()))
+        erro(home.name, f"lista de instalação avulsa diferente dos capítulos: {diferenca}")
+    m = re.search(r"Das (\d+) ferramentas do guia, (\d+) já vêm .*?As outras (\d+) ", secao, re.S)
+    esperado = (total, total - len(avulsas), len(avulsas))
+    if not m or tuple(map(int, m.groups())) != esperado:
+        erro(home.name, f"totais da seção de instalação não batem; esperado {esperado}")
+
+
+def main() -> int:
+    docs = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "docs")
+    total, avulsas = 0, {}
+    capitulos = sorted(docs.glob("[0-9][0-9]-*.md"))
+    for arquivo in capitulos:
+        n, a = verificar_capitulo(arquivo)
+        total += n
+        avulsas.update(a)
+    if not capitulos:
+        erro(str(docs), "nenhum capítulo encontrado")
+    verificar_home(docs / "index.md", total, avulsas)
+    for e in erros:
+        print(f"FALHA {e}")
+    print(f"{total} fichas em {len(capitulos)} capítulos, {len(avulsas)} de instalação avulsa, {len(erros)} problema(s)")
+    return 1 if erros else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

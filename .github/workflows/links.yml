@@ -1,0 +1,43 @@
+name: Links externos
+
+# Verifica uma vez por semana se os links externos do guia continuam no ar.
+# Não roda em PRs: um site de terceiros fora do ar não deve bloquear um merge.
+# Se houver link quebrado, a execução falha e o GitHub avisa por e-mail.
+on:
+  schedule:
+    - cron: "13 7 * * 1" # segundas, 07:13 UTC
+  workflow_dispatch: {}
+
+# Somente leitura: o job não publica nada.
+permissions:
+  contents: read
+
+concurrency:
+  group: links
+  cancel-in-progress: true
+
+jobs:
+  lychee:
+    name: lychee
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verificar links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # 403 e 429: sites que bloqueiam clientes automatizados, mas abrem no navegador.
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --max-retries 3 --timeout 30
+            --accept 200..=299,403,429
+            --exclude-loopback --exclude-private
+            --exclude '^https?://([^/]+\.)?(example\.(com|org|net)|alvo\.com|dominio\.com)(/|$)'
+            --exclude '\.(example|local)(/|$)'
+            'docs/**/*.md' README.md CONTRIBUTING.md SECURITY.md
+          fail: true
