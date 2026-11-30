@@ -29,7 +29,7 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 
 ??? info "Como funciona"
 
-    O Aircrack-ng não é uma ferramenta isolada, mas uma suíte completa de utilitários em C, especializada na auditoria de segurança de redes Wi-Fi (802.11), cuja operação fundamental depende da capacidade da placa de rede sem fio de operar em *modo monitor* — um estado de baixo nível no qual a interface captura todos os quadros (*frames*) 802.11 no ar dentro do seu alcance de rádio, incluindo aqueles não destinados ao próprio dispositivo, ao contrário do *modo managed* convencional.
+    O Aircrack-ng é um conjunto de utilitários, a maior parte em C, para a auditoria de segurança de redes Wi-Fi (802.11), cuja operação fundamental depende da capacidade da placa de rede sem fio de operar em *modo monitor* — um estado de baixo nível no qual a interface captura todos os quadros (*frames*) 802.11 no ar dentro do seu alcance de rádio, incluindo aqueles não destinados ao próprio dispositivo, ao contrário do *modo managed* convencional.
 
     Composta por ferramentas especializadas e encadeadas (airmon-ng para gerência de interfaces, airodump-ng para captura e despejo de pacotes, aireplay-ng para injeção de pacotes forjados, e aircrack-ng propriamente, o motor de quebra criptográfica), a suíte implementa ataques estatísticos contra a cifra RC4 do WEP e a captura determinística do *4-way handshake* do WPA/WPA2, cuja quebra subsequente depende da derivação criptográfica PBKDF2 contra uma *wordlist*.
 
@@ -41,7 +41,7 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 | Captura de tráfego | Registrar o tráfego 802.11 em arquivos para análise. |
 | Injeção de pacotes | Avaliar, em ambiente autorizado, como a rede e os clientes reagem a quadros forjados. |
 | Avaliação de chaves | Medir a resistência de chaves WEP e de senhas WPA/WPA2-PSK. |
-| Testes de WPS | Verificar a resistência do PIN do WPS. |
+| Informações de WPS | Ver quais redes anunciam WPS, a versão e se a configuração está bloqueada. |
 
 **Escolha quando:** quiser controlar cada parte da avaliação de uma rede Wi-Fi.
 
@@ -80,7 +80,7 @@ sudo airodump-ng wlan0mon
 
 **O que observar:** O nome, o canal, a força do sinal e o tipo de criptografia de cada rede; redes com WEP ou abertas merecem correção.
 
-## 9.2 Wifite — v2.8.1 { #92-wifite }
+## 9.2 Wifite — v3.0.0 { #92-wifite }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -97,19 +97,19 @@ sudo airodump-ng wlan0mon
 
 ??? info "Como funciona"
 
-    O Wifite é uma ferramenta de automação escrita em Python, projetada para orquestrar o fluxo completo de ataques contra redes sem fio ao encapsular e sequenciar a execução de múltiplas ferramentas subjacentes especializadas (Aircrack-ng, Reaver, Hashcat, entre outras) sob uma única interface de linha de comando simplificada.
+    O Wifite é uma ferramenta de automação escrita em Python, que aciona outras ferramentas de redes sem fio (Aircrack-ng, Reaver, Hashcat, entre outras) a partir de uma única linha de comando.
 
-    Em baixo nível, a ferramenta automatiza integralmente o ciclo operacional que seria manual no Aircrack-ng: ativação do modo monitor, varredura e listagem de todos os alvos próximos ordenados por força de sinal (RSSI), seleção heurística automática do vetor de ataque mais eficiente disponível para cada rede específica (WPS, captura de *handshake* WPA ou quebra de chave WEP), execução do ataque de desautenticação e, por fim, o encaminhamento automático do artefato capturado para o motor de quebra apropriado.
+    Em baixo nível, a ferramenta automatiza o que seria manual no Aircrack-ng: ativação do modo monitor, listagem das redes próximas por força de sinal, escolha dos testes aplicáveis a cada rede (como WPS, captura de *handshake* WPA ou WPA3 e WEP), desautenticação e envio do material capturado ao programa que avalia a senha.
 
 **Principais Funcionalidades:**
 
 | Função | Para que é útil |
 | --- | --- |
 | Automação | Avaliar redes com menos trabalho manual. |
-| Seleção de redes | Ordenar redes pela força do sinal e pelo teste mais adequado. |
+| Seleção de redes | Ver as redes por força de sinal e escolher quais avaliar. |
 | Testes de WPS | Verificar falhas e PINs fracos no WPS. |
 | Captura de *handshakes* | Obter o material usado para avaliar senhas WPA/WPA2. |
-| Organização dos resultados | Guardar capturas e resultados em um diretório da sessão. |
+| Organização dos resultados | Guardar em arquivos as capturas e o que foi encontrado. |
 
 **Escolha quando:** quiser automatizar a avaliação de redes Wi-Fi.
 
@@ -124,13 +124,13 @@ sudo airodump-ng wlan0mon
 sudo wifite
 
 # Execução direcionada a um alvo específico pelo BSSID, ignorando o menu de seleção interativo
-sudo wifite --bssid [MAC_do_roteador]
+sudo wifite -b [MAC_do_roteador]
 
-# Execução restringindo o escopo exclusivamente a ataques contra o protocolo WPS
-sudo wifite --wps
+# Execução restrita aos testes de WPS (--wps apenas filtra a lista de redes)
+sudo wifite --wps-only
 
-# Execução em modo não interativo, atacando automaticamente todos os alvos elegíveis sem confirmação manual
-sudo wifite --all --kill
+# Execução não interativa: após o tempo de busca, em segundos, avalia todas as redes encontradas (só com todas no escopo)
+sudo wifite -p [segundos] --kill
 ```
 
 **Exemplo de uso:**
@@ -138,12 +138,12 @@ sudo wifite --all --kill
 **Situação:** Avaliar apenas o seu próprio roteador de testes.
 
 ```bash
-sudo wifite --bssid AA:BB:CC:DD:EE:FF
+sudo wifite -b AA:BB:CC:DD:EE:FF
 ```
 
-**O que observar:** Os testes executados e o resultado de cada um; se o WPS ou a senha forem fracos, o relatório da sessão mostra onde corrigir.
+**O que observar:** Os testes executados e o resultado de cada um; se o WPS ou a senha forem fracos, o resultado mostra o que corrigir.
 
-## 9.3 Kismet — 2025-09-R1 { #93-kismet }
+## 9.3 Kismet — 2026-10-R1 { #93-kismet }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -160,9 +160,9 @@ sudo wifite --bssid AA:BB:CC:DD:EE:FF
 
 ??? info "Como funciona"
 
-    O Kismet é um *framework* de detecção, coleta e análise de redes sem fio, desenvolvido em C++, que opera como um *sniffer* passivo multiplataforma e multiprotocolo (802.11 Wi-Fi, Bluetooth Classic/BLE, Zigbee, RFID e Sistemas de Rádio Definido por Software - SDR).
+    O Kismet é um *framework* de detecção, coleta e análise de redes sem fio, desenvolvido em C++, que opera como um *sniffer* passivo multiplataforma e multiprotocolo (802.11 Wi-Fi, Bluetooth Classic/BLE, Zigbee e sensores captados por Rádio Definido por Software - SDR).
 
-    Diferente do Aircrack-ng, cuja arquitetura é centrada primariamente em quebra criptográfica ativa, o Kismet é arquitetado como uma plataforma de inteligência de sinais (*Signals Intelligence*/SIGINT) contínua e passiva, empregando um modelo *servidor-cliente*: um processo *backend* (kismet_server) gerencia múltiplas fontes de captura simultâneas (várias placas Wi-Fi, dongles Bluetooth, receptores SDR) e agrega os dados em um banco relacional (SQLite), enquanto a interface web (kismet_client, acessível via navegador) exibe visualizações em tempo real, incluindo detecção heurística de anomalias como *rogue access points*, ataques de desautenticação em andamento e dispositivos realizando *fingerprinting* via *probe requests*.
+    Diferente do Aircrack-ng, voltado à avaliação de chaves, o Kismet faz monitoramento contínuo e passivo: um único processo (`kismet`) gerencia várias fontes de captura (placas Wi-Fi, adaptadores Bluetooth, receptores SDR), grava os dados em um arquivo kismetdb (SQLite) e serve a interface web, que exibe os dados em tempo real e os alertas, como *rogue access points*, ataques de desautenticação em andamento e dispositivos realizando *fingerprinting* via *probe requests*.
 
 **Principais Funcionalidades:**
 
@@ -172,7 +172,7 @@ sudo wifite --bssid AA:BB:CC:DD:EE:FF
 | Alertas | Perceber pontos de acesso falsos, redes duplicadas e desautenticações. |
 | Identificação de dispositivos | Reconhecer aparelhos pelo comportamento e por padrões de MAC. |
 | Interface web | Ver dados, mapas e histórico no navegador. |
-| *Plugins* | Acrescentar fontes de captura, como receptores SDR. |
+| Fontes de captura | Combinar placas Wi-Fi, adaptadores Bluetooth e receptores SDR, inclusive em outras máquinas. |
 
 **Escolha quando:** quiser monitorar redes e dispositivos sem fio de forma passiva.
 
@@ -183,24 +183,24 @@ sudo wifite --bssid AA:BB:CC:DD:EE:FF
 **Sintaxe e Comandos Principais:**
 
 ```bash
-# Inicialização do servidor especificando a interface de captura sem fio a ser utilizada
-sudo kismet -c [interface_sem_fio]
+# Inicialização com a interface de captura (usuário no grupo kismet; o projeto recomenda não usar root)
+kismet -c [interface_sem_fio]
 
 # Inicialização com múltiplas fontes de captura simultâneas (ex: Wi-Fi e Bluetooth)
-sudo kismet -c [interface_wifi] -c [interface_bluetooth]
+kismet -c [interface_wifi] -c [interface_bluetooth]
 
 # Acesso à interface web de visualização e análise (padrão: porta 2501)
 # Navegador: http://localhost:2501
-# Consulta programática direta aos dispositivos detectados via API REST do Kismet
-curl -s http://localhost:2501/devices/all_devices.json -u [usuario]:[senha]
+# Consulta, pela API REST, aos dispositivos ativos no último minuto
+curl -s http://localhost:2501/devices/last-time/-60/devices.json -u [usuario]:[senha]
 ```
 
 **Exemplo de uso:**
 
-**Situação:** Monitorar de forma passiva as redes sem fio do seu ambiente.
+**Situação:** Monitorar de forma passiva as redes sem fio do seu ambiente, com o usuário no grupo `kismet`.
 
 ```bash
-sudo kismet -c wlan0
+kismet -c wlan0
 ```
 
 **O que observar:** Em `http://localhost:2501`, a lista de redes e dispositivos e os alertas, como redes com o mesmo nome em equipamentos diferentes.
