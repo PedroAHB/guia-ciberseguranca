@@ -51,8 +51,6 @@ ASSUNTO = {
 }
 FORMA = {"terminal", "interface-gráfica", "automação"}
 ETIQUETA = re.compile(r'<span class="tool-tag">([^<]+)</span>')
-# Seções numeradas que não são fichas de ferramenta.
-NAO_SAO_FICHAS = {"11.4"}
 QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
 COLUNAS = ["Ferramenta", "Para que serve", "Destaca-se em", "Interface", "Licença", "No Kali"]
 FICHA_RAPIDA = ["Interface", "Licença", "Sistemas", "No Kali", "Site oficial", "Documentação"]
@@ -135,8 +133,6 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         titulo, _, corpo = secao.partition("\n")
         titulo = titulo.strip()
         numero = titulo.split(" ")[0]
-        if numero in NAO_SAO_FICHAS:
-            continue
         onde = f"{arquivo.name} [{numero}]"
         fichas += 1
         m = TITULO.match(titulo)
@@ -215,6 +211,8 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             alternativas[(arquivo.name, ancora)] = (m_outra.group(1) or arquivo.name, m_outra.group(2))
 
         exemplo, _, veja = corpo.partition("**Exemplo de uso:**")[2].partition("**Veja também:**")
+        # Depois da última ficha, um bloco extra só é aceito após uma linha "---".
+        veja = veja.partition("\n---\n")[0]
         itens = [VEJA.fullmatch(i) for i in veja.strip().split(" · ")]
         if not all(itens) or not 2 <= len(itens) <= 3:
             erro(onde, '"Veja também" deve ter 2 ou 3 links "[Nome](#id) (alternativa|complemento: texto)", no fim da ficha')

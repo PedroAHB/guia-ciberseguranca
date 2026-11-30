@@ -257,9 +257,12 @@ semgrep --config p/python --config p/owasp-top-ten ./src
 
 **Veja também:** [Checkov](#112-checkov) (complemento: verifica infraestrutura como código) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (complemento: analisa a aplicação em execução)
 
-## 11.4 Pipeline integrado no GitHub Actions
+---
 
-O exemplo abaixo aplica as três camadas em um único *workflow*: Semgrep para o código, Checkov para IaC e Trivy para a imagem de contêiner. Cada etapa funciona como um *quality gate* independente.
+<details class="example" id="114-pipeline-integrado-no-github-actions" markdown>
+<summary>Exemplo: as três ferramentas juntas</summary>
+
+Este *workflow* do GitHub Actions usa Semgrep para o código, Checkov para IaC e Trivy para a imagem de contêiner. Cada verificação interrompe o *pipeline* quando encontra problemas.
 
 ```yaml
 name: Security Pipeline
@@ -271,24 +274,23 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   security:
     runs-on: ubuntu-latest
     steps:
       - name: Obter código
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Analisar código com Semgrep
-        uses: semgrep/semgrep-action@v1
-        with:
-          config: >-
-            p/python
-            p/owasp-top-ten
+        run: |
+          pipx install semgrep==1.187.0
+          semgrep scan --error --config p/python --config p/owasp-top-ten
 
       - name: Auditar IaC com Checkov
-        uses: bridgecrewio/checkov-action@v12
+        uses: bridgecrewio/checkov-action@6af769058023f4615614ef5304e7c909e8937bda # v12.3148.0
         with:
           directory: infraestrutura_terraform
           framework: terraform
@@ -297,7 +299,7 @@ jobs:
         run: docker build -t api-pagamentos:${{ github.sha }} .
 
       - name: Verificar imagem com Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: api-pagamentos:${{ github.sha }}
           severity: CRITICAL,HIGH
@@ -305,5 +307,7 @@ jobs:
           ignore-unfixed: true
 ```
 
-!!! note "Fixe versões e mantenha as ações atualizadas"
-    Em ambientes corporativos, fixe ações por *commit SHA* revisado e use ferramentas de atualização automática, como Dependabot, para reduzir riscos na cadeia de suprimentos do próprio pipeline.
+!!! note "Mantenha as versões atualizadas"
+    As *actions* estão fixadas pelo SHA do *commit* e o Semgrep, pela versão, conferidos em novembro de 2026. Use uma ferramenta de atualização, como o Dependabot, para receber as correções.
+
+</details>
