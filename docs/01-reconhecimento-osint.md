@@ -149,7 +149,7 @@ show hosts
 
 **O que observar:** A tabela `hosts`, com nomes e endereços encontrados; este módulo faz consultas DNS ativas.
 
-## 1.3 OWASP Amass — v5.1.1 { #13-owasp-amass }
+## 1.3 OWASP Amass — v5.1.3 { #13-owasp-amass }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -175,10 +175,10 @@ show hosts
 | Função | Para que é útil |
 | --- | --- |
 | Mapeamento por ASN e CIDR | Relacionar uma organização aos seus blocos de rede. |
-| Enumeração ativa e passiva | Escolher entre consultar só fontes de terceiros ou também resolver nomes no DNS. |
-| Verificação de apontamentos DNS | Encontrar registros incorretos e subdomínios sujeitos a *takeover*. |
+| Enumeração ativa e passiva | Escolher entre o modo passivo, que é o padrão, e o ativo, que também tenta transferências de zona e leitura de certificados. |
+| Força bruta e variações de nomes | Encontrar subdomínios que as fontes públicas não mostram. |
 | Acompanhamento contínuo | Perceber ativos novos ou alterados entre execuções. |
-| Exportação visual | Levar a topologia para ferramentas como o Maltego. |
+| Exportação visual | Ver a topologia em uma página HTML ou levá-la ao Gephi e ao Graphviz. |
 
 **Escolha quando:** precisar de um inventário profundo de subdomínios e acompanhar mudanças.
 
@@ -189,14 +189,17 @@ show hosts
 **Sintaxe e Comandos Principais:**
 
 ```bash
-# Enumeração estritamente passiva (sem envio de pacotes ao alvo direto)
-amass enum -passive -d [dominio.com]
+# Enumeração passiva, que é o modo padrão desde a versão 5
+amass enum -d [dominio.com]
 
-# Enumeração ativa com força bruta de DNS, resolução de IPs e exibição da fonte de origem
-amass enum -active -d [dominio.com] -brute -ip -src
+# Enumeração ativa com força bruta de DNS
+amass enum -active -d [dominio.com] -brute
 
-# Coleta de inteligência corporativa buscando domínios associados a um ASN específico
-amass intel -asn [NUMERO_ASN]
+# Exibição dos nomes encontrados, com seus endereços IP
+amass subs -names -ip -d [dominio.com]
+
+# Enumeração a partir de um ASN específico
+amass enum -asn [NUMERO_ASN] -d [dominio.com]
 
 # Identificação de novos ativos em relação a varreduras anteriores (tracking histórico)
 amass track -d [dominio.com]
@@ -204,15 +207,16 @@ amass track -d [dominio.com]
 
 **Exemplo de uso:**
 
-**Situação:** Levantar, sem consultas diretas, os subdomínios de um domínio seu.
+**Situação:** Levantar, no modo passivo, os subdomínios de um domínio seu.
 
 ```bash
-amass enum -passive -d site.example
+amass enum -d site.example
+amass subs -names -d site.example
 ```
 
-**O que observar:** A lista de nomes encontrados em fontes de terceiros; compare com os subdomínios que você conhece para achar ativos esquecidos.
+**O que observar:** O primeiro comando mostra o andamento e o segundo, a lista de nomes; compare com os subdomínios que você conhece para achar ativos esquecidos.
 
-## 1.4 Maltego — v4.12.1 { #14-maltego }
+## 1.4 Maltego — v4.14.1 { #14-maltego }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -260,7 +264,7 @@ amass enum -passive -d site.example
 
     Em baixo nível, um *transform* é um código (frequentemente em Python) executado localmente ou em servidores de terceiros (TAS - *Transform Application Server*), encarregado de realizar consultas estruturadas via APIs a bases de dados públicas e privadas (ex: registros WHOIS, Shodan, redes sociais e inteligência de ameaças).
 
-    O retorno de dados em formato XML é instantaneamente renderizado em um grafo direcionado, permitindo ao analista correlacionar dezenas de milhares de artefatos de infraestrutura de TI, e identificar interdependências ocultas durante a modelagem de ameaças.
+    O retorno aparece em um grafo direcionado, no qual o analista relaciona artefatos de infraestrutura de TI e identifica interdependências.
 
 **Principais Funcionalidades:**
 
@@ -283,11 +287,11 @@ amass enum -passive -d site.example
 # Inicialização do processo principal da interface gráfica
 maltego
 
-# Criação de um projeto base para desenvolvimento de transforms customizados em Python
-maltego-trx start [nome_do_projeto]
+# Criação de um projeto base para transforms customizados em Python (SDK maltego-transforms)
+maltego-transforms start [nome_do_projeto]
 
-# Execução local de um transform customizado para validação de saída
-python3 project.py local [nome_do_transform] [valor_da_entidade]
+# Na pasta do projeto: servidor local de transforms (padrão: 127.0.0.1:3000)
+python project.py
 ```
 
 **Exemplo de uso:**
