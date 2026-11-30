@@ -12,13 +12,13 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Nmap](#21-nmap-network-mapper) | Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede. | Descoberta detalhada, versões, SO e NSE; escopo: camadas 3–7 | Terminal (gráfica com o Zenmap) | Livre, com licença própria (NPSL) | Já vem instalada |
-| [Masscan](#22-masscan) | Varrer portas em faixas de rede muito grandes com alta velocidade. | Triagem extremamente rápida de portas; escopo: camadas 3–4, grande escala | Terminal | Livre (AGPL-3.0) | Já vem instalada |
+| [Masscan](#22-masscan) | Varrer portas em faixas de rede muito grandes com alta velocidade. | Varredura de portas em alta velocidade; escopo: camadas 3–4, grande escala | Terminal | Livre (AGPL-3.0) | Já vem instalada |
 | [Netdiscover](#23-netdiscover) | Encontrar dispositivos ativos na rede local por meio do protocolo ARP. | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local | Terminal | Livre (GPL-3.0) | Já vem instalada |
-| [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Centralizar enumeração e evidências; escopo: orquestração gráfica | Gráfica e web | Livre (GPL-3.0) | Já vem instalada |
+| [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Centralizar enumeração e evidências; escopo: orquestração no navegador | Web (gráfica até a versão 0.7) | Livre (GPL-3.0) | Já vem instalada |
 
 **Também úteis nesta categoria:** [Wireshark](10-engenharia-reversa-malware.md#103-wireshark), para capturar e analisar em detalhes o tráfego da rede.
 
-## 2.1 Nmap (Network Mapper) — v7.99 { #21-nmap-network-mapper }
+## 2.1 Nmap (Network Mapper) — v7.993 { #21-nmap-network-mapper }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -157,7 +157,7 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 
     Operando exclusivamente na Camada 2 (Enlace de Dados) do modelo OSI, o Netdiscover é uma ferramenta projetada para a identificação de *hosts* vivos em redes locais (LANs) utilizando o protocolo ARP (*Address Resolution Protocol*). Diferente de varredores tradicionais que operam nas camadas 3 e 4 via ICMP ou TCP/UDP, o Netdiscover não depende de roteamento.
 
-    Ele identifica ativos injetando requisições ARP no domínio de *broadcast* (modo ativo) ou interceptando tráfego ARP preexistente (modo passivo). Como o tráfego ARP é fundamental para a comunicação em rede local e raramente filtrado por *firewalls* de *host* (como o Windows Defender Firewall), o Netdiscover é altamente eficaz para mapear ativos antes da execução de varreduras de portas em camadas superiores.
+    Ele identifica ativos injetando requisições ARP no domínio de *broadcast* (modo ativo) ou interceptando tráfego ARP preexistente (modo passivo). Como o tráfego ARP é fundamental para a comunicação em rede local e raramente filtrado por *firewalls* de *host* (como o Windows Defender Firewall), o Netdiscover encontra também dispositivos que não respondem a ICMP ou TCP.
 
 **Principais Funcionalidades:**
 
@@ -195,7 +195,7 @@ sudo netdiscover -p -i eth0
 
 **O que observar:** A tabela cresce com IP, MAC e fabricante conforme os dispositivos se comunicam; nenhum pacote é enviado.
 
-## 2.4 Legion — v0.7.0 { #24-legion }
+## 2.4 Legion — v0.8.1 { #24-legion }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
@@ -203,7 +203,7 @@ sudo netdiscover -p -i eth0
 
 | Ficha rápida | |
 | --- | --- |
-| Interface | Gráfica e web |
+| Interface | Web (gráfica até a versão 0.7) |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |
 | No Kali | Já vem instalada (pacote `legion`) |
@@ -212,7 +212,7 @@ sudo netdiscover -p -i eth0
 
 ??? info "Como funciona"
 
-    O Legion é um *framework* de *penetration testing* semi-automatizado, com interface gráfica desenvolvida em Python (via PyQt), que atua como um orquestrador para diversas ferramentas subjacentes de varredura e exploração (como Nmap, Masscan, Nikto, Dirb, Enum4linux e Hydra).
+    O Legion é uma plataforma em Python que aciona outras ferramentas de varredura (como Nmap, Nuclei, ffuf, WhatWeb, enum4linux-ng, SMBMap e WPScan) e reúne os resultados em um projeto. Desde a versão 0.8, a interface principal é um painel no navegador; até a 0.7, que é a do Kali, há também a interface gráfica em Qt.
 
     Sua arquitetura baseia-se em execução sensível ao contexto (*context-aware automation*): ao identificar um serviço específico em uma porta (ex: HTTP na porta 80), o *framework* dinamicamente sugere e automatiza a execução de *scripts* e varreduras direcionadas exclusivamente àquele protocolo.
 
@@ -222,9 +222,9 @@ sudo netdiscover -p -i eth0
 
 | Função | Para que é útil |
 | --- | --- |
-| Interface gráfica em árvore | Navegar por *hosts*, portas, serviços e vulnerabilidades em um só lugar. |
+| Painel no navegador | Navegar por *hosts*, portas, serviços e vulnerabilidades em um só lugar. |
 | Execução modular de ferramentas | Acionar a ferramenta adequada a cada serviço encontrado. |
-| Intensidade ajustável | Escolher varreduras mais leves ou mais completas e reduzir o risco de afetar serviços. |
+| Aprovação de ações | Rever e aprovar ações de risco antes que sejam executadas. |
 | Registro centralizado | Guardar saídas e evidências para montar relatórios. |
 
 **Escolha quando:** preferir uma interface gráfica que reúna várias ferramentas.
@@ -233,11 +233,11 @@ sudo netdiscover -p -i eth0
 
 **Atenção:** Automação deve ser revisada antes da execução.
 
-**Sintaxe e Comandos Principais:** Sendo uma aplicação estritamente gráfica, a interação via CLI é limitada à inicialização com privilégios elevados para garantir o funcionamento adequado dos manipuladores de rede (*raw sockets*) do Nmap e Masscan.
+**Sintaxe e Comandos Principais:** O uso normal é pelo painel no navegador; o terminal serve para iniciá-lo, com privilégios elevados para as varreduras que usam *raw sockets*.
 
 ```bash
-# Inicialização do framework (requer privilégios de root para varreduras furtivas e de SO)
-sudo legion
+# Inicialização do painel (padrão: http://127.0.0.1:5000); requer root para varreduras furtivas e de SO
+sudo legion --web
 ```
 
 **Exemplo de uso:**
@@ -245,7 +245,7 @@ sudo legion
 **Situação:** Analisar uma rede do seu laboratório em interface gráfica.
 
 ```bash
-sudo legion
+sudo legion --web
 ```
 
-**O que observar:** Ao adicionar a rede ao escopo, os dispositivos aparecem com suas portas e serviços, e cada ferramenta acionada mostra a própria saída.
+**O que observar:** Em `http://127.0.0.1:5000`, ao adicionar a rede ao escopo, os dispositivos aparecem com suas portas e serviços, e cada ferramenta acionada mostra a própria saída.
