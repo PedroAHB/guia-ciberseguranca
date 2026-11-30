@@ -20,6 +20,15 @@ Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, est
 
 **Para que serve:** Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `theharvester`) |
+| Site oficial | [github.com/laramies/theHarvester](https://github.com/laramies/theHarvester) |
+| Documentação | [Wiki do projeto](https://github.com/laramies/theHarvester/wiki) |
+
 ??? info "Como funciona"
 
     O theHarvester é um *script* desenvolvido em Python projetado para a automação da coleta de dados de inteligência em fontes abertas. Operando em nível de aplicação (Camada 7 do modelo OSI), ele realiza requisições iterativas a motores de busca públicos, servidores de chaves PGP e APIs de terceiros (como Shodan, Hunter.io, e DNSdumpster) para compilar metadados associados a um domínio alvo.
@@ -58,6 +67,15 @@ theHarvester -d alvo.com -b all -l 500 -f recon_alvo_inicial
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
 **Para que serve:** Reunir e organizar pesquisas em fontes abertas, com módulos e banco de dados próprio.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-3.0) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `recon-ng`) |
+| Site oficial | [github.com/lanmaster53/recon-ng](https://github.com/lanmaster53/recon-ng) |
+| Documentação | [Wiki do projeto](https://github.com/lanmaster53/recon-ng/wiki) |
 
 !!! warning "Projeto sem atualizações recentes"
     O código do Recon-ng não muda desde novembro de 2024 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali, mas módulos que dependem de APIs externas podem falhar. Alternativas em desenvolvimento ativo: [BBOT](https://github.com/blacklanternsecurity/bbot) e, para subdomínios, [Subfinder](https://github.com/projectdiscovery/subfinder).
@@ -120,6 +138,15 @@ show hosts
 
 **Para que serve:** Mapear subdomínios e outros ativos que uma organização expõe na internet.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (Apache-2.0) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `amass`) |
+| Site oficial | [owasp.org/projects/amass](https://owasp.org/projects/amass) |
+| Documentação | [owasp-amass.github.io/docs](https://owasp-amass.github.io/docs/) |
+
 ??? info "Como funciona"
 
     O OWASP Amass é uma ferramenta desenvolvida em linguagem Go, arquitetada para o mapeamento profundo da superfície de ataque e descoberta de ativos em redes externas. Diferente de *scripts* de enumeração simples, o Amass estrutura os dados coletados utilizando um banco de dados de grafos, o que permite a análise relacional entre domínios, endereços IP e provedores de hospedagem.
@@ -165,6 +192,15 @@ amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span>
 
 **Para que serve:** Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Gráfica |
+| Licença | Comercial (proprietária; plano Basic gratuito) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Instalação avulsa (pacote `maltego`) |
+| Site oficial | [maltego.com](https://www.maltego.com/) |
+| Documentação | [docs.maltego.com](https://docs.maltego.com/en/support/home) |
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -231,6 +267,15 @@ python3 project.py local [nome_do_transform] [valor_da_entidade]
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
 **Para que serve:** Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Web e terminal |
+| Licença | Livre (MIT) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `spiderfoot`) |
+| Site oficial | [github.com/smicallef/spiderfoot](https://github.com/smicallef/spiderfoot) |
+| Documentação | [README do projeto](https://github.com/smicallef/spiderfoot#readme) |
 
 !!! warning "Projeto sem atualizações recentes"
     O SpiderFoot não recebe mudanças no repositório desde novembro de 2023, e a versão 4.0 é de 2022 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali, mas módulos que dependem de APIs externas podem falhar. Alternativa em desenvolvimento ativo: [BBOT](https://github.com/blacklanternsecurity/bbot).

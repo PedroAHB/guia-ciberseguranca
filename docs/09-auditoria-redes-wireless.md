@@ -18,6 +18,15 @@ Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diret
 
 **Para que serve:** Monitorar redes Wi-Fi e avaliar a segurança de WEP, WPA e WPA2.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `aircrack-ng`) |
+| Site oficial | [aircrack-ng.org](https://www.aircrack-ng.org/) |
+| Documentação | [aircrack-ng.org/documentation.html](https://www.aircrack-ng.org/documentation.html) |
+
 ??? info "Como funciona"
 
     O Aircrack-ng não é uma ferramenta isolada, mas uma suíte completa de utilitários em C, especializada na auditoria de segurança de redes Wi-Fi (802.11), cuja operação fundamental depende da capacidade da placa de rede sem fio de operar em *modo monitor* — um estado de baixo nível no qual a interface captura todos os quadros (*frames*) 802.11 no ar dentro do seu alcance de rádio, incluindo aqueles não destinados ao próprio dispositivo, ao contrário do *modo managed* convencional.
@@ -71,6 +80,15 @@ aircrack-ng captura_corp-01.cap -w wordlist_techcorp_wifi.txt
 
 **Para que serve:** Automatizar a avaliação de redes Wi-Fi com outras ferramentas.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux e Android (NetHunter) |
+| No Kali | Já vem instalada (pacote `wifite`) |
+| Site oficial | [github.com/kimocoder/wifite2](https://github.com/kimocoder/wifite2) |
+| Documentação | [README do projeto](https://github.com/kimocoder/wifite2#readme) |
+
 ??? info "Como funciona"
 
     O Wifite é uma ferramenta de automação escrita em Python, projetada para orquestrar o fluxo completo de ataques contra redes sem fio ao encapsular e sequenciar a execução de múltiplas ferramentas subjacentes especializadas (Aircrack-ng, Reaver, Hashcat, entre outras) sob uma única interface de linha de comando simplificada.
@@ -111,6 +129,15 @@ sudo wifite --all --kill
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">interface-gráfica</span>
 
 **Para que serve:** Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Web |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux e macOS |
+| No Kali | Já vem instalada (pacote `kismet`) |
+| Site oficial | [kismetwireless.net](https://www.kismetwireless.net/) |
+| Documentação | [kismetwireless.net/docs](https://www.kismetwireless.net/docs/) |
 
 ??? info "Como funciona"
 

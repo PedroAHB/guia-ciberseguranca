@@ -19,6 +19,15 @@ Esta fase representa o ponto de transição entre a identificação teórica de 
 
 **Para que serve:** Verificar e validar vulnerabilidades conhecidas com uma grande biblioteca de módulos.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (BSD-3-Clause) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `metasploit-framework`) |
+| Site oficial | [metasploit.com](https://www.metasploit.com/) |
+| Documentação | [docs.metasploit.com](https://docs.metasploit.com/) |
+
 ??? info "Como funciona"
 
     O Metasploit Framework, mantido pela Rapid7 e desenvolvido primariamente em Ruby, é a plataforma de exploração modular mais consolidada da indústria, estruturando o ciclo completo de um ataque em componentes reutilizáveis e interoperáveis.
@@ -75,6 +84,15 @@ exploit
 
 **Para que serve:** Pesquisar, sem internet, *exploits* e provas de conceito publicados no Exploit-DB.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0 ou posterior) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `exploitdb`) |
+| Site oficial | [gitlab.com/exploit-database/exploitdb](https://gitlab.com/exploit-database/exploitdb) |
+| Documentação | [exploit-db.com/searchsploit](https://www.exploit-db.com/searchsploit) |
+
 ??? info "Como funciona"
 
     O SearchSploit é a ferramenta de linha de comando oficial para consulta *offline* ao *Exploit Database* (Exploit-DB), desenvolvida em *shell script* e Python, mantida pela Offensive Security. Em baixo nível, ela opera sobre uma cópia local espelhada (via Git) de todo o repositório de *exploits*, *shellcodes* e artigos técnicos do Exploit-DB, eliminando a dependência de conectividade com a internet durante engajamentos em redes segmentadas ou *air-gapped*.
@@ -121,6 +139,15 @@ searchsploit -m unix/remote/36803.py
 
 **Para que serve:** Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal (gráfica com o xHydra) |
+| Licença | Livre (AGPL-3.0) |
+| Sistemas | Linux, macOS, BSD, Solaris e Windows (Cygwin) |
+| No Kali | Já vem instalada (pacote `hydra`) |
+| Site oficial | [github.com/vanhauser-thc/thc-hydra](https://github.com/vanhauser-thc/thc-hydra) |
+| Documentação | [README do projeto](https://github.com/vanhauser-thc/thc-hydra#readme) |
+
 ??? info "Como funciona"
 
     O Hydra (THC-Hydra) é uma ferramenta de ataque de força bruta e dicionário *online*, escrita em C, projetada para testar credenciais de autenticação contra uma vasta gama de protocolos e serviços de rede em tempo real.
@@ -165,6 +192,15 @@ hydra -L usuarios_corporativos.txt -P /usr/share/wordlists/rockyou.txt -t 4 -f 1
 <span class="tool-tag">active-directory</span> <span class="tool-tag">rede</span> <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (BSD-2-Clause) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `netexec`) |
+| Site oficial | [github.com/Pennyw0rth/NetExec](https://github.com/Pennyw0rth/NetExec) |
+| Documentação | [netexec.wiki](https://www.netexec.wiki/) |
 
 ??? info "Como funciona"
 

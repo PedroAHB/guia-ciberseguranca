@@ -21,6 +21,15 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 
 **Para que serve:** Encontrar vulnerabilidades, segredos e erros de configuração em contêineres, código e infraestrutura.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (Apache-2.0) |
+| Sistemas | Linux, Windows, macOS e FreeBSD |
+| No Kali | Instalação avulsa (pacote `trivy`) |
+| Site oficial | [trivy.dev](https://trivy.dev/) |
+| Documentação | [trivy.dev/docs](https://trivy.dev/docs/latest/guide/) |
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -84,6 +93,15 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
 
 **Para que serve:** Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (Apache-2.0) |
+| Sistemas | Linux e macOS (Windows: não confirmado) |
+| No Kali | Instalação avulsa (`pipx install checkov`) |
+| Site oficial | [checkov.io](https://www.checkov.io/) |
+| Documentação | [checkov.io/1.Welcome](https://www.checkov.io/1.Welcome/What%20is%20Checkov.html) |
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Instale com o `pipx`, que isola a ferramenta do Python do sistema:
@@ -146,6 +164,15 @@ checkov -d ./infraestrutura_terraform --compact
 <span class="tool-tag">código</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
 **Para que serve:** Encontrar falhas e padrões inseguros em código-fonte.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (LGPL-2.1, edição Community) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Instalação avulsa (`pipx install semgrep`) |
+| Site oficial | [semgrep.dev](https://semgrep.dev/) |
+| Documentação | [docs.semgrep.dev](https://docs.semgrep.dev/) |
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 

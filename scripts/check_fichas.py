@@ -6,7 +6,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - título com versão e id estável, sem repetição na página;
   - logo abaixo do título, de 2 a 4 etiquetas do vocabulário, com ao menos uma de assunto e uma de
     forma de uso, iguais às do índice de A a Z;
-  - em seguida, "Para que serve" (até 25 palavras, igual ao índice), os quadros de instalação ou aviso,
+  - em seguida, "Para que serve" (até 25 palavras, igual ao índice), a ficha rápida com os campos de
+    FICHA_RAPIDA na ordem e "No Kali" coerente com a tabela do capítulo, os quadros de instalação ou aviso,
     quando houver, e o bloco recolhível "Como funciona", de 2 ou 3 parágrafos;
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
   - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
@@ -40,6 +41,7 @@ ETIQUETA = re.compile(r'<span class="tool-tag">([^<]+)</span>')
 # Seções numeradas que não são fichas de ferramenta.
 NAO_SAO_FICHAS = {"11.4"}
 QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
+FICHA_RAPIDA = ["Interface", "Licença", "Sistemas", "No Kali", "Site oficial", "Documentação"]
 DETALHE = '??? info "Como funciona"'
 JA_VEM = "Já vem instalada"
 AVULSA = re.compile(r"^\[Instalação avulsa\]\(#([^)]+)\)$")
@@ -141,6 +143,21 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             erro(onde, '"Para que serve" deve vir logo abaixo das etiquetas')
         elif len(re.findall(r"[\w-]+", uso)) > 25:
             erro(onde, '"Para que serve" com mais de 25 palavras')
+        rapida, _, resto = resto.lstrip().partition("\n\n")
+        linhas_rapida = [celulas(l) for l in rapida.splitlines()]
+        if [c[0] for c in linhas_rapida[2:]] != FICHA_RAPIDA or linhas_rapida[0][0] != "Ficha rápida":
+            erro(onde, "ficha rápida ausente ou com campos fora do padrão, logo abaixo de \"Para que serve\"")
+        else:
+            valores = {c[0]: c[1] if len(c) == 2 else "" for c in linhas_rapida[2:]}
+            for campo, valor in valores.items():
+                if not valor:
+                    erro(onde, f"ficha rápida sem valor em {campo}")
+            for campo in ("Site oficial", "Documentação"):
+                if not re.fullmatch(r"\[[^\]]+\]\(https://[^)\s]+\)", valores[campo]):
+                    erro(onde, f"ficha rápida: {campo} deve ser um único link https")
+            esperado = "Instalação avulsa (" if ancora in avulsas_tabela else JA_VEM + " ("
+            if not valores["No Kali"].startswith(esperado):
+                erro(onde, '"No Kali" da ficha rápida diferente da tabela do capítulo')
         detalhe = re.findall(r"(?m)^" + re.escape(DETALHE) + r"\n\n((?:    [^\n]+\n|\n)+)", corpo)
         if len(detalhe) != 1:
             erro(onde, f'bloco "Como funciona" aparece {len(detalhe)} vez(es); esperado 1')
@@ -163,7 +180,7 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         if QUADRO in limpo:
             avulsas_fichas.add(ancora)
             if resto.lstrip().split("\n")[0].strip() != QUADRO:
-                erro(onde, "o quadro de instalação deve vir logo abaixo de \"Para que serve\"")
+                erro(onde, "o quadro de instalação deve vir logo abaixo da ficha rápida")
             quadro = limpo.split(QUADRO, 1)[1].split(DETALHE, 1)[0]
             if not re.search(r"(?m)^    1\. ", quadro):
                 erro(onde, "quadro de instalação sem passos numerados")

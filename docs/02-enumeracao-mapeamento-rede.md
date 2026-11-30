@@ -22,6 +22,15 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 
 **Para que serve:** Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal (gráfica com o Zenmap) |
+| Licença | Livre, com licença própria (NPSL) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `nmap`) |
+| Site oficial | [nmap.org](https://nmap.org/) |
+| Documentação | [nmap.org/docs.html](https://nmap.org/docs.html) |
+
 ??? info "Como funciona"
 
     Nmap é um utilitário de código aberto para exploração de rede e auditoria de segurança. Em baixo nível, opera manipulando *sockets* brutos (*Raw Sockets*) para forjar pacotes customizados nas camadas 3 (Rede) e 4 (Transporte) do modelo OSI.
@@ -68,6 +77,15 @@ sudo nmap -sS -p- -sV -O --min-rate 1000 10.0.5.0/24 -oA recon_interna_vlan5
 
 **Para que serve:** Varrer portas em faixas de rede muito grandes com alta velocidade.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (AGPL-3.0) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `masscan`) |
+| Site oficial | [github.com/robertdavidgraham/masscan](https://github.com/robertdavidgraham/masscan) |
+| Documentação | [Manual do projeto](https://github.com/robertdavidgraham/masscan/blob/master/doc/masscan.8.markdown) |
+
 ??? info "Como funciona"
 
     O Masscan é um *scanner* de portas TCP/UDP assíncrono arquitetado para varreduras de escopo global (ex: mapeamento de todo o espaço de endereçamento IPv4). Diferente do Nmap, que interage com a pilha TCP/IP do *kernel* do sistema operacional e aloca recursos para gerenciar o estado de cada conexão, o Masscan implementa sua própria micro-pilha TCP/IP em espaço de usuário (*user-space*).
@@ -107,6 +125,15 @@ sudo masscan -p22,3389 198.18.0.0/16 --rate=50000 -oG recon_massivo_admin.grep
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Encontrar dispositivos ativos na rede local por meio do protocolo ARP.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-3.0) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `netdiscover`) |
+| Site oficial | [github.com/netdiscover-scanner/netdiscover](https://github.com/netdiscover-scanner/netdiscover) |
+| Documentação | [kali.org/tools/netdiscover](https://www.kali.org/tools/netdiscover/) |
 
 ??? info "Como funciona"
 
@@ -148,6 +175,15 @@ sudo netdiscover -p -i eth0
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
 **Para que serve:** Reunir várias ferramentas de varredura de rede em uma interface gráfica.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Gráfica e web |
+| Licença | Livre (GPL-3.0) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `legion`) |
+| Site oficial | [github.com/Hackman238/legion](https://github.com/Hackman238/legion) |
+| Documentação | [README do projeto](https://github.com/Hackman238/legion#readme) |
 
 ??? info "Como funciona"
 

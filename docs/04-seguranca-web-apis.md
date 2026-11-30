@@ -22,6 +22,15 @@ Diferente das fases anteriores, voltadas à infraestrutura e rede, esta seção 
 
 **Para que serve:** Interceptar, inspecionar e modificar o tráfego de aplicações web durante testes.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Gráfica |
+| Licença | Comercial (proprietária; edição Community gratuita) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `burpsuite`) |
+| Site oficial | [portswigger.net/burp](https://portswigger.net/burp) |
+| Documentação | [portswigger.net/burp/documentation](https://portswigger.net/burp/documentation) |
+
 ??? info "Como funciona"
 
     Desenvolvido pela PortSwigger em Java, o Burp Suite é uma plataforma integrada para testes de segurança em aplicações web, arquitetada em torno de um *proxy* de interceptação *man-in-the-middle* (MITM) que se posiciona entre o navegador do analista e o servidor alvo.
@@ -58,6 +67,15 @@ java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-fil
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
 **Para que serve:** Testar aplicações web com *proxy* e *scanner* automático de código aberto.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Gráfica e terminal |
+| Licença | Livre (Apache-2.0) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Instalação avulsa (pacote `zaproxy`) |
+| Site oficial | [zaproxy.org](https://www.zaproxy.org/) |
+| Documentação | [zaproxy.org/docs](https://www.zaproxy.org/docs/) |
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -124,6 +142,15 @@ zap.sh -cmd -quickurl https://staging.alvo.com -quickprogress -quickout relatori
 
 **Para que serve:** Detectar e confirmar falhas de injeção SQL em aplicações web.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) |
+| Sistemas | Qualquer sistema com Python |
+| No Kali | Já vem instalada (pacote `sqlmap`) |
+| Site oficial | [sqlmap.org](https://sqlmap.org/) |
+| Documentação | [Wiki do projeto](https://github.com/sqlmapproject/sqlmap/wiki) |
+
 ??? info "Como funciona"
 
     O SQLmap é uma ferramenta de exploração automatizada de injeção SQL (SQLi), desenvolvida em Python, projetada para detectar e explorar falhas de sanitização de entrada em camadas de persistência de dados. Em baixo nível, o motor opera através de um extenso conjunto de técnicas de inferência: *Boolean-based blind*, *Error-based*, *UNION query-based*, *Stacked queries* e *Time-based blind*, testando sistematicamente a resposta da aplicação a payloads booleanos e temporizados quando não há retorno direto de dados na tela.
@@ -171,6 +198,15 @@ sqlmap -u "http://alvo.com/noticia.php?id=15" -D portal_noticias -T usuarios_adm
 <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (MIT) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `ffuf`) |
+| Site oficial | [github.com/ffuf/ffuf](https://github.com/ffuf/ffuf) |
+| Documentação | [Wiki do projeto](https://github.com/ffuf/ffuf/wiki) |
 
 ??? info "Como funciona"
 

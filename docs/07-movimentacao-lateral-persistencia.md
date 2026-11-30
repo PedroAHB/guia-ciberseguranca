@@ -18,6 +18,15 @@ Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta 
 
 **Para que serve:** Criar túneis TCP e UDP sobre HTTP entre duas máquinas.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (MIT) |
+| Sistemas | Linux, Windows, macOS e FreeBSD |
+| No Kali | Instalação avulsa (pacote `chisel`) |
+| Site oficial | [github.com/jpillora/chisel](https://github.com/jpillora/chisel) |
+| Documentação | [README do projeto](https://github.com/jpillora/chisel#readme) |
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -83,6 +92,15 @@ chisel client 203.0.113.50:8000 R:socks
 
 **Para que serve:** Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux, BSD, macOS e Haiku |
+| No Kali | Já vem instalada (pacote `proxychains4`) |
+| Site oficial | [github.com/rofl0r/proxychains-ng](https://github.com/rofl0r/proxychains-ng) |
+| Documentação | [README do projeto](https://github.com/rofl0r/proxychains-ng#readme) |
+
 ??? info "Como funciona"
 
     O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de qualquer aplicação para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa.
@@ -125,6 +143,15 @@ proxychains nxc smb 192.168.20.0/24 -u joao.silva -p 'Senha@2024'
 <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (LGPL-3.0) |
+| Sistemas | Linux e Windows |
+| No Kali | Já vem instalada (pacote `evil-winrm`) |
+| Site oficial | [github.com/Hackplayers/evil-winrm](https://github.com/Hackplayers/evil-winrm) |
+| Documentação | [README do projeto](https://github.com/Hackplayers/evil-winrm#readme) |
 
 ??? info "Como funciona"
 

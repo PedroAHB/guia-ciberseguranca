@@ -21,6 +21,15 @@ Ao longo das fases anteriores, diversos artefatos criptográficos são coletados
 
 **Para que serve:** Avaliar a força de senhas a partir de *hashes*, usando GPU.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (MIT) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `hashcat`) |
+| Site oficial | [hashcat.net/hashcat](https://hashcat.net/hashcat/) |
+| Documentação | [hashcat.net/wiki](https://hashcat.net/wiki/) |
+
 ??? info "Como funciona"
 
     O Hashcat é o motor de quebra de senhas mais performático da indústria, desenvolvido em C e OpenCL/CUDA, arquitetado para explorar o paralelismo massivo de Unidades de Processamento Gráfico (GPUs) em vez de depender exclusivamente do processamento sequencial de CPUs. Em baixo nível, a ferramenta compila *kernels* de computação específicos para cada algoritmo de *hash* suportado (mais de 350 modos, identificados numericamente), distribuindo o cálculo de milhões a bilhões de tentativas de *hash* por segundo entre os múltiplos núcleos de processamento paralelo de uma GPU.
@@ -66,6 +75,15 @@ hashcat -m 1000 hash_ntlm_extraido.txt /usr/share/wordlists/rockyou.txt -r /usr/
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0 ou posterior) |
+| Sistemas | Linux, outros Unix, macOS e Windows |
+| No Kali | Já vem instalada (pacote `john`) |
+| Site oficial | [openwall.com/john](https://www.openwall.com/john/) |
+| Documentação | [openwall.com/john/doc](https://www.openwall.com/john/doc/) |
 
 ??? info "Como funciona"
 
@@ -118,6 +136,15 @@ john --wordlist=/usr/share/wordlists/rockyou.txt hashes_servidor.txt
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Gerar listas de palavras com tamanho e caracteres definidos.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `crunch`) |
+| Site oficial | [sourceforge.net/projects/crunch-wordlist](https://sourceforge.net/projects/crunch-wordlist/) |
+| Documentação | [kali.org/tools/crunch](https://www.kali.org/tools/crunch/) |
 
 !!! warning "Projeto sem atualizações recentes"
     A versão 3.6 do Crunch, a mais recente, é de 2014 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali. Alternativas para gerar listas por padrão: `maskprocessor`, que também já vem no Kali, e as máscaras do [Hashcat](#81-hashcat).

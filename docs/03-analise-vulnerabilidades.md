@@ -19,6 +19,15 @@ Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico rea
 
 **Para que serve:** Procurar vulnerabilidades e configurações inseguras conhecidas com modelos prontos ou personalizados.
 
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (MIT) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `nuclei`) |
+| Site oficial | [projectdiscovery.io/nuclei](https://projectdiscovery.io/nuclei) |
+| Documentação | [docs.projectdiscovery.io](https://docs.projectdiscovery.io/opensource/nuclei/overview) |
+
 ??? info "Como funciona"
 
     Desenvolvido em linguagem Go pela ProjectDiscovery, o Nuclei é um motor de varredura de vulnerabilidades arquitetado sobre um modelo de execução declarativo baseado em *templates* YAML. Diferente de *scanners* tradicionais que operam primariamente via *banner grabbing* ou heurísticas fechadas, o Nuclei executa requisições HTTP, TCP, DNS e SSL exatas e customizadas, analisando as respostas contra padrões de expressões regulares (RegEx) ou *matchers* lógicos definidos pela comunidade.
@@ -63,6 +72,15 @@ nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medi
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
 **Para que serve:** Analisar vulnerabilidades e conformidade em sistemas, com produto comercial e interface web.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Web |
+| Licença | Comercial (proprietária; edição Essentials gratuita) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Instalação avulsa (pacote `.deb` da Tenable) |
+| Site oficial | [tenable.com/products/nessus](https://www.tenable.com/products/nessus) |
+| Documentação | [docs.tenable.com/nessus](https://docs.tenable.com/nessus/) |
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -122,6 +140,15 @@ sudo /opt/nessus/sbin/nessuscli update
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
 **Para que serve:** Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Web |
+| Licença | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) |
+| Sistemas | Linux |
+| No Kali | Instalação avulsa (pacote `gvm`) |
+| Site oficial | [openvas.org](https://www.openvas.org/) |
+| Documentação | [greenbone.github.io/docs](https://greenbone.github.io/docs/latest/) |
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -190,6 +217,15 @@ sudo gvm-check-setup
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
 **Para que serve:** Verificar falhas de configuração e arquivos inseguros em servidores web.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre no código (GPL-3.0); base de dados com termos próprios |
+| Sistemas | Linux, outros Unix e Windows |
+| No Kali | Já vem instalada (pacote `nikto`) |
+| Site oficial | [github.com/sullo/nikto](https://github.com/sullo/nikto) |
+| Documentação | [Wiki do projeto](https://github.com/sullo/nikto/wiki) |
 
 ??? info "Como funciona"
 
