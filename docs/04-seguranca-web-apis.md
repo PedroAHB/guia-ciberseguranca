@@ -5,7 +5,7 @@ revisado: 2026-11-30
 
 # 4. Segurança de Aplicações Web e APIs
 
-Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores e auditores as usam para encontrar falhas como as do *OWASP Top 10*. Burp Suite favorece testes manuais, ZAP automatiza a análise com código aberto, SQLmap trata de injeção de SQL, ffuf descobre conteúdo e parâmetros e WPScan se dedica ao WordPress.
+Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores e auditores as usam para encontrar falhas como as do *OWASP Top 10*. Burp Suite favorece testes manuais, ZAP automatiza a análise com código aberto, SQLmap trata de injeção de SQL, ffuf descobre conteúdo e parâmetros, WPScan se dedica ao WordPress e mitmproxy é um *proxy* programável.
 
 !!! warning "Proteja dados e ambientes produtivos"
     Testes ativos podem alterar dados, disparar transações e degradar aplicações. Prefira ambientes de homologação, use contas dedicadas e registre limites claros para ataques automatizados.
@@ -17,6 +17,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 | [SQLmap](#43-sqlmap) | Detectar e confirmar falhas de injeção SQL em aplicações web. | Confirmação e enumeração controlada de injeções SQL; abordagem: exploração especializada de SQLi; automação: alta, orientada a parâmetros/requisições | Terminal | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) | Já vem instalada |
 | [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada | Terminal | Livre (MIT) | Já vem instalada |
 | [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
+| [mitmproxy](#46-mitmproxy) | Interceptar, inspecionar e modificar o tráfego HTTP com um *proxy* programável em Python. | Inspeção e automação de tráfego HTTP; abordagem: *proxy* interativo e *scripts* em Python; automação: alta, com o mitmdump | Terminal e web | Livre (MIT) | Já vem instalada |
 
 ## 4.1 Burp Suite <span class="tool-version">v2026.11.3</span> { #41-burp-suite data-toc-label="4.1 Burp Suite" }
 
@@ -75,7 +76,7 @@ burpsuite
 
 **O que observar:** Com o navegador usando o *proxy* `127.0.0.1:8080`, cada requisição aparece na aba *Proxy* e pode ser repetida e alterada no *Repeater*.
 
-**Veja também:** [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: avalia injeção de SQL)
+**Veja também:** [mitmproxy](#46-mitmproxy) (alternativa: *proxy* programável em Python) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: avalia injeção de SQL)
 
 ## 4.2 ZAP (Zed Attack Proxy) <span class="tool-version">v2.17.1</span> { #42-zap-zed-attack-proxy data-toc-label="4.2 ZAP (Zed Attack Proxy)" }
 
@@ -349,3 +350,71 @@ wpscan --url http://192.168.56.45 --enumerate vp,vt --format cli
 **O que observar:** A versão do WordPress, o tema e as extensões encontradas; sem *token* de API, a saída avisa que os dados de vulnerabilidade não foram consultados.
 
 **Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verificações com modelos prontos) · [Nikto](03-analise-vulnerabilidades.md#34-nikto) (complemento: confere a configuração do servidor web)
+
+## 4.6 mitmproxy <span class="tool-version">v12.3.1</span> { #46-mitmproxy data-toc-label="4.6 mitmproxy" }
+
+<span class="tool-tag">web</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">terminal</span> <span class="tool-tag">interface-gráfica</span>
+
+**Para que serve:** Interceptar, inspecionar e modificar o tráfego HTTP com um *proxy* programável em Python.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal e web |
+| Licença | Livre (MIT) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Já vem instalada (pacote `mitmproxy`) |
+| Site oficial | [mitmproxy.org](https://mitmproxy.org/) |
+| Documentação | [docs.mitmproxy.org](https://docs.mitmproxy.org/stable/) |
+
+??? info "Como funciona"
+
+    O mitmproxy é um *proxy* interativo de código aberto, escrito em Python, para HTTP/1, HTTP/2 e WebSockets, com suporte a TLS. O projeto reúne três programas: `mitmproxy`, com interface no terminal; `mitmweb`, com interface no navegador; e `mitmdump`, para uso sem interação.
+
+    Para mostrar o conteúdo de conexões TLS, ele usa uma autoridade certificadora própria, que precisa ser instalada no dispositivo de testes; a página `mitm.it`, aberta por meio do *proxy*, oferece o certificado. *Scripts* em Python podem ler e alterar cada requisição e resposta.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Interceptação | Ver, pausar e editar requisições e respostas. |
+| Três interfaces | Trabalhar no terminal, no navegador ou sem interação. |
+| Gravação e repetição | Guardar conversas completas e repeti-las depois. |
+| *Scripts* em Python | Automatizar análises e mudanças no tráfego. |
+| Modos de *proxy* | Usar como *proxy* comum, reverso ou transparente, conforme o ambiente. |
+
+**Escolha quando:** quiser inspecionar ou automatizar tráfego HTTP com código aberto.
+
+**Prefira outra quando:** quiser um conjunto completo de testes em interface gráfica: use o [Burp Suite](#41-burp-suite).
+
+**Atenção:** O tráfego interceptado pode conter senhas e outros dados sensíveis.
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Interface no terminal (proxy na porta 8080)
+mitmproxy
+
+# Interface no navegador
+mitmweb
+
+# Gravação do tráfego em arquivo, sem interface
+mitmdump -w <arquivo>
+
+# Leitura de um arquivo gravado
+mitmproxy -r <arquivo>
+
+# Execução com um script em Python
+mitmdump -s <script.py>
+```
+
+**Exemplo de uso:**
+
+**Situação:** Observar no navegador o tráfego de uma aplicação de testes sua.
+
+```bash
+mitmweb --listen-port 8080
+```
+
+**O que observar:** Com a aplicação usando o *proxy* `127.0.0.1:8080`, cada requisição aparece na página aberta pelo mitmweb, com cabeçalhos, conteúdo e tempo de resposta.
+
+**Veja também:** [ZAP](#42-zap-zed-attack-proxy) (alternativa: análise automática com código aberto) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra também outros protocolos de rede)

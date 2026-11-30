@@ -5,13 +5,14 @@ revisado: 2026-11-30
 
 # 7. Movimentação Lateral e Persistência
 
-Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sistemas em redes internas. São usadas em administração, auditorias e laboratórios. Chisel cria o túnel, Proxychains faz outros programas usarem um *proxy* e Evil-WinRM abre um terminal em máquinas Windows.
+Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sistemas em redes internas. São usadas em administração, auditorias e laboratórios. Chisel cria o túnel, Proxychains faz outros programas usarem um *proxy*, Evil-WinRM abre um terminal em máquinas Windows e socat liga e redireciona conexões.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Chisel](#71-chisel) | Criar túneis TCP e UDP sobre HTTP entre duas máquinas. | Alcançar segmentos internos a partir de um host pivô; escopo: tunelamento TCP/UDP sobre HTTP/WebSocket | Terminal | Livre (MIT) | [Instalação avulsa](#71-chisel) |
 | [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) | Terminal | Livre (LGPL-3.0) | Já vem instalada |
+| [socat](#74-socat) | Ligar dois pontos de comunicação, como portas, arquivos, programas e conexões TLS. | Redirecionar e converter conexões; escopo: TCP, UDP, TLS, soquetes Unix, arquivos e programas | Terminal | Livre (GPL-2.0) | Já vem instalada |
 
 ## 7.1 Chisel <span class="tool-version">v1.12.0</span> { #71-chisel data-toc-label="7.1 Chisel" }
 
@@ -98,7 +99,7 @@ chisel client 203.0.113.50:8000 R:socks
 
 **O que observar:** O servidor registra a sessão aberta e passa a oferecer um *proxy* SOCKS5 local em `127.0.0.1:1080`.
 
-**Veja também:** [Evil-WinRM](#73-evil-winrm) (complemento: acesso remoto a máquinas Windows) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego do túnel)
+**Veja também:** [socat](#74-socat) (alternativa: redireciona portas sem cliente próprio) · [Evil-WinRM](#73-evil-winrm) (complemento: acesso remoto a máquinas Windows) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego do túnel)
 
 ## 7.2 Proxychains <span class="tool-version">v4.18 (proxychains-ng)</span> { #72-proxychains data-toc-label="7.2 Proxychains" }
 
@@ -228,3 +229,68 @@ evil-winrm -i 192.168.56.20 -u aluno -p 'SenhaDeTeste'
 **O que observar:** O *prompt* passa a mostrar `*Evil-WinRM* PS` e o diretório do usuário, indicando que os comandos são executados na máquina remota.
 
 **Veja também:** [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) (alternativa: módulos para vários sistemas) · [Chisel](#71-chisel) (complemento: cria túneis até redes internas) · [PEAS Suite](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) (complemento: revisa a configuração da máquina)
+
+## 7.4 socat <span class="tool-version">v1.8.1.3</span> { #74-socat data-toc-label="7.4 socat" }
+
+<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
+
+**Para que serve:** Ligar dois pontos de comunicação, como portas, arquivos, programas e conexões TLS.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux, BSD, macOS, Solaris e Windows (Cygwin) |
+| No Kali | Já vem instalada (pacote `socat`) |
+| Site oficial | [repo.or.cz/socat.git](https://repo.or.cz/socat.git) |
+| Documentação | [Manual do socat](https://manpages.debian.org/unstable/socat/socat.1.en.html) |
+
+??? info "Como funciona"
+
+    O socat abre dois endereços e transfere dados entre eles nos dois sentidos. Cada endereço pode ser de um tipo diferente: porta TCP ou UDP, conexão TLS, soquete Unix, arquivo, programa, terminal ou *proxy*.
+
+    Opções acrescentadas a cada endereço definem detalhes, como restringir a interface de escuta, atender várias conexões ao mesmo tempo ou escolher certificados. Por isso, a mesma ferramenta serve para redirecionar portas, testar serviços e converter protocolos.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Redirecionamento | Levar uma porta local até outra máquina. |
+| Teste de conexões | Conversar com um serviço TCP, UDP ou TLS pelo terminal. |
+| Conversão | Ligar tipos diferentes, como um soquete Unix e uma porta TCP. |
+| TLS | Acrescentar ou retirar a criptografia de uma conexão. |
+| Várias conexões | Atender vários clientes ao mesmo tempo. |
+
+**Escolha quando:** precisar ligar ou redirecionar conexões sem instalar um cliente próprio.
+
+**Prefira outra quando:** precisar atravessar redes que só liberam a web: use o [Chisel](#71-chisel).
+
+**Atenção:** Sem a opção `bind`, a porta aberta fica acessível a outras máquinas da rede.
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Conexão TCP interativa
+socat - TCP:<alvo>:<porta>
+
+# Conexão TLS interativa
+socat - OPENSSL:<servidor>:<porta>
+
+# Redirecionamento de uma porta local, só para esta máquina
+socat TCP-LISTEN:<porta_local>,bind=127.0.0.1,reuseaddr,fork TCP:<alvo>:<porta>
+
+# Conexão a um soquete Unix
+socat - UNIX-CONNECT:<soquete>
+```
+
+**Exemplo de uso:**
+
+**Situação:** Abrir no seu computador um serviço web de outra máquina do laboratório.
+
+```bash
+socat TCP-LISTEN:8080,bind=127.0.0.1,reuseaddr,fork TCP:192.168.56.30:80
+```
+
+**O que observar:** Em `http://127.0.0.1:8080`, a resposta vem da outra máquina; o comando continua ativo e atende várias conexões até ser interrompido.
+
+**Veja também:** [Proxychains-ng](#72-proxychains) (alternativa: faz outros programas usarem um *proxy*) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego redirecionado)

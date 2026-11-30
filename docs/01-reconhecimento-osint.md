@@ -5,7 +5,7 @@ revisado: 2026-11-30
 
 # 1. Reconhecimento Passivo e OSINT
 
-Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre domínios, e-mails e organizações. Administradores as usam para conhecer a própria exposição, e também servem a auditorias e estudo. theHarvester faz coletas rápidas, Amass aprofunda subdomínios, Recon-ng e SpiderFoot automatizam pesquisas, e Maltego mostra relações em grafo. Algumas opções, indicadas nas fichas, fazem consultas ativas.
+Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre domínios, e-mails e organizações. Administradores as usam para conhecer a própria exposição, e também servem a auditorias e estudo. theHarvester faz coletas rápidas, Amass aprofunda subdomínios, Recon-ng e SpiderFoot automatizam pesquisas, Maltego mostra relações em grafo e DNSRecon confere registros DNS. Algumas opções, indicadas nas fichas, fazem consultas ativas.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 | [Amass](#13-owasp-amass) | Mapear subdomínios e outros ativos que uma organização expõe na internet. | Inventário profundo de subdomínios e ativos; escopo: superfície externa: DNS, ASN e *CT logs* | Terminal | Livre (Apache-2.0) | Já vem instalada |
 | [Maltego](#14-maltego) | Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades. | Correlacionar entidades e visualizar relações; escopo: análise de vínculos em grafo | Gráfica | Comercial (proprietária; plano Basic gratuito) | [Instalação avulsa](#14-maltego) |
 | [SpiderFoot](#15-spiderfoot) | Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome. | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos | Web e terminal | Livre (MIT) | Já vem instalada |
+| [DNSRecon](#16-dnsrecon) | Consultar e conferir os registros DNS de um domínio. | Consulta detalhada de registros DNS; escopo: servidores de nomes, registros e transferência de zona | Terminal | Livre (GPL-2.0) | Já vem instalada |
 
 ## 1.1 TheHarvester <span class="tool-version">v4.11.1</span> { #11-theharvester data-toc-label="1.1 TheHarvester" }
 
@@ -221,7 +222,7 @@ amass subs -names -d site.example
 
 **O que observar:** O primeiro comando mostra o andamento e o segundo, a lista de nomes; compare com os subdomínios que você conhece para achar ativos esquecidos.
 
-**Veja também:** [SpiderFoot](#15-spiderfoot) (alternativa: pesquisa automática em muitas fontes) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços) · [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) (complemento: procura *virtual hosts* com listas de nomes)
+**Veja também:** [SpiderFoot](#15-spiderfoot) (alternativa: pesquisa automática em muitas fontes) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços) · [DNSRecon](#16-dnsrecon) (complemento: detalha os registros DNS)
 
 ## 1.4 Maltego <span class="tool-version">v4.14.1</span> { #14-maltego data-toc-label="1.4 Maltego" }
 
@@ -376,3 +377,69 @@ spiderfoot -l 127.0.0.1:5001
 **O que observar:** Em `http://127.0.0.1:5001`, crie uma varredura e acompanhe os resultados por tipo de dado e nos gráficos de relacionamento.
 
 **Veja também:** [Maltego](#14-maltego) (alternativa: exploração visual em grafo) · [theHarvester](#11-theharvester) (alternativa: coleta rápida no terminal) · [Amass](#13-owasp-amass) (complemento: inventário profundo de subdomínios)
+
+## 1.6 DNSRecon <span class="tool-version">v1.6.3</span> { #16-dnsrecon data-toc-label="1.6 DNSRecon" }
+
+<span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
+
+**Para que serve:** Consultar e conferir os registros DNS de um domínio.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (GPL-2.0) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `dnsrecon`) |
+| Site oficial | [github.com/darkoperator/dnsrecon](https://github.com/darkoperator/dnsrecon) |
+| Documentação | [Wiki do projeto](https://github.com/darkoperator/dnsrecon/wiki) |
+
+??? info "Como funciona"
+
+    O DNSRecon é uma ferramenta em Python que reúne, em um só comando, as consultas mais comuns ao DNS: servidores de nomes, endereços, e-mail, textos e serviços (SRV). Ela também verifica se os servidores permitem transferência de zona e se o domínio responde a qualquer nome (*wildcard*).
+
+    Outros tipos de consulta são a pesquisa reversa em uma faixa de endereços, a busca de nomes com uma lista de palavras e a consulta aos certificados publicados no crt.sh. Os resultados podem ser salvos em JSON, XML, CSV ou SQLite.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Registros gerais | Ver os registros SOA, NS, A, AAAA, MX e SRV de um domínio. |
+| Transferência de zona | Conferir se algum servidor entrega a zona inteira, o que é uma falha de configuração. |
+| Consulta reversa | Descobrir os nomes ligados a uma faixa de endereços. |
+| Busca por lista de nomes | Encontrar subdomínios a partir de uma lista de palavras. |
+| Certificados | Procurar nomes em certificados publicados no crt.sh. |
+| Saída estruturada | Guardar os resultados em JSON, XML, CSV ou SQLite. |
+
+**Escolha quando:** quiser ver em detalhes os registros DNS de um domínio.
+
+**Prefira outra quando:** precisar de um inventário amplo de subdomínios: use o [Amass](#13-owasp-amass).
+
+**Atenção:** As consultas chegam aos servidores DNS do domínio.
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Registros gerais de um domínio
+dnsrecon -d <dominio> -t std
+
+# Verificação de transferência de zona
+dnsrecon -d <dominio> -t axfr
+
+# Consulta reversa em uma faixa de endereços
+dnsrecon -r <rede>
+
+# Resultado salvo em JSON
+dnsrecon -d <dominio> -j <resultado.json>
+```
+
+**Exemplo de uso:**
+
+**Situação:** Conferir os registros DNS de um domínio seu.
+
+```bash
+dnsrecon -d site.example -t std
+```
+
+**O que observar:** Os servidores de nomes, os endereços e os registros de e-mail e de serviços; registros que você não reconhece ou que apontam para serviços desativados merecem correção.
+
+**Veja também:** [theHarvester](#11-theharvester) (alternativa: coleta de e-mails e subdomínios em fontes públicas) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços)

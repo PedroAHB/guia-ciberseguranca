@@ -255,4 +255,4 @@ bloodhound-ce-python -u aluno -p 'SenhaDeTeste' -d lab.example -ns 192.168.56.10
 
 **O que observar:** Os arquivos JSON gerados; ao importá-los na interface, o grafo mostra usuários, grupos e as relações entre eles.
 
-**Veja também:** [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) (complemento: avalia credenciais e permissões na rede) · [Mimikatz](#62-mimikatz) (complemento: mostra o risco de credenciais na memória)
+**Veja também:** [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) (complemento: avalia credenciais e permissões na rede) · [Mimikatz](#62-mimikatz) (complemento: mostra o risco de credenciais na memória) · [Impacket](05-exploracao-servicos-bancos-dados.md#55-impacket) (complemento: consulta o *Active Directory* com *scripts*)

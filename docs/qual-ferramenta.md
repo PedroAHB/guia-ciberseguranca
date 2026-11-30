@@ -13,6 +13,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
 | Encontrar e-mails e subdomínios de um domínio | [theHarvester](01-reconhecimento-osint.md#11-theharvester) · [Amass](01-reconhecimento-osint.md#13-owasp-amass) | theHarvester para uma coleta inicial de e-mails, subdomínios e IPs; Amass para um inventário profundo de subdomínios. |
+| Conferir os registros DNS de um domínio | [DNSRecon](01-reconhecimento-osint.md#16-dnsrecon) | Quiser ver servidores de nomes, endereços e transferência de zona. |
 | Automatizar pesquisas em muitas fontes | [SpiderFoot](01-reconhecimento-osint.md#15-spiderfoot) · [Recon-ng](01-reconhecimento-osint.md#12-recon-ng) | SpiderFoot para varreduras automáticas com interface web; Recon-ng para escolher módulos e guardar tudo em um banco de dados. |
 | Ver em um grafo como domínios, pessoas e redes se relacionam | [Maltego](01-reconhecimento-osint.md#14-maltego)\* | Quiser explorar as relações de forma visual e interativa. |
 
@@ -38,7 +39,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
-| Ver e modificar requisições de uma aplicação | [Burp Suite](04-seguranca-web-apis.md#41-burp-suite) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* | Burp Suite para testes manuais com extensões; ZAP para uma opção de código aberto. |
+| Ver e modificar requisições de uma aplicação | [Burp Suite](04-seguranca-web-apis.md#41-burp-suite) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* · [mitmproxy](04-seguranca-web-apis.md#46-mitmproxy) | Burp Suite para testes manuais com extensões; ZAP para uma opção de código aberto; mitmproxy para automatizar com *scripts* em Python. |
 | Automatizar a análise de uma aplicação em CI/CD | [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | ZAP para percorrer e analisar a aplicação; Nuclei para verificações conhecidas com modelos. |
 | Descobrir páginas, arquivos e parâmetros | [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) | Quiser testar listas de nomes e filtrar as respostas. |
 | Conferir se um parâmetro permite injeção de SQL | [sqlmap](04-seguranca-web-apis.md#43-sqlmap) | O foco for só injeção de SQL, em vários bancos de dados. |
@@ -65,6 +66,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Entender o que um programa faz | [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* · [Radare2](10-engenharia-reversa-malware.md#102-radare2) | Ghidra para descompilar em interface gráfica; Radare2 para trabalhar e depurar na linha de comando. |
 | Ver o que há dentro de um *firmware* | [Binwalk](10-engenharia-reversa-malware.md#104-binwalk) | Quiser identificar e extrair arquivos contidos em outro arquivo. |
+| Examinar uma imagem de disco | [Autopsy](10-engenharia-reversa-malware.md#105-autopsy) | Precisar ver arquivos, itens apagados e linha do tempo. |
 | Ver o tráfego que passa na rede | [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) | Quiser capturar, filtrar e remontar conversas entre sistemas. |
 
 ## Proteger código e contêineres
@@ -82,6 +84,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Ver permissões e relações de risco no *Active Directory* | [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound)\* | Quiser enxergar as relações do domínio em um grafo. |
 | Conferir credenciais e permissões em muitas máquinas | [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) | Precisar verificar várias máquinas por SMB, WinRM, LDAP, MSSQL ou SSH. |
+| Consultar protocolos de redes Windows com *scripts* | [Impacket](05-exploracao-servicos-bancos-dados.md#55-impacket) | Precisar de um cliente SMB, LDAP ou MSSQL no terminal ou de uma biblioteca em Python. |
 | Listar configurações inseguras de uma máquina | [PEASS-ng](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) | Quiser um relatório priorizado, no Windows (WinPEAS) ou no Linux (LinPEAS). |
 | Demonstrar o risco de credenciais na memória | [mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz) | O objetivo for mostrar o que fica exposto no processo LSASS. |
 | Acessar uma máquina Windows pelo terminal | [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) | O WinRM estiver habilitado e você tiver credenciais válidas. |
@@ -91,4 +94,5 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
 | Criar um túnel entre duas máquinas | [Chisel](07-movimentacao-lateral-persistencia.md#71-chisel)\* | Precisar transportar TCP ou UDP sobre HTTP. |
+| Redirecionar uma porta para outra máquina | [socat](07-movimentacao-lateral-persistencia.md#74-socat) | Quiser ligar dois pontos, como porta, arquivo, programa ou TLS. |
 | Fazer um programa usar um *proxy* | [ProxyChains-NG](07-movimentacao-lateral-persistencia.md#72-proxychains) | O programa não tiver suporte próprio a *proxy*. |

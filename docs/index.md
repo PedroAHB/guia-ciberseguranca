@@ -38,7 +38,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [Recon-ng](01-reconhecimento-osint.md#12-recon-ng) ·
     [Amass](01-reconhecimento-osint.md#13-owasp-amass) ·
     [Maltego](01-reconhecimento-osint.md#14-maltego)\* ·
-    [SpiderFoot](01-reconhecimento-osint.md#15-spiderfoot)
+    [SpiderFoot](01-reconhecimento-osint.md#15-spiderfoot) ·
+    [DNSRecon](01-reconhecimento-osint.md#16-dnsrecon)
 
 -   :material-lan:{ .lg .middle } **[2. Enumeração Ativa e Mapeamento de Rede](02-enumeracao-mapeamento-rede.md)**
 
@@ -73,7 +74,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* ·
     [SQLmap](04-seguranca-web-apis.md#43-sqlmap) ·
     [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) ·
-    [WPScan](04-seguranca-web-apis.md#45-wpscan)
+    [WPScan](04-seguranca-web-apis.md#45-wpscan) ·
+    [mitmproxy](04-seguranca-web-apis.md#46-mitmproxy)
 
 -   :material-server-security:{ .lg .middle } **[5. Validação de Falhas e Senhas em Serviços de Rede](05-exploracao-servicos-bancos-dados.md)**
 
@@ -84,7 +86,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) ·
     [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) ·
     [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) ·
-    [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc)
+    [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) ·
+    [Impacket](05-exploracao-servicos-bancos-dados.md#55-impacket)
 
 -   :material-account-arrow-up:{ .lg .middle } **[6. Pós-Exploração e Escalonamento de Privilégios](06-pos-exploracao-escalonamento.md)**
 
@@ -104,7 +107,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     [Chisel](07-movimentacao-lateral-persistencia.md#71-chisel)\* ·
     [Proxychains-ng](07-movimentacao-lateral-persistencia.md#72-proxychains) ·
-    [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm)
+    [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) ·
+    [socat](07-movimentacao-lateral-persistencia.md#74-socat)
 
 -   :material-key-variant:{ .lg .middle } **[8. Criptoanálise e Quebra de Senhas](08-criptoanalise-senhas.md)**
 
@@ -136,7 +140,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* ·
     [Radare2](10-engenharia-reversa-malware.md#102-radare2) ·
     [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) ·
-    [Binwalk](10-engenharia-reversa-malware.md#104-binwalk)
+    [Binwalk](10-engenharia-reversa-malware.md#104-binwalk) ·
+    [Autopsy](10-engenharia-reversa-malware.md#105-autopsy)
 
 -   :material-source-branch-check:{ .lg .middle } **[11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md)**
 
@@ -171,7 +176,7 @@ Nos comandos, troque `<marcador>` pelo seu valor, sem os sinais `<` e `>`; o res
 
 ## Instalação das ferramentas
 
-Das 43 ferramentas do guia, 33 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
+Das 48 ferramentas do guia, 38 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
 
 | Instalação avulsa | Capítulo | Como é instalada |
 | --- | --- | --- |

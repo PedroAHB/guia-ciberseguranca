@@ -5,7 +5,7 @@ revisado: 2026-11-30
 
 # 5. Validação de Falhas e Senhas em Serviços de Rede { #5-exploracao-de-servicos-e-bancos-de-dados }
 
-Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem serviços de rede. São usadas em auditorias autorizadas e em laboratórios de estudo. SearchSploit pesquisa *exploits* públicos, Metasploit valida vulnerabilidades, Hydra avalia senhas em muitos protocolos e NetExec se concentra em redes Windows e *Active Directory*.
+Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem serviços de rede. São usadas em auditorias autorizadas e em laboratórios de estudo. SearchSploit pesquisa *exploits* públicos, Metasploit valida vulnerabilidades, Hydra avalia senhas em muitos protocolos, NetExec se concentra em redes Windows e *Active Directory* e Impacket reúne *scripts* para os protocolos dessas redes.
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 | [SearchSploit](#52-searchsploit) | Pesquisar, sem internet, *exploits* e provas de conceito publicados no Exploit-DB. | Verificar se há *exploit* público para uma versão; escopo: consulta *offline* ao Exploit-DB | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
 | [Hydra](#53-hydra) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede | Terminal (gráfica com o xHydra) | Livre (AGPL-3.0) | Já vem instalada |
 | [NetExec](#54-netexec-nxc) | Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*. | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Terminal | Livre (BSD-2-Clause) | Já vem instalada |
+| [Impacket](#55-impacket) | Usar e estudar protocolos de redes Windows, como SMB, LDAP e Kerberos, com *scripts* em Python. | Trabalhar diretamente com protocolos de rede; escopo: biblioteca em Python e *scripts* para SMB, MSRPC, LDAP, Kerberos e MSSQL | Terminal | Livre (Apache-1.1 modificada) | Já vem instalada |
 
 **Também úteis nesta categoria:** [SQLmap](04-seguranca-web-apis.md#43-sqlmap), para avaliar falhas de injeção que expõem bancos de dados.
 
@@ -286,3 +287,68 @@ nxc smb 192.168.56.0/24 -u aluno -p 'SenhaDeTeste' --continue-on-success
 **O que observar:** Uma linha por máquina, com nome e versão do sistema; `[+]` indica que a conta foi aceita e `[-]`, que foi recusada.
 
 **Veja também:** [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) (alternativa: terminal remoto em uma máquina Windows) · [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound) (complemento: mostra relações do *Active Directory* em grafo) · [Proxychains-ng](07-movimentacao-lateral-persistencia.md#72-proxychains) (complemento: permite o uso por um *proxy*)
+
+## 5.5 Impacket <span class="tool-version">v0.13.1</span> { #55-impacket data-toc-label="5.5 Impacket" }
+
+<span class="tool-tag">active-directory</span> <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
+
+**Para que serve:** Usar e estudar protocolos de redes Windows, como SMB, LDAP e Kerberos, com *scripts* em Python.
+
+| Ficha rápida | |
+| --- | --- |
+| Interface | Terminal |
+| Licença | Livre (Apache-1.1 modificada) |
+| Sistemas | Linux (outros: não confirmado) |
+| No Kali | Já vem instalada (pacote `impacket-scripts`) |
+| Site oficial | [github.com/fortra/impacket](https://github.com/fortra/impacket) |
+| Documentação | [README do projeto](https://github.com/fortra/impacket#readme) |
+
+??? info "Como funciona"
+
+    O Impacket é uma coleção de classes em Python para trabalhar com protocolos de rede, com foco em acesso de baixo nível aos pacotes e, em protocolos como SMB e MSRPC, na implementação do próprio protocolo. Aceita autenticação com senha, *hash*, tíquete ou chave, por NTLM e Kerberos.
+
+    Os exemplos que acompanham a biblioteca viraram ferramentas por si só. No Kali, o pacote `impacket-scripts` os oferece como comandos com o prefixo `impacket-`, como `impacket-smbclient`.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Cliente SMB | Navegar em compartilhamentos de arquivos. |
+| Consultas ao *Active Directory* | Ver usuários, computadores e delegações de um domínio. |
+| Cliente MSSQL | Conectar a bancos Microsoft SQL Server. |
+| Várias autenticações | Avaliar o acesso com senha, *hash* ou tíquete Kerberos. |
+| Biblioteca em Python | Criar ferramentas próprias sobre os mesmos protocolos. |
+
+**Escolha quando:** quiser consultar um protocolo de rede Windows ou criar ferramentas próprias.
+
+**Prefira outra quando:** precisar verificar muitas máquinas de uma vez: use o [NetExec](#54-netexec-nxc).
+
+**Atenção:** Alguns *scripts* alteram sistemas ou expõem credenciais; use apenas com autorização.
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Compartilhamentos SMB, em modo interativo
+impacket-smbclient <dominio>/<usuario>@<alvo>
+
+# Usuários de um domínio
+impacket-GetADUsers -all -dc-ip <controlador_de_dominio> <dominio>/<usuario>
+
+# Delegações configuradas no domínio
+impacket-findDelegation -dc-ip <controlador_de_dominio> <dominio>/<usuario>
+
+# Banco Microsoft SQL Server, com autenticação do Windows
+impacket-mssqlclient -windows-auth <dominio>/<usuario>@<alvo>
+```
+
+**Exemplo de uso:**
+
+**Situação:** Listar os usuários de um domínio do seu laboratório com uma conta de teste.
+
+```bash
+impacket-GetADUsers -all -dc-ip 192.168.56.10 lab.example/aluno
+```
+
+**O que observar:** Depois de pedir a senha, o comando mostra uma tabela com nome, e-mail, última troca de senha e último acesso; contas sem uso merecem revisão.
+
+**Veja também:** [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) (alternativa: terminal remoto em uma máquina Windows) · [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound) (complemento: mostra relações do *Active Directory* em grafo) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra os pacotes desses protocolos)
