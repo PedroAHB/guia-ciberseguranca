@@ -9,7 +9,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
     com o link apontando para a própria ficha;
   - o quadro de instalação tem passos numerados e pelo menos uma fonte.
-Na home, a lista de instalação avulsa e os totais precisam bater com os capítulos.
+Na home, os cartões de "Categorias" precisam listar todas as fichas, uma vez cada, e a lista de
+instalação avulsa e os totais precisam bater com os capítulos.
 
 Ao adotar um campo novo no modelo de ficha, acrescente-o em CAMPOS.
 """
@@ -46,8 +47,8 @@ def celulas(linha: str) -> list[str]:
     return [c.strip() for c in linha.strip().strip("|").split("|")]
 
 
-def verificar_capitulo(arquivo: pathlib.Path) -> tuple[int, dict[str, str]]:
-    """Devolve (número de fichas, {âncora: arquivo} das fichas de instalação avulsa)."""
+def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int, dict[str, str]]:
+    """Devolve ({(arquivo, âncora)}, número de fichas, {âncora: arquivo} das de instalação avulsa)."""
     texto = arquivo.read_text(encoding="utf-8")
     capitulo = int(arquivo.name[:2])
     abertura, *secoes = re.split(r"(?m)^## ", texto)
@@ -123,11 +124,24 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[int, dict[str, str]]:
         erro(arquivo.name, f"#{a} está como avulsa na tabela, mas a ficha não tem o quadro de instalação")
     for a in sorted(avulsas_fichas - avulsas_tabela):
         erro(arquivo.name, f"#{a} tem quadro de instalação, mas não está como avulsa na tabela")
-    return fichas, {a: arquivo.name for a in avulsas_fichas}
+    return {(arquivo.name, i) for i in ids}, fichas, {a: arquivo.name for a in avulsas_fichas}
 
 
-def verificar_home(home: pathlib.Path, total: int, avulsas: dict[str, str]) -> None:
+def verificar_home(home: pathlib.Path, fichas: set[tuple[str, str]], total: int, avulsas: dict[str, str]) -> None:
     texto = home.read_text(encoding="utf-8")
+    if "## Categorias" not in texto:
+        erro(home.name, 'seção "Categorias" ausente')
+    else:
+        cartoes = texto.split("## Categorias", 1)[1].split("\n## ", 1)[0]
+        achados = re.findall(r"\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)?", cartoes)
+        links = [(f, a) for f, a, _ in achados]
+        if set(links) != fichas:
+            erro(home.name, f"cartões diferentes das fichas: {sorted(set(links) ^ fichas)}")
+        if len(links) != len(set(links)):
+            erro(home.name, "ferramenta repetida nos cartões")
+        marcadas = {a: f for f, a, asterisco in achados if asterisco}
+        if marcadas != avulsas:
+            erro(home.name, f"asteriscos diferentes da instalação avulsa: {sorted(set(marcadas) ^ set(avulsas))}")
     if "## Instalação das ferramentas" not in texto:
         erro(home.name, 'seção "Instalação das ferramentas" ausente')
         return
@@ -145,14 +159,16 @@ def verificar_home(home: pathlib.Path, total: int, avulsas: dict[str, str]) -> N
 def main() -> int:
     docs = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "docs")
     total, avulsas = 0, {}
+    todas: set[tuple[str, str]] = set()
     capitulos = sorted(docs.glob("[0-9][0-9]-*.md"))
     for arquivo in capitulos:
-        n, a = verificar_capitulo(arquivo)
+        f, n, a = verificar_capitulo(arquivo)
+        todas |= f
         total += n
         avulsas.update(a)
     if not capitulos:
         erro(str(docs), "nenhum capítulo encontrado")
-    verificar_home(docs / "index.md", total, avulsas)
+    verificar_home(docs / "index.md", todas, total, avulsas)
     for e in erros:
         print(f"FALHA {e}")
     print(f"{total} fichas em {len(capitulos)} capítulos, {len(avulsas)} de instalação avulsa, {len(erros)} problema(s)")
