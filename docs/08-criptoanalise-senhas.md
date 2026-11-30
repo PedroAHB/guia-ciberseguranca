@@ -18,7 +18,7 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 **Também úteis nesta categoria:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra), para avaliar senhas diretamente em serviços de rede.
 
-## 8.1 Hashcat — v7.1.2 { #81-hashcat }
+## 8.1 Hashcat — v8.1.0 { #81-hashcat }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
@@ -35,17 +35,17 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 ??? info "Como funciona"
 
-    O Hashcat é o motor de quebra de senhas mais performático da indústria, desenvolvido em C e OpenCL/CUDA, arquitetado para explorar o paralelismo massivo de Unidades de Processamento Gráfico (GPUs) em vez de depender exclusivamente do processamento sequencial de CPUs. Em baixo nível, a ferramenta compila *kernels* de computação específicos para cada algoritmo de *hash* suportado (mais de 350 modos, identificados numericamente), distribuindo o cálculo de milhões a bilhões de tentativas de *hash* por segundo entre os múltiplos núcleos de processamento paralelo de uma GPU.
+    O Hashcat é um programa de recuperação de senhas desenvolvido em C, com *kernels* para CUDA, HIP, Metal e OpenCL, que usa Unidades de Processamento Gráfico (GPUs) e também CPUs. Em baixo nível, a ferramenta compila *kernels* específicos para cada algoritmo de *hash* suportado (mais de 780 modos, identificados numericamente) e distribui as tentativas entre os núcleos da GPU. A velocidade varia muito conforme o algoritmo e a placa.
 
-    O motor suporta múltiplos vetores de ataque simultâneos e mutuamente combináveis — força bruta pura (*Brute-Force*), dicionário direto (*Straight*), *combinator* (concatenação de duas listas) e, mais notavelmente, ataques baseados em regras (*Rule-Based*), onde uma sintaxe compacta de transformação (ex: capitalização, substituição de caracteres, adição de sufixos numéricos) é aplicada dinamicamente sobre cada palavra de uma *wordlist* de entrada, multiplicando exponencialmente o espaço de busca sem a necessidade de armazenar fisicamente essas variações.
+    O motor oferece vários modos de ataque, escolhidos com a opção `-a`, como dicionário direto (*Straight*), combinação de duas listas (*Combination*), máscara (*Brute-Force*) e híbridos. Nos ataques com regras (*Rule-Based*), uma sintaxe compacta de transformação (ex: capitalização, substituição de caracteres, adição de sufixos numéricos) é aplicada sobre cada palavra de uma *wordlist*, o que amplia o espaço de busca sem armazenar essas variações.
 
 **Principais Funcionalidades:**
 
 | Função | Para que é útil |
 | --- | --- |
 | Aceleração por GPU | Avaliar grandes volumes de *hashes* em menos tempo. |
-| Muitos algoritmos | Trabalhar com mais de 350 tipos de *hash*, como NTLM, SHA, bcrypt e WPA. |
-| Modos combináveis | Testar por dicionário, combinação, máscara ou regras. |
+| Muitos algoritmos | Trabalhar com mais de 780 tipos de *hash*, como NTLM, SHA, bcrypt e WPA. |
+| Vários modos | Testar por dicionário, combinação, máscara ou regras. |
 | Motor de regras | Variar palavras de uma lista sem criar novos arquivos. |
 | Retomada e *benchmark* | Continuar sessões e medir o desempenho por algoritmo. |
 
@@ -59,7 +59,7 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 # Ataque de dicionário simples especificando o modo do algoritmo de hash (ex: 1000 = NTLM)
 hashcat -m [modo_hash] -a 0 [arquivo_hashes.txt] [wordlist.txt]
 
-# Ataque de dicionário combinado com um arquivo de regras de mutação (ex: best64.rule)
+# Ataque de dicionário combinado com um arquivo de regras de mutação (ex: best66.rule)
 hashcat -m [modo_hash] -a 0 [arquivo_hashes.txt] [wordlist.txt] -r [regras.rule]
 
 # Ataque de força bruta baseado em máscara (ex: 8 caracteres, iniciando com letra maiúscula e terminando em 2 dígitos)
@@ -96,11 +96,11 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 ??? info "Como funciona"
 
-    O John the Ripper (JtR) é um dos motores de quebra de senhas mais tradicionais e versáteis da indústria, desenvolvido em C, historicamente otimizado para processamento em CPU (embora sua variante *jumbo* também ofereça suporte experimental a OpenCL).
+    O John the Ripper (JtR) é um programa de teste de senhas desenvolvido em C. A variante *jumbo*, mantida pela comunidade, acrescenta centenas de tipos de *hash* e de cifras e o uso de GPU por OpenCL.
 
-    Sua distinção arquitetural central reside no utilitário auxiliar *format-agnostic*, capaz de identificar automaticamente o algoritmo de um *hash* através de análise estrutural (comprimento, *salt*, delimitadores), e no script auxiliar *\*2john*, uma família de conversores que extrai hashes de formatos de arquivo proprietários e complexos (ex: documentos protegidos do Office, arquivos ZIP/RAR criptografados, chaves privadas SSH) para o formato de texto simples que o motor de quebra consegue processar.
+    Ele identifica automaticamente o tipo de muitos *hashes*, e os conversores da família *\*2john* extraem hashes de formatos de arquivo proprietários e complexos (ex: documentos protegidos do Office, arquivos ZIP/RAR criptografados, chaves privadas SSH) para o formato de texto simples que o motor de quebra consegue processar.
 
-    O modo de ataque "Single Crack" é particularmente notável por sua inteligência contextual, utilizando os próprios metadados da conta (nome de usuário, campos GECOS) como base para gerar candidatos de senha altamente direcionados antes de recorrer a *wordlists* genéricas.
+    O modo "Single Crack" usa os dados da própria conta (nome de usuário, campos GECOS e nome do diretório pessoal) como base para gerar candidatos, antes de recorrer a *wordlists*.
 
 **Principais Funcionalidades:**
 
@@ -168,7 +168,7 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
     O Crunch é um gerador de *wordlists* customizadas escrito em C, projetado para produzir combinações sistemáticas e exaustivas de caracteres de acordo com parâmetros rígidos definidos pelo operador (comprimento mínimo/máximo, conjunto de caracteres, padrões estruturais fixos). Diferente de *wordlists* estáticas pré-compiladas (como a rockyou.txt), que representam senhas reais previamente vazadas, o Crunch opera de forma puramente combinatória e determinística, iterando metodicamente por todo o espaço amostral definido pelos parâmetros de entrada.
 
-    Sua funcionalidade de padrões (-t) é particularmente relevante para engenharia social direcionada, permitindo fixar segmentos conhecidos ou inferidos da senha (ex: o nome da empresa) e permutar apenas as posições variáveis remanescentes (ex: dígitos de ano ou caracteres especiais), reduzindo drasticamente o espaço de busca em relação a uma força bruta genérica e irrestrita.
+    A opção de padrões (-t) fixa partes conhecidas da senha (ex: o nome da empresa) e varia apenas as posições restantes (ex: dígitos de ano ou caracteres especiais), o que reduz o espaço de busca em relação a uma força bruta genérica.
 
 **Principais Funcionalidades:**
 
@@ -191,13 +191,13 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 crunch 4 4 0123456789 -o [pins_4digitos.txt]
 
 # Geração baseada em um padrão fixo, combinando um prefixo conhecido com sufixo numérico variável (@ = minúscula, % = número)
-crunch 8 8 -t Empresa%%%% -o [wordlist_direcionada.txt]
+crunch 11 11 -t Empresa%%%% -o [wordlist_direcionada.txt]
 
 # Geração com conjunto de caracteres customizado (letras minúsculas e dígitos), com saída direta via pipe para o Hashcat
 crunch 6 8 abcdefghijklmnopqrstuvwxyz0123456789 | hashcat -m [modo_hash] [arquivo_hashes.txt]
 
-# Estimativa do tamanho e quantidade de linhas resultantes sem gerar o arquivo completo
-crunch 8 8 -t Empresa%%%% --stats
+# Estimativa do tamanho e da quantidade de linhas: aparece antes da geração, que pode ser interrompida com Ctrl+C
+crunch 11 11 -t Empresa%%%%
 ```
 
 **Exemplo de uso:**
