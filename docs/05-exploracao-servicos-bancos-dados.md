@@ -13,6 +13,8 @@ Esta fase representa o ponto de transição entre a identificação teórica de 
 | [Hydra](#53-hydra) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede | Terminal (gráfica com o xHydra) | Livre (AGPL-3.0) | Já vem instalada |
 | [NetExec](#54-netexec-nxc) | Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*. | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Terminal | Livre (BSD-2-Clause) | Já vem instalada |
 
+**Também úteis nesta categoria:** [SQLmap](04-seguranca-web-apis.md#43-sqlmap), para avaliar falhas de injeção que expõem bancos de dados.
+
 ## 5.1 Metasploit Framework — v6.4.145 { #51-metasploit-framework }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>

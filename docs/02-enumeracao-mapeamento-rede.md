@@ -16,6 +16,8 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 | [Netdiscover](#23-netdiscover) | Encontrar dispositivos ativos na rede local por meio do protocolo ARP. | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local | Terminal | Livre (GPL-3.0) | Já vem instalada |
 | [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Centralizar enumeração e evidências; escopo: orquestração gráfica | Gráfica e web | Livre (GPL-3.0) | Já vem instalada |
 
+**Também úteis nesta categoria:** [Wireshark](10-engenharia-reversa-malware.md#103-wireshark), para capturar e analisar em detalhes o tráfego da rede.
+
 ## 2.1 Nmap (Network Mapper) — v7.99 { #21-nmap-network-mapper }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
