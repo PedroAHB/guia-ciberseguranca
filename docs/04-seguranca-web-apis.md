@@ -17,7 +17,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 | [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada | Terminal | Livre (MIT) | Já vem instalada |
 | [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
 
-## 4.1 Burp Suite — v2026.7 { #41-burp-suite }
+## 4.1 Burp Suite — v2026.11.3 { #41-burp-suite }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -60,8 +60,8 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 # Inicialização padrão da interface gráfica (versão Community ou Professional)
 burpsuite
 
-# Inicialização em modo headless (sem GUI), útil para varreduras automatizadas via linha de comando na versão Professional
-java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-file=[config.json] --unpause-spider-and-scanner
+# Abertura de um projeto existente em modo headless (sem GUI), sem pausar o Spider e o Scanner (versão Professional)
+java -Djava.awt.headless=true -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-file=[config.json] --unpause-spider-and-scanner
 ```
 
 **Exemplo de uso:**
@@ -74,7 +74,7 @@ burpsuite
 
 **O que observar:** Com o navegador usando o *proxy* `127.0.0.1:8080`, cada requisição aparece na aba *Proxy* e pode ser repetida e alterada no *Repeater*.
 
-## 4.2 ZAP (Zed Attack Proxy) — v2.17.0 { #42-zap-zed-attack-proxy }
+## 4.2 ZAP (Zed Attack Proxy) — v2.17.1 { #42-zap-zed-attack-proxy }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
@@ -104,15 +104,15 @@ burpsuite
         zaproxy
         ```
 
-    3. No Kali, o `zap.sh` fica em `/usr/share/zaproxy/` e não entra no `PATH`. Nos comandos desta seção, use `zaproxy` no lugar de `zap.sh`.
+    3. No Kali, o comando é `zaproxy`. Em outros sistemas, use o `zap.sh` da pasta de instalação, com as mesmas opções.
 
     Fonte: [kali.org/tools/zaproxy](https://www.kali.org/tools/zaproxy/).
 
 ??? info "Como funciona"
 
-    O ZAP (antigo OWASP ZAP) é um *proxy* de interceptação e *scanner* de vulnerabilidades de código aberto, desenvolvido em Java. Nasceu como projeto da OWASP, deixou a fundação em 2023 e, desde 2024, é mantido pela equipe do ZAP com patrocínio da Checkmarx. Foi arquitetado como alternativa livre e totalmente automatizável ao Burp Suite.
+    O ZAP (antigo OWASP ZAP) é um *proxy* de interceptação e *scanner* de vulnerabilidades de código aberto, desenvolvido em Java. Nasceu como projeto da OWASP, deixou a fundação em 2023 e, desde 2024, é mantido pela equipe do ZAP com patrocínio da Checkmarx. É uma alternativa livre ao Burp Suite, com foco em automação.
 
-    Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider*, baseado no motor de navegação Selenium/HtmlUnit, complementa o rastreamento tradicional ao renderizar e interagir com aplicações que dependem intensamente de JavaScript (*Single Page Applications*).
+    Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider* complementa o rastreamento tradicional ao controlar um navegador externo por meio do Selenium (por padrão, o Firefox sem interface), o que alcança aplicações que dependem de JavaScript (*Single Page Applications*).
 
 **Principais Funcionalidades:**
 
@@ -135,13 +135,13 @@ burpsuite
 zaproxy
 
 # Varredura rápida e automatizada via linha de comando (modo headless), com relatório em HTML
-zap.sh -cmd -quickurl [https://alvo.com] -quickout [relatorio_zap.html]
+zaproxy -cmd -quickurl [https://alvo.com] -quickout [relatorio_zap.html]
 
 # Execução de um plano declarativo via Automation Framework (YAML), integrável em esteiras CI/CD
-zap.sh -cmd -autorun [plano_automacao.yaml]
+zaproxy -cmd -autorun [plano_automacao.yaml]
 
 # Inicialização em modo daemon expondo a API REST apenas localmente (evite 0.0.0.0, que expõe a API à rede)
-zap.sh -daemon -host 127.0.0.1 -port 8090 -config api.key=[chave_api]
+zaproxy -daemon -host 127.0.0.1 -port 8090 -config api.key=[chave_api]
 ```
 
 **Exemplo de uso:**
@@ -154,7 +154,7 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 **O que observar:** O progresso no terminal e, ao final, um relatório com os alertas por nível de risco.
 
-## 4.3 SQLmap — v1.10.6 { #43-sqlmap }
+## 4.3 SQLmap — v1.10.11 { #43-sqlmap }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -216,7 +216,7 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 **O que observar:** A indicação de que o parâmetro é vulnerável ou não, o tipo de injeção, o banco de dados identificado e os nomes dos bancos.
 
-## 4.4 ffuf (Fuzz Faster U Fool) — v2.2.1 { #44-ffuf-fuzz-faster-u-fool }
+## 4.4 ffuf (Fuzz Faster U Fool) — v2.3.0 { #44-ffuf-fuzz-faster-u-fool }
 
 <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
 
@@ -233,9 +233,9 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 ??? info "Como funciona"
 
-    O ffuf é uma ferramenta de *fuzzing* web de alto desempenho, escrita em linguagem Go, projetada para a descoberta de conteúdo e a manipulação sistemática de qualquer ponto de uma requisição HTTP através da substituição de uma palavra-chave (FUZZ) por entradas provenientes de uma *wordlist*.
+    O ffuf é uma ferramenta de *fuzzing* web escrita em linguagem Go, projetada para a descoberta de conteúdo e a manipulação sistemática de qualquer ponto de uma requisição HTTP através da substituição de uma palavra-chave (FUZZ) por entradas provenientes de uma *wordlist*.
 
-    Em baixo nível, sua arquitetura aproveita a concorrência nativa do Go (*goroutines*) para disparar um volume massivo de requisições HTTP simultâneas, avaliando as respostas com base em filtros granulares de código de status, tamanho de resposta, contagem de palavras/linhas ou tempo de resposta, permitindo isolar resultados relevantes mesmo em aplicações que retornam página 200 genérica para recursos inexistentes (*soft 404s*). Sua flexibilidade de posicionamento do marcador FUZZ permite aplicá-lo não apenas a diretórios de URL, mas também a parâmetros, *headers*, valores de *cookies* e sub-domínios (*virtual host fuzzing*).
+    Em baixo nível, sua arquitetura aproveita a concorrência nativa do Go (*goroutines*) para enviar requisições HTTP simultâneas, avaliando as respostas com base em filtros granulares de código de status, tamanho de resposta, contagem de palavras/linhas ou tempo de resposta, permitindo isolar resultados relevantes mesmo em aplicações que retornam página 200 genérica para recursos inexistentes (*soft 404s*). Sua flexibilidade de posicionamento do marcador FUZZ permite aplicá-lo não apenas a diretórios de URL, mas também a parâmetros, *headers*, valores de *cookies* e sub-domínios (*virtual host fuzzing*).
 
 **Principais Funcionalidades:**
 
