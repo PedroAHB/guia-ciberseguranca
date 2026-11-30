@@ -6,12 +6,12 @@ description: "Ferramentas para exploração autorizada de serviços de rede, cre
 
 Esta fase representa o ponto de transição entre a identificação teórica de falhas e a obtenção prática de acesso não autorizado. O objetivo é operacionalizar as vulnerabilidades mapeadas nas fases anteriores através da execução de *exploits*, ataques de injeção e tentativas de autenticação, culminando no comprometimento inicial (*Initial Access*) de um serviço, host ou banco de dados.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| Metasploit Framework | Exploração modular e pós-exploração | Validar vulnerabilidades conhecidas de forma controlada | *Exploits* podem afetar a disponibilidade; use apenas no escopo autorizado |
-| SearchSploit | Consulta *offline* ao Exploit-DB | Verificar se há *exploit* público para uma versão | Revise o código público antes de qualquer execução |
-| Hydra | Autenticação *online* em serviços de rede | Testar senhas fracas em serviços expostos | Sujeito a *rate limiting*, bloqueio de contas e detecção por IDS/IPS |
-| NetExec | *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Validar credenciais e privilégios em escala | Tentativas em massa podem bloquear contas e gerar alertas |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| Metasploit Framework | Exploração modular e pós-exploração | Validar vulnerabilidades conhecidas de forma controlada | *Exploits* podem afetar a disponibilidade; use apenas no escopo autorizado | Já vem instalada |
+| SearchSploit | Consulta *offline* ao Exploit-DB | Verificar se há *exploit* público para uma versão | Revise o código público antes de qualquer execução | Já vem instalada |
+| Hydra | Autenticação *online* em serviços de rede | Testar senhas fracas em serviços expostos | Sujeito a *rate limiting*, bloqueio de contas e detecção por IDS/IPS | Já vem instalada |
+| NetExec | *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Validar credenciais e privilégios em escala | Tentativas em massa podem bloquear contas e gerar alertas | Já vem instalada |
 
 ## 5.1 Metasploit Framework — v6.4.145 { #51-metasploit-framework }
 

@@ -9,13 +9,30 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 !!! tip "Use códigos de saída como *quality gates*"
     Configure as ferramentas para retornar um código diferente de zero quando os critérios de risco forem violados. Dessa forma, o próprio sistema de CI bloqueia a promoção do artefato sem depender de análise manual.
 
-| Ferramenta | Categoria | Analisa | Saída útil em CI |
-| --- | --- | --- | --- |
-| Trivy | SCA, contêineres e IaC | Imagens, dependências, segredos e configurações | SARIF, JSON, SBOM e código de saída |
-| Checkov | IaC | Terraform, Kubernetes, CloudFormation e outros | CLI, JSON, JUnit XML e SARIF |
-| Semgrep | SAST | Código-fonte por padrões e análise semântica | SARIF, JSON e resultados incrementais |
+| Ferramenta | Categoria | Analisa | Saída útil em CI | No Kali |
+| --- | --- | --- | --- | --- |
+| Trivy | SCA, contêineres e IaC | Imagens, dependências, segredos e configurações | SARIF, JSON, SBOM e código de saída | [Instalação avulsa](#111-trivy) |
+| Checkov | IaC | Terraform, Kubernetes, CloudFormation e outros | CLI, JSON, JUnit XML e SARIF | [Instalação avulsa](#112-checkov) |
+| Semgrep | SAST | Código-fonte por padrões e análise semântica | SARIF, JSON e resultados incrementais | [Instalação avulsa](#113-semgrep) |
 
 ## 11.1 Trivy — v0.72.0 { #111-trivy }
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y trivy
+        ```
+
+    2. Confira a instalação:
+
+        ```bash
+        trivy --version
+        ```
+
+    Fontes: [kali.org/tools/trivy](https://www.kali.org/tools/trivy/) e [documentação do Trivy](https://trivy.dev/docs/latest/getting-started/installation/).
 
 * **Descrição Acadêmica/Técnica:** O Trivy, desenvolvido em Go pela Aqua Security, é um *scanner* de segurança unificado e abrangente, projetado para consolidar múltiplas superfícies de análise (imagens de contêiner, sistemas de arquivos, repositórios Git e definições IaC) em uma única ferramenta de execução rápida. Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) mantidos em cache local para varreduras subsequentes de alta velocidade, sem exigir conectividade repetida com serviços externos.
 * **Principais Funcionalidades:**
@@ -54,6 +71,23 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
 
 ## 11.2 Checkov — v3.3.8 { #112-checkov }
 
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Instale com o `pipx`, que isola a ferramenta do Python do sistema:
+
+        ```bash
+        pipx install checkov
+        pipx ensurepath
+        ```
+
+    2. Abra um novo terminal e confira a instalação:
+
+        ```bash
+        checkov --version
+        ```
+
+    Fontes: [documentação do Checkov](https://www.checkov.io/2.Basics/Installing%20Checkov.html) e [uso do pipx no Kali](https://www.kali.org/docs/general-use/python3-external-packages/).
+
 * **Descrição Acadêmica/Técnica:** O Checkov, desenvolvido em Python pela Bridgecrew (Palo Alto Networks), é uma ferramenta de análise estática (SAST) especializada exclusivamente na auditoria de Infraestrutura como Código (IaC). Em baixo nível, a ferramenta realiza o *parsing* sintático completo de arquivos de definição de infraestrutura (Terraform, CloudFormation, Kubernetes YAML, ARM Templates, Dockerfile), convertendo-os em uma representação de grafo abstrato de recursos e suas propriedades. Sobre essa representação estruturada, a ferramenta aplica centenas de políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
 * **Principais Funcionalidades:**
   * Auditoria estática de centenas de políticas de segurança predefinidas para múltiplos provedores de IaC (Terraform, CloudFormation, Kubernetes, Helm, Dockerfile, ARM).
@@ -90,6 +124,23 @@ checkov -d ./infraestrutura_terraform --compact
 - **Resultado Esperado:** O Checkov analisará estaticamente todos os arquivos .tf do diretório, exibindo um resumo compacto indicando, por exemplo, a falha na verificação "CKV_AWS_18: Ensure the S3 bucket has access logging configured" e "CKV_AWS_16: Ensure that RDS instances have encryption enabled". Essas falhas, identificadas antes do provisionamento real, permitem que o desenvolvedor corrija o código Terraform diretamente no *Pull Request*, evitando a criação de infraestrutura vulnerável em produção.
 
 ## 11.3 Semgrep — v1.170.0 { #113-semgrep }
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Instale com o `pipx`, que isola a ferramenta do Python do sistema:
+
+        ```bash
+        pipx install semgrep
+        pipx ensurepath
+        ```
+
+    2. Abra um novo terminal e confira a instalação:
+
+        ```bash
+        semgrep --version
+        ```
+
+    Fontes: [documentação do Semgrep](https://docs.semgrep.dev/getting-started/quickstart) e [uso do pipx no Kali](https://www.kali.org/docs/general-use/python3-external-packages/).
 
 * **Descrição Acadêmica/Técnica:** O Semgrep, desenvolvido em OCaml/Python pela Semgrep Inc. (anteriormente r2c), é uma ferramenta de análise estática de código-fonte (SAST) *multi-linguagem*, arquitetada para detectar padrões de vulnerabilidade e má prática de programação sem a necessidade de compilar o código analisado. Em baixo nível, a ferramenta realiza o *parsing* do código-fonte em uma Árvore de Sintaxe Abstrata (AST) genérica e independente de linguagem, sobre a qual aplica regras de correspondência de padrões (*pattern matching*) escritas em uma sintaxe declarativa YAML que se assemelha intencionalmente ao próprio código-fonte alvo, mas com suporte a metavariáveis (ex: $VAR) que capturam expressões arbitrárias. Essa abordagem permite que analistas de segurança escrevam regras customizadas de detecção (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada) com uma curva de aprendizado significativamente menor do que a exigida por ferramentas SAST tradicionais baseadas em análise de fluxo de dados complexa.
 * **Principais Funcionalidades:**

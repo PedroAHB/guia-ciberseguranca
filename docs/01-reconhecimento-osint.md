@@ -6,13 +6,13 @@ description: "Técnicas e ferramentas de reconhecimento passivo e OSINT para map
 
 Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, esta etapa concentra-se na coleta de informações em fontes abertas (*Open Source Intelligence* — OSINT) e na correlação de inteligência de ameaças, sem interação direta com a infraestrutura do alvo (técnicas que geram consultas ativas, como a força bruta de DNS, são indicadas nos respectivos exemplos). O objetivo é mapear a superfície de ataque externa — domínios, subdomínios, endereços de e-mail, credenciais expostas e relações organizacionais — minimizando a probabilidade de detecção e maximizando o volume de contexto disponível antes das fases subsequentes, que exigem varreduras e interação ativa contra o ambiente avaliado.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| theHarvester | Camada 7, fontes públicas e APIs | Coleta inicial de e-mails, subdomínios e IPs de um domínio | Várias fontes exigem chaves de API; os resultados precisam de validação |
-| Recon-ng | *Framework* modular com banco SQLite | Centralizar e correlacionar descobertas por *workspace* | Alguns módulos geram consultas ativas, como a força bruta de DNS |
-| Amass | Superfície externa: DNS, ASN e *CT logs* | Inventário profundo de subdomínios e ativos | O modo ativo interage com a infraestrutura do alvo; exige escopo autorizado |
-| Maltego | Análise de vínculos em grafo | Correlacionar entidades e visualizar relações | *Transforms* podem rodar em servidores de terceiros, que recebem as consultas |
-| SpiderFoot | Automação OSINT orientada a eventos | Varreduras recursivas e monitoramento contínuo | Execuções amplas geram grande volume de dados para triagem |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| theHarvester | Camada 7, fontes públicas e APIs | Coleta inicial de e-mails, subdomínios e IPs de um domínio | Várias fontes exigem chaves de API; os resultados precisam de validação | Já vem instalada |
+| Recon-ng | *Framework* modular com banco SQLite | Centralizar e correlacionar descobertas por *workspace* | Alguns módulos geram consultas ativas, como a força bruta de DNS | Já vem instalada |
+| Amass | Superfície externa: DNS, ASN e *CT logs* | Inventário profundo de subdomínios e ativos | O modo ativo interage com a infraestrutura do alvo; exige escopo autorizado | Já vem instalada |
+| Maltego | Análise de vínculos em grafo | Correlacionar entidades e visualizar relações | *Transforms* podem rodar em servidores de terceiros, que recebem as consultas | [Instalação avulsa](#14-maltego) |
+| SpiderFoot | Automação OSINT orientada a eventos | Varreduras recursivas e monitoramento contínuo | Execuções amplas geram grande volume de dados para triagem | Já vem instalada |
 
 ## 1.1 TheHarvester — v4.11.1 { #11-theharvester }
 
@@ -132,6 +132,33 @@ amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
 - **Resultado Esperado:** O Amass acionará resoluções de DNS com listas de permutações e força bruta, consultará *logs* de transparência de certificados e APIs, armazenando a topologia resultante estruturada (incluindo o banco em formato JSON e *logs* de texto) dentro do diretório ./recon_amass_alvo.
 
 ## 1.4 Maltego — v4.12.1 { #14-maltego }
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y maltego
+        ```
+
+    2. Abra o programa:
+
+        ```bash
+        maltego
+        ```
+
+    3. Na primeira execução, siga o assistente de ativação, que exige uma conta Maltego.
+
+    4. Opcional: para criar *transforms*, instale o SDK atual, um pacote Python separado, em um ambiente virtual. O `maltego-trx`, citado na sintaxe abaixo, é o SDK anterior e foi arquivado em 2026:
+
+        ```bash
+        python3 -m venv ~/maltego-transforms
+        source ~/maltego-transforms/bin/activate
+        pip install maltego-transforms
+        ```
+
+    Fontes: [kali.org/tools/maltego](https://www.kali.org/tools/maltego/) e [Maltego Transforms SDK](https://github.com/MaltegoTech/maltego-transforms).
 
 * **Descrição Acadêmica/Técnica:** O Maltego é uma plataforma de mineração de dados e análise de vínculos (*link analysis*), desenvolvida em Java, com arquitetura primariamente orientada a uma interface gráfica de grafos relacionais. Sua operação ocorre por meio de entidades (nós) que são submetidas a "transformações" (*transforms*). Em baixo nível, um *transform* é um código (frequentemente em Python) executado localmente ou em servidores de terceiros (TAS - *Transform Application Server*), encarregado de realizar consultas estruturadas via APIs a bases de dados públicas e privadas (ex: registros WHOIS, Shodan, redes sociais e inteligência de ameaças). O retorno de dados em formato XML é instantaneamente renderizado em um grafo direcionado, permitindo ao analista correlacionar dezenas de milhares de artefatos de infraestrutura de TI, e identificar interdependências ocultas durante a modelagem de ameaças.
 

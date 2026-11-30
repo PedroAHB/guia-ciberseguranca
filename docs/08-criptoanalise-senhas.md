@@ -9,11 +9,11 @@ Ao longo das fases anteriores, diversos artefatos criptográficos são coletados
 !!! warning "Respeite o escopo e proteja credenciais"
     Trabalhe apenas com hashes e capturas obtidos de forma autorizada. Trate senhas recuperadas como dados sensíveis, limite sua exposição e elimine os artefatos conforme as regras do engajamento.
 
-| Ferramenta | Processamento principal | Melhor aplicação | Ponto forte |
-| --- | --- | --- | --- |
-| Hashcat | GPU | Grandes volumes e algoritmos bem identificados | Desempenho, máscaras e regras |
-| John the Ripper | CPU e OpenCL na edição Jumbo | Formatos variados e arquivos protegidos | Detecção de formato e conversores `*2john` |
-| Crunch | CPU/geração de arquivo | Padrões previsíveis e *wordlists* direcionadas | Controle exato de comprimento e caracteres |
+| Ferramenta | Processamento principal | Melhor aplicação | Ponto forte | No Kali |
+| --- | --- | --- | --- | --- |
+| Hashcat | GPU | Grandes volumes e algoritmos bem identificados | Desempenho, máscaras e regras | Já vem instalada |
+| John the Ripper | CPU e OpenCL na edição Jumbo | Formatos variados e arquivos protegidos | Detecção de formato e conversores `*2john` | Já vem instalada |
+| Crunch | CPU/geração de arquivo | Padrões previsíveis e *wordlists* direcionadas | Controle exato de comprimento e caracteres | Já vem instalada |
 
 ## 8.1 Hashcat — v7.1.2 { #81-hashcat }
 

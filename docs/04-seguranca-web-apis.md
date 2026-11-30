@@ -9,12 +9,12 @@ Diferente das fases anteriores, voltadas à infraestrutura e rede, esta seção 
 !!! warning "Proteja dados e ambientes produtivos"
     Testes ativos podem alterar dados, disparar transações e degradar aplicações. Prefira ambientes de homologação, use contas dedicadas e registre limites claros para ataques automatizados.
 
-| Ferramenta | Abordagem | Melhor aplicação | Automação |
-| --- | --- | --- | --- |
-| Burp Suite | Proxy e testes manuais/assistidos | Validação lógica e manipulação fina de requisições | Parcial; recursos avançados dependem da edição |
-| ZAP | Proxy e DAST aberto | Varredura automatizada em esteiras CI/CD | Alta, com CLI, API e Automation Framework |
-| SQLmap | Exploração especializada de SQLi | Confirmação e enumeração controlada de injeções SQL | Alta, orientada a parâmetros/requisições |
-| ffuf | *Fuzzing* HTTP | Descoberta de conteúdo, parâmetros e *virtual hosts* | Alta, com filtros e saída estruturada |
+| Ferramenta | Abordagem | Melhor aplicação | Automação | No Kali |
+| --- | --- | --- | --- | --- |
+| Burp Suite | Proxy e testes manuais/assistidos | Validação lógica e manipulação fina de requisições | Parcial; recursos avançados dependem da edição | Já vem instalada |
+| ZAP | Proxy e DAST aberto | Varredura automatizada em esteiras CI/CD | Alta, com CLI, API e Automation Framework | [Instalação avulsa](#42-zap-zed-attack-proxy) |
+| SQLmap | Exploração especializada de SQLi | Confirmação e enumeração controlada de injeções SQL | Alta, orientada a parâmetros/requisições | Já vem instalada |
+| ffuf | *Fuzzing* HTTP | Descoberta de conteúdo, parâmetros e *virtual hosts* | Alta, com filtros e saída estruturada | Já vem instalada |
 
 ## 4.1 Burp Suite — v2026.7 { #41-burp-suite }
 
@@ -43,6 +43,25 @@ java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-fil
 - **Resultado Esperado:** Caso a aplicação não valide corretamente a propriedade do recurso (falha de *Broken Access Control*), o servidor retornará o código HTTP 200 juntamente com os dados completos do pedido de terceiros (endereço, itens e valores), confirmando a vulnerabilidade de IDOR para inclusão imediata no relatório de risco crítico.
 
 ## 4.2 ZAP (Zed Attack Proxy) — v2.17.0 { #42-zap-zed-attack-proxy }
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y zaproxy
+        ```
+
+    2. Abra a interface gráfica:
+
+        ```bash
+        zaproxy
+        ```
+
+    3. No Kali, o `zap.sh` fica em `/usr/share/zaproxy/` e não entra no `PATH`. Nos comandos desta seção, use `zaproxy` no lugar de `zap.sh`.
+
+    Fonte: [kali.org/tools/zaproxy](https://www.kali.org/tools/zaproxy/).
 
 * **Descrição Acadêmica/Técnica:** O ZAP (antigo OWASP ZAP) é um *proxy* de interceptação e *scanner* de vulnerabilidades de código aberto, desenvolvido em Java. Nasceu como projeto da OWASP, deixou a fundação em 2023 e, desde 2024, é mantido pela equipe do ZAP com patrocínio da Checkmarx. Foi arquitetado como alternativa livre e totalmente automatizável ao Burp Suite. Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider*, baseado no motor de navegação Selenium/HtmlUnit, complementa o rastreamento tradicional ao renderizar e interagir com aplicações que dependem intensamente de JavaScript (*Single Page Applications*).
 * **Principais Funcionalidades:**

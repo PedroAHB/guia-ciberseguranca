@@ -6,11 +6,11 @@ description: "Ferramentas para auditoria autorizada de redes sem fio, captura de
 
 Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diretamente na Camada 1 e 2 do modelo OSI, através da manipulação de interfaces de rádio frequência. O foco recai sobre a interceptação passiva de tráfego eletromagnético, a exploração de falhas criptográficas e de implementação nos protocolos de segurança Wi-Fi (WEP/WPA/WPA2/WPS) e a auditoria de outros meios de comunicação sem fio, como Bluetooth.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| Aircrack-ng | Camadas 1–2, Wi-Fi 802.11 | Auditar a robustez de redes WEP/WPA/WPA2 | Exige placa com modo monitor; a desautenticação interrompe clientes legítimos |
-| Wifite | Orquestração de ferramentas *wireless* | Automatizar auditorias de redes sem fio | A automação ampla pode atingir redes fora do escopo; defina o alvo |
-| Kismet | *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Inventário e detecção de redes e dispositivos sem fio | Captura tráfego de terceiros dentro do alcance do rádio |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| Aircrack-ng | Camadas 1–2, Wi-Fi 802.11 | Auditar a robustez de redes WEP/WPA/WPA2 | Exige placa com modo monitor; a desautenticação interrompe clientes legítimos | Já vem instalada |
+| Wifite | Orquestração de ferramentas *wireless* | Automatizar auditorias de redes sem fio | A automação ampla pode atingir redes fora do escopo; defina o alvo | Já vem instalada |
+| Kismet | *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Inventário e detecção de redes e dispositivos sem fio | Captura tráfego de terceiros dentro do alcance do rádio | Já vem instalada |
 
 ## 9.1 Aircrack-ng — v1.7 { #91-aircrack-ng }
 

@@ -9,12 +9,12 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 !!! warning "Exija autorização e controle a intensidade"
     Varreduras ativas geram tráfego diretamente contra o ambiente avaliado. Confirme o escopo por escrito, defina limites de taxa e acompanhe a disponibilidade dos serviços críticos durante a execução.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| Nmap | Camadas 3–7 | Descoberta detalhada, versões, SO e NSE | Varreduras agressivas podem gerar alertas ou impacto |
-| Masscan | Camadas 3–4, grande escala | Triagem extremamente rápida de portas | Taxas elevadas podem saturar links e equipamentos |
-| Netdiscover | Camada 2, rede local | Descoberta ARP ativa ou passiva | Limitado ao domínio de broadcast |
-| Legion | Orquestração gráfica | Centralizar enumeração e evidências | Automação deve ser revisada antes da execução |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| Nmap | Camadas 3–7 | Descoberta detalhada, versões, SO e NSE | Varreduras agressivas podem gerar alertas ou impacto | Já vem instalada |
+| Masscan | Camadas 3–4, grande escala | Triagem extremamente rápida de portas | Taxas elevadas podem saturar links e equipamentos | Já vem instalada |
+| Netdiscover | Camada 2, rede local | Descoberta ARP ativa ou passiva | Limitado ao domínio de broadcast | Já vem instalada |
+| Legion | Orquestração gráfica | Centralizar enumeração e evidências | Automação deve ser revisada antes da execução | Já vem instalada |
 
 ## 2.1 Nmap (Network Mapper) — v7.99 { #21-nmap-network-mapper }
 

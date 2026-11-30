@@ -6,12 +6,12 @@ description: "Ferramentas para identificar, validar e priorizar vulnerabilidades
 
 Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico realizado na fase anterior](02-enumeracao-mapeamento-rede.md) para a identificação ativa e triagem de falhas de segurança. O objetivo é correlacionar os serviços e versões descobertos com bancos de dados de vulnerabilidades conhecidas (CVEs), além de auditar configurações sistêmicas (*misconfigurations*) e credenciais padrão.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| Nuclei | Camada 7 e protocolos de rede, via *templates* YAML | Verificações rápidas e automatizadas em esteiras CI/CD | *Templates* enviam requisições reais; filtre por *tags* e severidade |
-| Nessus | Rede e auditoria autenticada do sistema | Conformidade (CIS, PCI-DSS) e varreduras com credenciais | Solução proprietária; varreduras autenticadas exigem credenciais dedicadas |
-| OpenVAS/GVM | Arquitetura de serviços com feed comunitário | Gestão de vulnerabilidades *open source* com varreduras autenticadas | Exige sincronizar os feeds e validar a instalação antes do uso |
-| Nikto | Servidores HTTP/HTTPS | Encontrar falhas de configuração triviais em servidores web | Ferramenta ruidosa, com grande volume de requisições |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| Nuclei | Camada 7 e protocolos de rede, via *templates* YAML | Verificações rápidas e automatizadas em esteiras CI/CD | *Templates* enviam requisições reais; filtre por *tags* e severidade | Já vem instalada |
+| Nessus | Rede e auditoria autenticada do sistema | Conformidade (CIS, PCI-DSS) e varreduras com credenciais | Solução proprietária; varreduras autenticadas exigem credenciais dedicadas | [Instalação avulsa](#32-nessus) |
+| OpenVAS/GVM | Arquitetura de serviços com feed comunitário | Gestão de vulnerabilidades *open source* com varreduras autenticadas | Exige sincronizar os feeds e validar a instalação antes do uso | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
+| Nikto | Servidores HTTP/HTTPS | Encontrar falhas de configuração triviais em servidores web | Ferramenta ruidosa, com grande volume de requisições | Já vem instalada |
 
 ## 3.1 Nuclei — v3.11.0 { #31-nuclei }
 
@@ -51,6 +51,28 @@ nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medi
 
 ## 3.2 Nessus — v10.12.1 { #32-nessus }
 
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Baixe o pacote `.deb` para Debian/Kali (amd64) em [tenable.com/downloads/nessus](https://www.tenable.com/downloads/nessus) e confira o *checksum* informado na página.
+
+    2. Na pasta do download, instale o pacote, trocando o nome pelo do arquivo baixado:
+
+        ```bash
+        sudo dpkg -i Nessus-<versao>_amd64.deb
+        ```
+
+    3. Inicie o serviço:
+
+        ```bash
+        sudo systemctl start nessusd
+        ```
+
+    4. Acesse `https://localhost:8834`, escolha a edição e informe o código de ativação. A edição gratuita é a [Nessus Essentials](https://www.tenable.com/products/nessus/nessus-essentials).
+
+    5. Crie o usuário administrador e aguarde o *download* dos *plugins* antes da primeira varredura.
+
+    Fonte: [documentação da Tenable](https://docs.tenable.com/nessus/Content/InstallNessusLinux.htm).
+
 * **Descrição Acadêmica/Técnica:** O Nessus, desenvolvido pela Tenable, é uma solução proprietária de varredura de vulnerabilidades amplamente consolidada como padrão na indústria corporativa. Em baixo nível, opera de forma arquiteturalmente análoga ao OpenVAS (que derivou de seu código *open-source* original), utilizando um motor que executa dezenas de milhares de *plugins* compilados, escritos na linguagem NASL (*Nessus Attack Scripting Language*). Sua distinção técnica principal reside na curadoria estrita e na telemetria global de suas assinaturas, o que lhe confere um índice de falsos positivos significativamente menor que as alternativas gratuitas. A ferramenta é projetada não apenas para inferência probabilística de CVEs via rede, mas fundamentalmente para a auditoria determinística do estado interno do sistema operacional.
 * **Principais Funcionalidades:**
   * Execução de varreduras autenticadas (*Credentialed Scans*) de altíssima precisão no registro do Windows e sistemas de arquivos Linux.
@@ -78,6 +100,37 @@ sudo /opt/nessus/sbin/nessuscli update
 - **Resultado Esperado:** O Nessus autenticará silenciosamente via SMB/WMI em cada servidor, lerá as chaves de registro e as políticas de grupo local. Ao concluir, entregará um relatório de auditoria segmentando falhas de *software* (CVEs pendentes) de violações de política (ex: ausência de bloqueio de conta após 5 tentativas falhas), exigidas pelo padrão PCI.
 
 ## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.34 { #33-openvas-greenbone-vulnerability-management }
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y gvm
+        ```
+
+    2. Execute a configuração inicial e **anote a senha do usuário `admin`**, exibida ao final. A etapa baixa os *feeds* e pode demorar:
+
+        ```bash
+        sudo gvm-setup
+        ```
+
+    3. Confira a instalação:
+
+        ```bash
+        sudo gvm-check-setup
+        ```
+
+    4. Inicie os serviços e acesse `https://127.0.0.1:9392`:
+
+        ```bash
+        sudo gvm-start
+        ```
+
+    5. Antes da primeira varredura, confirme em *Administration > Feed Status* que os *feeds* terminaram de carregar.
+
+    Fontes: [kali.org/tools/gvm](https://www.kali.org/tools/gvm/) e [guia da Greenbone para Kali](https://greenbone.github.io/docs/latest/22.4/kali/index.html).
 
 * **Descrição Acadêmica/Técnica:** O OpenVAS (*Open Vulnerability Assessment System*) é um *framework* corporativo de código aberto destinado ao gerenciamento centralizado de vulnerabilidades. Em baixo nível, não consiste em um executável isolado, mas sim em uma arquitetura baseada em múltiplos serviços: um processo gerenciador (gvmd), um servidor web para a interface de usuário (gsad) e o motor de varredura subjacente (ospd-openvas). O motor processa rotinas de testes denominadas *Network Vulnerability Tests* (NVTs), que são rotinas específicas desenvolvidas na linguagem NASL (*Nessus Attack Scripting Language*). Diferentemente de *scanners* que realizam apenas *banner grabbing* (inferência passiva), o OpenVAS atua de forma determinística por meio de varreduras autenticadas. Ele interage com o sistema de arquivos local do alvo via protocolos de administração (SMB, SSH, WMI) para auditar diretamente chaves de registro, permissões de diretórios e níveis de *patching* do *kernel*.
 * **Principais Funcionalidades:**

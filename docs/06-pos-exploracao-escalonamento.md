@@ -6,11 +6,11 @@ description: "Técnicas e ferramentas de pós-exploração, enumeração local e
 
 Uma vez estabelecido o acesso inicial, geralmente restrito a um usuário de baixo privilégio, esta fase concentra-se na enumeração exaustiva do sistema comprometido para identificar vetores de escalonamento (*misconfigurations*, falhas de *kernel*, credenciais em cache) e no *bypass* de mecanismos de controle de acesso, com o objetivo final de obter privilégios administrativos (root/SYSTEM) e mapear a estrutura de confiança do domínio.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| PEAS Suite | Sistema operacional local (Linux e Windows) | Enumerar vetores de escalonamento de privilégios | Grande volume de achados; priorize pelos destaques e valide manualmente |
-| Mimikatz | Memória do LSASS no Windows | Demonstrar o risco de credenciais em cache | Requer privilégios administrativos e expõe credenciais reais |
-| BloodHound | Grafo de relações do *Active Directory* | Encontrar caminhos de ataque até grupos privilegiados | A coleta enumera o domínio inteiro; os dados coletados são sensíveis |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| PEAS Suite | Sistema operacional local (Linux e Windows) | Enumerar vetores de escalonamento de privilégios | Grande volume de achados; priorize pelos destaques e valide manualmente | Já vem instalada |
+| Mimikatz | Memória do LSASS no Windows | Demonstrar o risco de credenciais em cache | Requer privilégios administrativos e expõe credenciais reais | Já vem instalada |
+| BloodHound | Grafo de relações do *Active Directory* | Encontrar caminhos de ataque até grupos privilegiados | A coleta enumera o domínio inteiro; os dados coletados são sensíveis | [Instalação avulsa](#63-bloodhound) |
 
 ## 6.1 PEAS Suite (LinPEAS / WinPEAS) — build 2026-07-01 { #61-peas-suite-linpeas-winpeas }
 
@@ -92,6 +92,39 @@ sekurlsa::logonpasswords
 
 ## 6.3 BloodHound — v9.4.0 { #63-bloodhound }
 
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y bloodhound
+        ```
+
+    2. Inicie o BloodHound. Na primeira vez, o comando também configura o PostgreSQL e o Neo4j:
+
+        ```bash
+        sudo bloodhound-start
+        ```
+
+    3. Aguarde alguns minutos e acesse `http://localhost:8080` com usuário `admin` e senha `admin`. A troca da senha é pedida no primeiro acesso.
+
+    4. Instale os coletores de dados compatíveis com esta versão:
+
+        ```bash
+        sudo apt install -y bloodhound-ce-python sharphound
+        ```
+
+    5. Ao terminar, encerre os serviços:
+
+        ```bash
+        sudo bloodhound-stop
+        ```
+
+    O comando `bloodhound-python`, que já vem no Kali, só é compatível com o BloodHound 4.x.
+
+    Fontes: [kali.org/tools/bloodhound](https://www.kali.org/tools/bloodhound/) e [README do pacote no Kali](https://gitlab.com/kalilinux/packages/bloodhound/-/blob/kali/master/debian/README.Debian).
+
 * **Descrição Acadêmica/Técnica:** O BloodHound é uma ferramenta de análise de grafos para ambientes *Active Directory* e Azure AD, composta por um coletor de dados (*Ingestor*, tradicionalmente o SharpHound) e uma interface de visualização baseada no banco de dados orientado a grafos Neo4j. Em baixo nível, o coletor enumera exaustivamente o domínio através de consultas LDAP e chamadas de API do Windows (ex: enumeração de sessões via NetSessionEnum, permissões de ACLs via consultas ao *Security Descriptor* de objetos), mapeando relações de confiança complexas — como pertencimento a grupos, permissões delegadas, sessões de logon ativas e privilégios de acesso remoto — que são normalmente invisíveis a uma análise manual. A plataforma então aplica a teoria dos grafos para calcular algoritmicamente o *caminho de menor resistência* (*shortest path*) entre um usuário de baixo privilégio comprometido e o objetivo final (tipicamente, o grupo *Domain Admins*), revelando cadeias de ataque não intencionais decorrentes do acúmulo orgânico de permissões ao longo do tempo.
 * **Principais Funcionalidades:**
   * Coleta automatizada e massiva de dados de sessões, permissões (ACLs), grupos e relações de confiança via SharpHound.
@@ -103,21 +136,21 @@ sekurlsa::logonpasswords
 **Sintaxe e Comandos Principais:**
 
 ```bash
-# Inicialização do banco de dados de grafos (pré-requisito para o BloodHound)
-sudo neo4j start
+# Inicialização do BloodHound e dos bancos de dados (interface em http://localhost:8080)
+sudo bloodhound-start
 
-# Inicialização da interface gráfica principal de análise
-bloodhound
+# Encerramento do BloodHound e do Neo4j
+sudo bloodhound-stop
 
 # Coleta de dados no domínio a partir de uma máquina Windows já comprometida (executando o SharpHound.exe)
 SharpHound.exe -c All
 
-# Coleta remota de dados via Python (BloodHound.py), útil quando não há execução direta em um host Windows
-bloodhound-python -u [usuario] -p [senha] -d [dominio.local] -ns [IP_do_DC] -c All
+# Coleta remota de dados via Python (bloodhound-ce-python), útil quando não há execução direta em um host Windows
+bloodhound-ce-python -u [usuario] -p [senha] -d [dominio.local] -ns [IP_do_DC] -c All
 ```
 
 **Exemplo Prático de Aplicação:**
 
 - **Cenário:** O analista comprometeu a conta de um usuário de domínio padrão, sem nenhum privilégio administrativo aparente, em uma rede corporativa com centenas de usuários e grupos aninhados. Ao invés de tentar exploração manual às cegas, o objetivo é identificar programaticamente se existe algum caminho de escalonamento (por mais indireto que seja) que leve a essa conta comprometida até o grupo Domain Admins.
-- **Execução Prática:** O analista executa bloodhound-python -u usuario.padrao -p 'SenhaValida123' -d alvo.local -ns 10.0.1.5 -c All para coletar os dados remotamente, e em seguida importa os arquivos JSON gerados na interface gráfica do BloodHound. Na aba de análise, seleciona o nó do usuário comprometido como nó inicial e o grupo DOMAIN ADMINS como nó final, executando a consulta pré-definida "Shortest Path to Domain Admins".
+- **Execução Prática:** O analista executa bloodhound-ce-python -u usuario.padrao -p 'SenhaValida123' -d alvo.local -ns 10.0.1.5 -c All para coletar os dados remotamente, e em seguida importa os arquivos JSON gerados na interface gráfica do BloodHound. Na aba de análise, seleciona o nó do usuário comprometido como nó inicial e o grupo DOMAIN ADMINS como nó final, executando a consulta pré-definida "Shortest Path to Domain Admins".
 - **Resultado Esperado:** O BloodHound renderizará visualmente uma cadeia de nós conectados, revelando, por exemplo, que o usuário comprometido pertence a um grupo aninhado que possui permissão *GenericAll* sobre outro usuário, que por sua vez está habilitado para *Constrained Delegation* em um serviço com privilégios de administrador de domínio. Essa cadeia visual fornece o roteiro exato e técnico dos comandos necessários (ex: via [Mimikatz](#62-mimikatz) ou Rubeus) para escalar privilégios até o comprometimento total do domínio.

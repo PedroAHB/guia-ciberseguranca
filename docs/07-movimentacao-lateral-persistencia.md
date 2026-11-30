@@ -6,13 +6,32 @@ description: "Ferramentas para pivoting, tunelamento, movimentação lateral e a
 
 Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta fase concentra-se em expandir o alcance do comprometimento através de segmentos de rede internos inacessíveis diretamente, bem como em garantir mecanismos de acesso remoto duradouros. O foco técnico recai sobre o tunelamento de tráfego, o roteamento de ferramentas ofensivas através de hosts pivô e o estabelecimento de canais de acesso persistentes.
 
-| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado |
-| --- | --- | --- | --- |
-| Chisel | Tunelamento TCP/UDP sobre HTTP/WebSocket | Alcançar segmentos internos a partir de um host pivô | Contorna *firewalls* de saída; mantenha apenas durante o teste autorizado |
-| Proxychains-ng | Redirecionamento de conexões por cadeia de *proxies* | Rotear ferramentas sem suporte nativo a *proxy* | Depende de um *proxy* já estabelecido, como um túnel SOCKS5 |
-| Evil-WinRM | *Shell* remota via WinRM (portas 5985/5986) | Acesso interativo a hosts Windows | Exige credenciais válidas e WinRM habilitado no alvo |
+| Ferramenta | Camada/escopo principal | Melhor aplicação | Principal cuidado | No Kali |
+| --- | --- | --- | --- | --- |
+| Chisel | Tunelamento TCP/UDP sobre HTTP/WebSocket | Alcançar segmentos internos a partir de um host pivô | Contorna *firewalls* de saída; mantenha apenas durante o teste autorizado | [Instalação avulsa](#71-chisel) |
+| Proxychains-ng | Redirecionamento de conexões por cadeia de *proxies* | Rotear ferramentas sem suporte nativo a *proxy* | Depende de um *proxy* já estabelecido, como um túnel SOCKS5 | Já vem instalada |
+| Evil-WinRM | *Shell* remota via WinRM (portas 5985/5986) | Acesso interativo a hosts Windows | Exige credenciais válidas e WinRM habilitado no alvo | Já vem instalada |
 
 ## 7.1 Chisel — v1.11.8 { #71-chisel }
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y chisel
+        ```
+
+    2. Confira a instalação:
+
+        ```bash
+        chisel --version
+        ```
+
+    O pacote `chisel-common-binaries` reúne binários prontos para outros sistemas.
+
+    Fonte: [kali.org/tools/chisel](https://www.kali.org/tools/chisel/).
 
 * **Descrição Acadêmica/Técnica:** O Chisel é uma ferramenta de tunelamento TCP/UDP rápida, desenvolvida em Go e compilada como um binário estático único (sem dependências externas), projetada para estabelecer túneis criptografados sobre HTTP/WebSocket entre um cliente e um servidor. Em baixo nível, a ferramenta opera em uma arquitetura cliente-servidor: uma instância atua como servidor (tipicamente na máquina do atacante, expondo uma porta de escuta), enquanto a outra atua como cliente (executada no *host* pivô comprometido), estabelecendo uma conexão *outbound* multiplexada sobre uma única sessão SSH encapsulada dentro de WebSocket. Essa característica é criticamente relevante em ambientes corporativos, pois o tráfego de tunelamento se assemelha a tráfego HTTP/HTTPS legítimo, contornando *firewalls* de saída (*egress filtering*) que tipicamente bloqueiam apenas portas não convencionais, ao mesmo tempo em que multiplexa múltiplos túneis lógicos (*forward* e *reverse*) sobre essa única conexão física.
 * **Principais Funcionalidades:**
