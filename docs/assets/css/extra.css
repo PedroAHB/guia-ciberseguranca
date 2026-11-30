@@ -114,3 +114,25 @@
   margin-block: 0.1em;
   font-size: 0.58rem;
 }
+
+/* Versão da ferramenta, ao lado do nome, e data de revisão do capítulo. Usam a cor padrão do
+   texto; o contraste passa de 4,5:1 nos dois temas. */
+.md-typeset .tool-version {
+  display: inline-block;
+  padding: 0.05em 0.5em;
+  border-radius: 0.2rem;
+  background-color: var(--md-code-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.md-typeset .revisado {
+  margin-top: 2.4em;
+  color: var(--md-default-fg-color);
+  font-size: 0.64rem;
+}

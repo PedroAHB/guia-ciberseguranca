@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para monitorar e avaliar redes Wi-Fi e dispositivos sem fio: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 9. Auditoria de Redes Sem Fio (Wireless/RF)
@@ -12,7 +13,7 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 | [Wifite](#92-wifite) | Automatizar a avaliação de redes Wi-Fi com outras ferramentas. | Automatizar auditorias de redes sem fio; escopo: orquestração de ferramentas *wireless* | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Kismet](#93-kismet) | Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio. | Inventário e detecção de redes e dispositivos sem fio; escopo: *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Web | Livre (GPL-2.0) | Já vem instalada |
 
-## 9.1 Aircrack-ng — v1.7 { #91-aircrack-ng }
+## 9.1 Aircrack-ng <span class="tool-version">v1.7</span> { #91-aircrack-ng data-toc-label="9.1 Aircrack-ng" }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
@@ -82,7 +83,7 @@ sudo airodump-ng wlan0mon
 
 **Veja também:** [Kismet](#93-kismet) (alternativa: monitoramento passivo de vários protocolos) · [Hashcat](08-criptoanalise-senhas.md#81-hashcat) (complemento: avalia senhas WPA com GPU) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra as capturas em detalhes)
 
-## 9.2 Wifite — v3.0.0 { #92-wifite }
+## 9.2 Wifite <span class="tool-version">v3.0.0</span> { #92-wifite data-toc-label="9.2 Wifite" }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -147,7 +148,7 @@ sudo wifite -b AA:BB:CC:DD:EE:FF
 
 **Veja também:** [Kismet](#93-kismet) (alternativa: monitora redes sem interagir com elas) · [Hashcat](08-criptoanalise-senhas.md#81-hashcat) (complemento: avalia senhas WPA com GPU)
 
-## 9.3 Kismet — 2026-10-R1 { #93-kismet }
+## 9.3 Kismet <span class="tool-version">2026-10-R1</span> { #93-kismet data-toc-label="9.3 Kismet" }
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">interface-gráfica</span>
 

@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para descobrir dispositivos, portas, serviços e sistemas em uma rede: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 2. Enumeração Ativa e Mapeamento de Rede
@@ -18,7 +19,7 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 
 **Também úteis nesta categoria:** [Wireshark](10-engenharia-reversa-malware.md#103-wireshark), para capturar e analisar em detalhes o tráfego da rede.
 
-## 2.1 Nmap (Network Mapper) — v7.993 { #21-nmap-network-mapper }
+## 2.1 Nmap (Network Mapper) <span class="tool-version">v7.993</span> { #21-nmap-network-mapper data-toc-label="2.1 Nmap (Network Mapper)" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -83,7 +84,7 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 **Veja também:** [Netdiscover](#23-netdiscover) (alternativa: lista dispositivos da rede local por ARP) · [Legion](#24-legion) (complemento: reúne resultados em um painel) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego em detalhes)
 
-## 2.2 Masscan — v1.3.2 { #22-masscan }
+## 2.2 Masscan <span class="tool-version">v1.3.2</span> { #22-masscan data-toc-label="2.2 Masscan" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -142,7 +143,7 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 
 **Veja também:** [Legion](#24-legion) (alternativa: varredura em painel no navegador) · [Netdiscover](#23-netdiscover) (complemento: lista dispositivos da rede local por ARP)
 
-## 2.3 Netdiscover — v0.21 { #23-netdiscover }
+## 2.3 Netdiscover <span class="tool-version">v0.21</span> { #23-netdiscover data-toc-label="2.3 Netdiscover" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -201,7 +202,7 @@ sudo netdiscover -p -i eth0
 
 **Veja também:** [Masscan](#22-masscan) (complemento: verifica portas em faixas grandes) · [Kismet](09-auditoria-redes-wireless.md#93-kismet) (complemento: mostra dispositivos sem fio ao redor) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: detalha o tráfego da rede)
 
-## 2.4 Legion — v0.8.1 { #24-legion }
+## 2.4 Legion <span class="tool-version">v0.8.1</span> { #24-legion data-toc-label="2.4 Legion" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 

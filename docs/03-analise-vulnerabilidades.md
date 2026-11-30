@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para encontrar vulnerabilidades e configurações inseguras em sistemas e servidores: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 3. Análise de Vulnerabilidades
@@ -14,7 +15,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 | [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
 | [SSLyze](#35-sslyze) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas | Terminal | Livre (AGPL-3.0) | Já vem instalada |
 
-## 3.1 Nuclei — v3.11.1 { #31-nuclei }
+## 3.1 Nuclei <span class="tool-version">v3.11.1</span> { #31-nuclei data-toc-label="3.1 Nuclei" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -78,7 +79,7 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 **Veja também:** [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) (alternativa: varreduras autenticadas em plataforma aberta) · [Nikto](#34-nikto) (alternativa: verificação rápida de servidores web) · [SSLyze](#35-sslyze) (complemento: detalha a configuração TLS)
 
-## 3.2 Nessus — v10.12.7 { #32-nessus }
+## 3.2 Nessus <span class="tool-version">v10.12.7</span> { #32-nessus data-toc-label="3.2 Nessus" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -164,7 +165,7 @@ sudo systemctl start nessusd
 
 **Veja também:** [Nuclei](#31-nuclei) (alternativa: verificações rápidas com modelos) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços da rede)
 
-## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.43 { #33-openvas-greenbone-vulnerability-management }
+## 3.3 OpenVAS (Greenbone Vulnerability Management) <span class="tool-version">GVM v26.43</span> { #33-openvas-greenbone-vulnerability-management data-toc-label="3.3 OpenVAS (Greenbone Vulnerability Management)" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -256,7 +257,7 @@ sudo gvm-start
 
 **Veja também:** [Nessus](#32-nessus) (alternativa: produto comercial com relatórios de conformidade) · [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) (complemento: valida vulnerabilidades conhecidas) · [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) (complemento: pesquisa *exploits* públicos por versão)
 
-## 3.4 Nikto — v2.6.1 { #34-nikto }
+## 3.4 Nikto <span class="tool-version">v2.6.1</span> { #34-nikto data-toc-label="3.4 Nikto" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -322,7 +323,7 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 
 **Veja também:** [WPScan](04-seguranca-web-apis.md#45-wpscan) (alternativa: análise dedicada a WordPress) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (alternativa: percorre e analisa a aplicação web) · [SSLyze](#35-sslyze) (complemento: confere a configuração TLS do servidor)
 
-## 3.5 SSLyze — v7.0.0 { #35-sslyze }
+## 3.5 SSLyze <span class="tool-version">v7.0.0</span> { #35-sslyze data-toc-label="3.5 SSLyze" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 

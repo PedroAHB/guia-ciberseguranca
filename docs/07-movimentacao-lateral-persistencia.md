@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas de túneis, proxies e acesso remoto a redes internas: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 7. Movimentação Lateral e Persistência
@@ -12,7 +13,7 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 | [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) | Terminal | Livre (LGPL-3.0) | Já vem instalada |
 
-## 7.1 Chisel — v1.12.0 { #71-chisel }
+## 7.1 Chisel <span class="tool-version">v1.12.0</span> { #71-chisel data-toc-label="7.1 Chisel" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -99,7 +100,7 @@ chisel client 203.0.113.50:8000 R:socks
 
 **Veja também:** [Evil-WinRM](#73-evil-winrm) (complemento: acesso remoto a máquinas Windows) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego do túnel)
 
-## 7.2 Proxychains — v4.18 (proxychains-ng) { #72-proxychains }
+## 7.2 Proxychains <span class="tool-version">v4.18 (proxychains-ng)</span> { #72-proxychains data-toc-label="7.2 Proxychains" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -161,7 +162,7 @@ proxychains nmap -sT -Pn 192.168.20.10
 
 **Veja também:** [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: verifica portas por meio do *proxy*) · [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) (complemento: avalia redes Windows por meio do *proxy*)
 
-## 7.3 Evil-WinRM — v4.1 { #73-evil-winrm }
+## 7.3 Evil-WinRM <span class="tool-version">v4.1</span> { #73-evil-winrm data-toc-label="7.3 Evil-WinRM" }
 
 <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 

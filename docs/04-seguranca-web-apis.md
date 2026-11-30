@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para analisar a segurança de sites, aplicações web e APIs: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 4. Segurança de Aplicações Web e APIs
@@ -17,7 +18,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 | [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada | Terminal | Livre (MIT) | Já vem instalada |
 | [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
 
-## 4.1 Burp Suite — v2026.11.3 { #41-burp-suite }
+## 4.1 Burp Suite <span class="tool-version">v2026.11.3</span> { #41-burp-suite data-toc-label="4.1 Burp Suite" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -76,7 +77,7 @@ burpsuite
 
 **Veja também:** [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: avalia injeção de SQL)
 
-## 4.2 ZAP (Zed Attack Proxy) — v2.17.1 { #42-zap-zed-attack-proxy }
+## 4.2 ZAP (Zed Attack Proxy) <span class="tool-version">v2.17.1</span> { #42-zap-zed-attack-proxy data-toc-label="4.2 ZAP (Zed Attack Proxy)" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
@@ -158,7 +159,7 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 **Veja também:** [Nikto](03-analise-vulnerabilidades.md#34-nikto) (alternativa: verifica só a configuração do servidor) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: aprofunda a avaliação de injeção de SQL)
 
-## 4.3 SQLmap — v1.10.11 { #43-sqlmap }
+## 4.3 SQLmap <span class="tool-version">v1.10.11</span> { #43-sqlmap data-toc-label="4.3 SQLmap" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -222,7 +223,7 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 **Veja também:** [Burp Suite](#41-burp-suite) (alternativa: testes manuais em cada requisição) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre parâmetros da aplicação)
 
-## 4.4 ffuf (Fuzz Faster U Fool) — v2.3.0 { #44-ffuf-fuzz-faster-u-fool }
+## 4.4 ffuf (Fuzz Faster U Fool) <span class="tool-version">v2.3.0</span> { #44-ffuf-fuzz-faster-u-fool data-toc-label="4.4 ffuf (Fuzz Faster U Fool)" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
 
@@ -285,7 +286,7 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 
 **Veja também:** [Burp Suite](#41-burp-suite) (alternativa: testa muitos valores em uma requisição) · [CeWL](08-criptoanalise-senhas.md#84-cewl) (complemento: cria listas com palavras do site) · [Crunch](08-criptoanalise-senhas.md#83-crunch) (complemento: gera listas por tamanho e padrão)
 
-## 4.5 WPScan — v4.2.1 { #45-wpscan }
+## 4.5 WPScan <span class="tool-version">v4.2.1</span> { #45-wpscan data-toc-label="4.5 WPScan" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 

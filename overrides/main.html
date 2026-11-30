@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.revisado %}
+    <p class="revisado">Revisado em <time datetime="{{ page.meta.revisado }}">{{ page.meta.revisado.strftime("%d/%m/%Y") }}</time></p>
+  {% endif %}
+{% endblock %}

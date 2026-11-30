@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas de OSINT para reunir informações públicas sobre domínios, e-mails e organizações: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 1. Reconhecimento Passivo e OSINT
@@ -14,7 +15,7 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 | [Maltego](#14-maltego) | Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades. | Correlacionar entidades e visualizar relações; escopo: análise de vínculos em grafo | Gráfica | Comercial (proprietária; plano Basic gratuito) | [Instalação avulsa](#14-maltego) |
 | [SpiderFoot](#15-spiderfoot) | Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome. | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos | Web e terminal | Livre (MIT) | Já vem instalada |
 
-## 1.1 TheHarvester — v4.11.1 { #11-theharvester }
+## 1.1 TheHarvester <span class="tool-version">v4.11.1</span> { #11-theharvester data-toc-label="1.1 TheHarvester" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span>
 
@@ -72,7 +73,7 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 
 **Veja também:** [Recon-ng](#12-recon-ng) (alternativa: pesquisas modulares com banco próprio) · [SpiderFoot](#15-spiderfoot) (alternativa: coleta automática com interface web) · [Maltego](#14-maltego) (complemento: mostra as relações em grafo)
 
-## 1.2 Recon-ng — v5.1.2 { #12-recon-ng }
+## 1.2 Recon-ng <span class="tool-version">v5.1.2</span> { #12-recon-ng data-toc-label="1.2 Recon-ng" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -153,7 +154,7 @@ show hosts
 
 **Veja também:** [theHarvester](#11-theharvester) (alternativa: coleta rápida de e-mails e subdomínios) · [Amass](#13-owasp-amass) (alternativa: inventário mais profundo de subdomínios) · [Maltego](#14-maltego) (complemento: mostra as relações em grafo)
 
-## 1.3 OWASP Amass — v5.1.3 { #13-owasp-amass }
+## 1.3 OWASP Amass <span class="tool-version">v5.1.3</span> { #13-owasp-amass data-toc-label="1.3 OWASP Amass" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -222,7 +223,7 @@ amass subs -names -d site.example
 
 **Veja também:** [SpiderFoot](#15-spiderfoot) (alternativa: pesquisa automática em muitas fontes) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços) · [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) (complemento: procura *virtual hosts* com listas de nomes)
 
-## 1.4 Maltego — v4.14.1 { #14-maltego }
+## 1.4 Maltego <span class="tool-version">v4.14.1</span> { #14-maltego data-toc-label="1.4 Maltego" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -312,7 +313,7 @@ maltego
 
 **Veja também:** [Recon-ng](#12-recon-ng) (alternativa: pesquisas no terminal com banco próprio) · [Amass](#13-owasp-amass) (complemento: inventário de subdomínios) · [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound) (complemento: relações do *Active Directory* em grafo)
 
-## 1.5 SpiderFoot — v4.0 { #15-spiderfoot }
+## 1.5 SpiderFoot <span class="tool-version">v4.0</span> { #15-spiderfoot data-toc-label="1.5 SpiderFoot" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 

@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para encontrar problemas de segurança em código, contêineres e infraestrutura: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 11. DevSecOps e Automação de Segurança
@@ -15,7 +16,7 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 | [Checkov](#112-checkov) | Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes. | Terraform, Kubernetes, CloudFormation e outros; categoria: IaC; saída em CI: CLI, JSON, JUnit XML e SARIF | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#112-checkov) |
 | [Semgrep](#113-semgrep) | Encontrar falhas e padrões inseguros em código-fonte. | Código-fonte por padrões e análise semântica; categoria: SAST; saída em CI: SARIF, JSON e resultados incrementais | Terminal | Livre (LGPL-2.1, edição Community) | [Instalação avulsa](#113-semgrep) |
 
-## 11.1 Trivy — v0.76.2 { #111-trivy }
+## 11.1 Trivy <span class="tool-version">v0.76.2</span> { #111-trivy data-toc-label="11.1 Trivy" }
 
 <span class="tool-tag">contêineres</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -95,7 +96,7 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 **Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (complemento: verifica aplicações em execução)
 
-## 11.2 Checkov — v3.4.12 { #112-checkov }
+## 11.2 Checkov <span class="tool-version">v3.4.12</span> { #112-checkov data-toc-label="11.2 Checkov" }
 
 <span class="tool-tag">código</span> <span class="tool-tag">contêineres</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -175,7 +176,7 @@ checkov -d ./infraestrutura_terraform --compact
 
 **Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Nessus](03-analise-vulnerabilidades.md#32-nessus) (complemento: confere conformidade de sistemas em operação)
 
-## 11.3 Semgrep — v1.187.0 { #113-semgrep }
+## 11.3 Semgrep <span class="tool-version">v1.187.0</span> { #113-semgrep data-toc-label="11.3 Semgrep" }
 
 <span class="tool-tag">código</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 

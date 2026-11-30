@@ -52,7 +52,7 @@ Ao criar uma página nova, adicione-a ao `nav:` do `mkdocs.yml`.
 
 Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 
-1. Título `## N.M Nome — versão { #id-estável }`
+1. Título `## N.M Nome <span class="tool-version">versão</span> { #id-estável data-toc-label="N.M Nome" }`. O rótulo mantém a versão fora do sumário
 2. Etiquetas, de 2 a 4, com ao menos uma de assunto e uma de forma de uso: `<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>`
 3. `**Para que serve:**`, uma frase de até 20 palavras, começando por verbo, igual à do índice
 4. Tabela `Ficha rápida`, com Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
@@ -90,6 +90,7 @@ Ao adotar um campo novo no modelo, atualize a lista `CAMPOS` do script.
 
 - Siga a estrutura de cabeçalhos e o formato dos blocos de comando já usados nos capítulos.
 - Informe a **versão da ferramenta** sobre a qual o conteúdo foi escrito.
+- Ao conferir as versões de um capítulo, atualize `revisado: AAAA-MM-DD` no front matter; a data aparece no fim da página.
 - Cite a **fonte oficial** (documentação, man page ou repositório do projeto) para comandos e parâmetros.
 - Nos comandos, escreva `<marcador>` onde o leitor deve pôr um valor, com nomes já usados no guia (`<alvo>`, `<rede>`, `<arquivo>`, `<wordlist>`). Use colchetes só quando fizerem parte da sintaxe.
 - Escreva em português, mantendo termos técnicos consagrados em inglês em *itálico*.

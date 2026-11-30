@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para validar falhas e avaliar senhas em serviços de rede, com autorização: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 5. Validação de Falhas e Senhas em Serviços de Rede { #5-exploracao-de-servicos-e-bancos-de-dados }
@@ -15,7 +16,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 
 **Também úteis nesta categoria:** [SQLmap](04-seguranca-web-apis.md#43-sqlmap), para avaliar falhas de injeção que expõem bancos de dados.
 
-## 5.1 Metasploit Framework — v6.5.13 { #51-metasploit-framework }
+## 5.1 Metasploit Framework <span class="tool-version">v6.5.13</span> { #51-metasploit-framework data-toc-label="5.1 Metasploit Framework" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -91,7 +92,7 @@ show options
 
 **Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verifica falhas conhecidas com modelos) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra serviços e versões)
 
-## 5.2 SearchSploit — exploitdb 2026-11-30 { #52-searchsploit }
+## 5.2 SearchSploit <span class="tool-version">exploitdb 2026-11-30</span> { #52-searchsploit data-toc-label="5.2 SearchSploit" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -155,7 +156,7 @@ searchsploit proftpd 1.3.5
 
 **Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verifica CVEs no próprio sistema) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: identifica versões de serviços)
 
-## 5.3 Hydra — v9.9 { #53-hydra }
+## 5.3 Hydra <span class="tool-version">v9.9</span> { #53-hydra data-toc-label="5.3 Hydra" }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -219,7 +220,7 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 
 **Veja também:** [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) (alternativa: avalia senhas a partir de *hashes*) · [CeWL](08-criptoanalise-senhas.md#84-cewl) (complemento: cria listas com palavras de um site) · [Crunch](08-criptoanalise-senhas.md#83-crunch) (complemento: gera listas por tamanho e padrão)
 
-## 5.4 NetExec (NXC) — v1.5.1 { #54-netexec-nxc }
+## 5.4 NetExec (NXC) <span class="tool-version">v1.5.1</span> { #54-netexec-nxc data-toc-label="5.4 NetExec (NXC)" }
 
 <span class="tool-tag">active-directory</span> <span class="tool-tag">rede</span> <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 

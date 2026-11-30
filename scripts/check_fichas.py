@@ -2,8 +2,9 @@
 
 Uso: python scripts/check_fichas.py [pasta_docs]
 
-Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
-  - título com versão e id estável, sem repetição na página;
+Regras, por ferramenta (seções "## N.M Nome <selo da versão> { #NM-id data-toc-label }"):
+  - título com a versão em <span class="tool-version">, id estável, sem repetição na página, e
+    data-toc-label igual a "N.M Nome", para o sumário mostrar só o nome;
   - logo abaixo do título, de 2 a 4 etiquetas do vocabulário, com ao menos uma de assunto e uma de
     forma de uso, iguais às do índice de A a Z;
   - em seguida, "Para que serve" (até 25 palavras, igual ao índice), a ficha rápida com os campos de
@@ -22,6 +23,7 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
     com o link apontando para a própria ficha;
   - o quadro de instalação tem passos numerados e pelo menos uma fonte.
+O front matter de cada capítulo precisa de "revisado: AAAA-MM-DD", a data da última conferência das versões.
 Na home, os cartões de "Categorias" precisam listar todas as fichas, uma vez cada, e a lista de
 instalação avulsa e os totais precisam bater com os capítulos. O índice de A a Z precisa listar todas
 as fichas, uma vez cada, em ordem alfabética e com os mesmos asteriscos. Na página "Qual ferramenta usar?", cada ficha precisa
@@ -29,6 +31,7 @@ aparecer ao menos uma vez, com de uma a três ferramentas por linha.
 
 Ao adotar um campo novo no modelo de ficha, acrescente-o em CAMPOS.
 """
+import datetime
 import pathlib
 import re
 import sys
@@ -57,7 +60,10 @@ FICHA_RAPIDA = ["Interface", "Licença", "Sistemas", "No Kali", "Site oficial", 
 DETALHE = '??? info "Como funciona"'
 JA_VEM = "Já vem instalada"
 AVULSA = re.compile(r"^\[Instalação avulsa\]\(#([^)]+)\)$")
-TITULO = re.compile(r"^(\d+)\.(\d+) (.+?) — (.+?) \{ #([a-z0-9-]+) \}$")
+TITULO = re.compile(
+    r'^(\d+)\.(\d+) (.+?) <span class="tool-version">([^<]+)</span> \{ #([a-z0-9-]+) data-toc-label="([^"]+)" \}$'
+)
+REVISADO = re.compile(r"\A---\n(?:.*\n)*?revisado: (\d{4}-\d{2}-\d{2})\n(?:.*\n)*?---\n")
 
 erros: list[str] = []
 
@@ -102,6 +108,11 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
     """Devolve ({(arquivo, âncora)}, número de fichas, {âncora: arquivo} das de instalação avulsa)."""
     texto = arquivo.read_text(encoding="utf-8")
     capitulo = int(arquivo.name[:2])
+    m_rev = REVISADO.match(texto)
+    try:
+        datetime.date.fromisoformat(m_rev.group(1) if m_rev else "")
+    except ValueError:
+        erro(arquivo.name, 'front matter sem "revisado: AAAA-MM-DD" válido')
     abertura, *secoes = re.split(r"(?m)^## ", texto)
 
     tabela = [l for l in abertura.splitlines() if l.startswith("|")]
@@ -137,10 +148,12 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         fichas += 1
         m = TITULO.match(titulo)
         if not m:
-            erro(onde, f"título fora do padrão 'N.M Nome — versão {{ #id }}': {titulo}")
+            erro(onde, f"título fora do padrão 'N.M Nome <selo da versão> {{ #id data-toc-label }}': {titulo}")
             continue
         if (int(m.group(1)), int(m.group(2))) != (capitulo, fichas):
             erro(onde, f"numeração esperada {capitulo}.{fichas}")
+        if m.group(6) != f"{numero} {m.group(3)}":
+            erro(onde, f'data-toc-label deve ser "{numero} {m.group(3)}"')
         ancora = m.group(5)
         if ancora in ids:
             erro(onde, f"id repetido: {ancora}")

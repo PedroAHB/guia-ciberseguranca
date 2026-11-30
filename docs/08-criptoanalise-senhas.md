@@ -1,5 +1,6 @@
 ---
 description: "Ferramentas para avaliar a força de senhas a partir de hashes e gerar listas de palavras: para que servem e quando usar cada uma."
+revisado: 2026-11-30
 ---
 
 # 8. Criptoanálise e Quebra de Senhas
@@ -18,7 +19,7 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 **Também úteis nesta categoria:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra), para avaliar senhas diretamente em serviços de rede.
 
-## 8.1 Hashcat — v8.1.0 { #81-hashcat }
+## 8.1 Hashcat <span class="tool-version">v8.1.0</span> { #81-hashcat data-toc-label="8.1 Hashcat" }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
@@ -81,7 +82,7 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 **Veja também:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) (alternativa: testa senhas em serviços de rede) · [Aircrack-ng](09-auditoria-redes-wireless.md#91-aircrack-ng) (alternativa: avalia senhas de redes Wi-Fi) · [Crunch](#83-crunch) (complemento: gera listas por tamanho e padrão)
 
-## 8.2 John the Ripper — v1.9.0-Jumbo-1 { #82-john-the-ripper }
+## 8.2 John the Ripper <span class="tool-version">v1.9.0-Jumbo-1</span> { #82-john-the-ripper data-toc-label="8.2 John the Ripper" }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
@@ -150,7 +151,7 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 **Veja também:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) (alternativa: testa senhas em serviços de rede) · [CeWL](#84-cewl) (complemento: cria listas com palavras de um site)
 
-## 8.3 Crunch — v3.6 { #83-crunch }
+## 8.3 Crunch <span class="tool-version">v3.6</span> { #83-crunch data-toc-label="8.3 Crunch" }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
@@ -216,7 +217,7 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 
 **Veja também:** [CeWL](#84-cewl) (alternativa: cria listas com palavras de um site) · [John the Ripper](#82-john-the-ripper) (complemento: avalia senhas com listas)
 
-## 8.4 CeWL — v6.2.1 { #84-cewl }
+## 8.4 CeWL <span class="tool-version">v6.2.1</span> { #84-cewl data-toc-label="8.4 CeWL" }
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
 
