@@ -135,7 +135,7 @@ burpsuite
 zaproxy
 
 # Varredura rápida e automatizada via linha de comando (modo headless), com relatório em HTML
-zaproxy -cmd -quickurl https://alvo.com -quickout <relatorio.html>
+zaproxy -cmd -quickurl https://site.example -quickout <relatorio.html>
 
 # Execução de um plano declarativo via Automation Framework (YAML), integrável em esteiras CI/CD
 zaproxy -cmd -autorun <plano.yaml>
@@ -193,17 +193,17 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 ```bash
 # Teste e identificação inicial de injeção em um parâmetro de URL específico
-sqlmap -u http://alvo.com/pagina.php?id=1
+sqlmap -u http://site.example/pagina.php?id=1
 
 # Varredura a partir de uma requisição HTTP bruta capturada (ex: exportada do Burp Suite), incluindo cookies de sessão
 sqlmap -r <requisicao> --batch
 
 # Enumeração de bancos de dados e tabelas após confirmação da injeção
-sqlmap -u http://alvo.com/pagina.php?id=1 --dbs
-sqlmap -u http://alvo.com/pagina.php?id=1 -D <banco> --tables
+sqlmap -u http://site.example/pagina.php?id=1 --dbs
+sqlmap -u http://site.example/pagina.php?id=1 -D <banco> --tables
 
 # Extração completa (dump) de uma tabela específica com aplicação de scripts de evasão de WAF
-sqlmap -u http://alvo.com/pagina.php?id=1 -D <banco> -T <tabela> --dump --tamper=space2comment
+sqlmap -u http://site.example/pagina.php?id=1 -D <banco> -T <tabela> --dump --tamper=space2comment
 ```
 
 **Exemplo de uso:**
@@ -255,16 +255,16 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 ```bash
 # Descoberta básica de diretórios e arquivos utilizando uma wordlist padrão
-ffuf -w <wordlist> -u http://alvo.com/FUZZ
+ffuf -w <wordlist> -u http://site.example/FUZZ
 
 # Fuzzing de subdomínios via manipulação do cabeçalho Host, filtrando por tamanho de resposta
-ffuf -w <wordlist> -u https://alvo.com -H "Host: FUZZ.alvo.com" -fs <tamanho>
+ffuf -w <wordlist> -u https://site.example -H "Host: FUZZ.site.example" -fs <tamanho>
 
 # Fuzzing de parâmetros em uma requisição POST, ocultando respostas com código 404
-ffuf -w <wordlist> -u http://alvo.com/login -X POST -d "FUZZ=teste" -H "Content-Type: application/x-www-form-urlencoded" -fc 404
+ffuf -w <wordlist> -u http://site.example/login -X POST -d "FUZZ=teste" -H "Content-Type: application/x-www-form-urlencoded" -fc 404
 
 # Descoberta recursiva de diretórios com extensões específicas e múltiplas threads
-ffuf -w <wordlist> -u http://alvo.com/FUZZ -e .php,.bak,.zip -recursion -t 100
+ffuf -w <wordlist> -u http://site.example/FUZZ -e .php,.bak,.zip -recursion -t 100
 ```
 
 **Exemplo de uso:**

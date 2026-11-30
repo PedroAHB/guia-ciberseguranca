@@ -57,7 +57,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 nuclei -ut
 
 # Varredura básica de um único alvo utilizando todos os templates padrão
-nuclei -u https://alvo.com
+nuclei -u https://site.example
 
 # Varredura a partir de um arquivo de IPs/Domínios exportando os resultados para JSON
 nuclei -l <lista_de_alvos> -json-export <resultado.json>
@@ -291,17 +291,17 @@ sudo gvm-start
 
 ```bash
 # Varredura padrão contra a porta HTTP (80) de um domínio ou IP
-nikto -h http://alvo.com
+nikto -h http://site.example
 
 # Varredura forçando a comunicação via SSL/TLS (porta 443)
-nikto -h https://alvo.com -ssl
+nikto -h https://site.example -ssl
 
 # Varredura direcionada a arquivos interessantes, configurações padrão e divulgação de informações
 # (Tuning: 1 = arquivos interessantes, 2 = configuração/arquivo padrão, 3 = divulgação de informações)
-nikto -h http://alvo.com -Tuning 1,2,3
+nikto -h http://site.example -Tuning 1,2,3
 
 # Varredura abrangente com exportação estruturada do relatório em formato HTML
-nikto -h http://alvo.com -Format htm -o <relatorio.html>
+nikto -h http://site.example -Format htm -o <relatorio.html>
 ```
 
 **Exemplo de uso:**

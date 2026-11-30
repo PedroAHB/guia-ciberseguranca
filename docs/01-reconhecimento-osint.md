@@ -353,7 +353,7 @@ spiderfoot -l 127.0.0.1:5001
 spiderfoot -M
 
 # Iniciar um scan via CLI em um alvo específico com módulos selecionados e saída em CSV
-spiderfoot -s alvo.com -m sfp_s3bucket,sfp_whois,sfp_googlemaps -o csv > resultados_recon.csv
+spiderfoot -s site.example -m sfp_s3bucket,sfp_whois,sfp_googlemaps -o csv > resultados_recon.csv
 ```
 
 **Exemplo de uso:**
