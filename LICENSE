@@ -22,8 +22,10 @@ Marcas, nomes de produtos e materiais de terceiros permanecem sujeitos aos
 direitos de seus respectivos titulares. As imagens a seguir contêm um
 personagem de obra de terceiros e não são sublicenciadas por esta licença:
 
-- `docs/assets/img/capa.webp` (imagem de capa);
-- `docs/assets/img/aviso.webp` (banner da conclusão).
+- `docs/assets/img/capa.webp`, `capa-1024.avif` e `capa-2048.avif` (imagem de
+  capa);
+- `docs/assets/img/aviso.webp`, `aviso-1024.avif` e `aviso-2048.avif` (banner
+  da conclusão).
 
 O texto do banner da conclusão usa a fonte SDGlitch, licenciada pelo
 respectivo autor apenas para uso pessoal; a fonte não é distribuída neste

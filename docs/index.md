@@ -7,7 +7,10 @@ social:
 
 # Guia de Cibersegurança com Kali Linux
 
-![Guia Cibersegurança — by Pedro Hackner](assets/img/capa.webp)
+<picture>
+  <source type="image/avif" srcset="assets/img/capa-1024.avif 1024w, assets/img/capa-2048.avif 2048w" sizes="(max-width: 960px) 100vw, 920px">
+  <img src="assets/img/capa.webp" width="2048" height="778" alt="Guia Cibersegurança — by Pedro Hackner" fetchpriority="high">
+</picture>
 
 Este guia reúne as principais ferramentas de cibersegurança para Kali Linux, divididas em 11 categorias. Para cada ferramenta, explica o que ela faz, para que serve e como é o uso básico. Assim, você descobre as opções de cada categoria e escolhe a mais adequada.
 
