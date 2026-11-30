@@ -37,12 +37,19 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 
     Através da análise determinística e probabilística dos pacotes de resposta (como *flags* TCP SYN/ACK/RST, mensagens ICMP e peculiaridades do *Initial Sequence Number* - ISN), a ferramenta infere o estado das portas e a identidade do *stack* TCP/IP do alvo. Além do mapeamento, o Nmap integra um motor de execução (NSE - *Nmap Scripting Engine*) baseado na linguagem Lua, expandindo sua capacidade para auditoria automatizada e detecção de vulnerabilidades (*CVEs*).
 
-* **Principais Funcionalidades:**
-  * Descoberta de *hosts* (*Host Discovery/Ping Sweep*) via requisições ICMP, TCP e ARP.
-  * Execução de múltiplos algoritmos de varredura (TCP SYN *Stealth*, TCP Connect, UDP, XMAS, FIN, ACK).
-  * Extração de *banners* e análise de comportamento para detecção precisa da versão de *daemons* em execução (-sV).
-  * Motor NSE com centenas de *scripts* categorizados (ex: *default, vuln, safe, intrusive*).
-  * Controle granular de *timing*, fragmentação de pacotes e MTU para evasão de *Firewalls* e IDS/IPS.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Descoberta de *hosts* | Saber quais dispositivos estão ativos na rede. |
+| Vários tipos de varredura | Identificar portas abertas, fechadas ou filtradas, em TCP e UDP, em diferentes situações de rede. |
+| Detecção de versões | Fazer o inventário dos serviços em execução e de suas versões. |
+| *Scripts* NSE | Automatizar verificações adicionais com centenas de *scripts* prontos, separados por categoria. |
+| Ajuste de ritmo e de pacotes | Controlar velocidade, fragmentação e tamanho dos pacotes e avaliar a reação de *firewalls* e IDS/IPS. |
+
+**Escolha quando:** precisar de detalhes sobre dispositivos, portas e serviços de uma rede.
+
+**Prefira outra quando:** só precisar verificar portas em faixas enormes com rapidez: use o [Masscan](#22-masscan).
 
 **Sintaxe e Comandos Principais:**
 
@@ -92,12 +99,19 @@ sudo nmap -sS -p- -sV -O --min-rate 1000 10.0.5.0/24 -oA recon_interna_vlan5
 
     Operando de forma estritamente assíncrona via *raw sockets* (e suportando *drivers* de captura otimizados como o PF_RING), ele separa as *threads* de transmissão e recepção. Isso permite o envio ininterrupto de pacotes SYN e o processamento reativo de respostas SYN/ACK de forma independente, atingindo taxas teóricas de até 10 milhões de pacotes por segundo.
 
-* **Principais Funcionalidades:**
-  * Transmissão assíncrona de alto desempenho com *bypass* da pilha de rede do *kernel*.
-  * Controle restrito e granular da banda utilizada via limitação exata de pacotes por segundo (--rate).
-  * Compatibilidade intencional com a sintaxe de comandos e os formatos de saída do Nmap (XML e Grepable), além de saída em JSON.
-  * Suporte à captura de *banners* de serviços em escala de rede.
-  * Capacidade de interrupção (pausa) e retomada de varreduras de longa duração, gerando e lendo arquivos de estado de execução.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Transmissão assíncrona | Verificar muitos endereços em pouco tempo. |
+| Limite de pacotes por segundo | Controlar o uso da banda e evitar sobrecarregar a rede. |
+| Compatibilidade com o Nmap | Aproveitar sintaxe e formatos conhecidos e levar os resultados para outras ferramentas (XML, Grepable e JSON). |
+| Captura de *banners* | Ver, em larga escala, a identificação que os serviços anunciam. |
+| Pausa e retomada | Interromper varreduras longas e continuar depois, sem recomeçar. |
+
+**Escolha quando:** o objetivo for verificar portas em faixas muito grandes com velocidade.
+
+**Prefira outra quando:** precisar de versões, sistema operacional ou verificações detalhadas: use o [Nmap](#21-nmap-network-mapper).
 
 **Sintaxe e Comandos Principais:**
 
@@ -141,10 +155,16 @@ sudo masscan -p22,3389 198.18.0.0/16 --rate=50000 -oG recon_massivo_admin.grep
 
     Ele identifica ativos injetando requisições ARP no domínio de *broadcast* (modo ativo) ou interceptando tráfego ARP preexistente (modo passivo). Como o tráfego ARP é fundamental para a comunicação em rede local e raramente filtrado por *firewalls* de *host* (como o Windows Defender Firewall), o Netdiscover é altamente eficaz para mapear ativos antes da execução de varreduras de portas em camadas superiores.
 
-* **Principais Funcionalidades:**
-  * Operação bidirecional: Mapeamento ativo (injeção de *requests*) e reconhecimento estritamente passivo (escuta de *promiscuous mode*).
-  * Resolução automática de *Organizationally Unique Identifier* (OUI) para identificar os fabricantes das placas de rede (ex: Cisco, VMware, Apple), auxiliando no *fingerprinting* inicial de dispositivos (ex: impressoras vs. *hypervisors*).
-  * Modificação de endereços MAC de origem (MAC *spoofing* nativo) durante requisições ativas para dificultar o rastreamento em sistemas de detecção de intrusão (NIDS).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Modos ativo e passivo | Encontrar dispositivos perguntando na rede ou apenas escutando o tráfego. |
+| Identificação do fabricante | Reconhecer o tipo provável de cada dispositivo pelo fabricante da placa de rede. |
+
+**Escolha quando:** quiser listar rapidamente os dispositivos da rede local.
+
+**Prefira outra quando:** precisar ver portas e serviços ou alcançar outras redes: use o [Nmap](#21-nmap-network-mapper).
 
 **Sintaxe e Comandos Principais:**
 
@@ -193,11 +213,18 @@ sudo netdiscover -p -i eth0
 
     Em baixo nível, ele abstrai a sintaxe complexa de múltiplos utilitários de linha de comando, estruturando os retornos padrão (*stdout/stderr*) em um banco de dados relacional local (SQLite) para centralização de evidências e gerenciamento de estado do projeto.
 
-* **Principais Funcionalidades:**
-  * Interface gráfica interativa para visualização em árvore de *hosts*, portas, serviços e vulnerabilidades.
-  * Execução modular e encadeada de ferramentas baseada em assinaturas de serviços descobertos.
-  * Parametrização ajustável para intensidade de varredura (*Easy*, *Hard*, *Custom*), mitigando riscos de interrupção de serviços (*Denial of Service* acidental).
-  * Centralização de *logs* de terminal e captura automática de artefatos para geração de relatórios de auditoria.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Interface gráfica em árvore | Navegar por *hosts*, portas, serviços e vulnerabilidades em um só lugar. |
+| Execução modular de ferramentas | Acionar a ferramenta adequada a cada serviço encontrado. |
+| Intensidade ajustável | Escolher varreduras mais leves ou mais completas e reduzir o risco de afetar serviços. |
+| Registro centralizado | Guardar saídas e evidências para montar relatórios. |
+
+**Escolha quando:** preferir uma interface gráfica que reúna várias ferramentas.
+
+**Prefira outra quando:** quiser controlar cada varredura no terminal: use o [Nmap](#21-nmap-network-mapper).
 
 **Sintaxe e Comandos Principais:** Sendo uma aplicação estritamente gráfica, a interação via CLI é limitada à inicialização com privilégios elevados para garantir o funcionamento adequado dos manipuladores de rede (*raw sockets*) do Nmap e Masscan.
 

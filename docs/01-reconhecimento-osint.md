@@ -35,11 +35,18 @@ Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, est
 
     A arquitetura da ferramenta minimiza o tráfego de rede direto contra a infraestrutura do alvo, caracterizando-se primariamente como uma técnica de reconhecimento passivo, mitigando a probabilidade de detecção por sistemas de prevenção de intrusão (IPS).
 
-* **Principais Funcionalidades:**
-  * Extração passiva de subdomínios, endereços IPv4/IPv6 e URLs associadas ao domínio.
-  * Identificação e coleta de endereços de e-mail corporativo expostos na web.
-  * Integração modular com APIs de *Threat Intelligence* para expansão do vetor de dados.
-  * Geração de relatórios estruturados (XML, JSON) para integração com outras ferramentas na esteira de testes.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Coleta de subdomínios e endereços | Conhecer subdomínios, IPs e URLs ligados a um domínio, a partir de fontes públicas. |
+| Coleta de e-mails | Saber quais e-mails corporativos estão expostos na web. |
+| Integração com APIs | Ampliar os resultados com serviços de inteligência de ameaças. |
+| Relatórios estruturados | Levar os resultados para outras ferramentas em XML ou JSON. |
+
+**Escolha quando:** quiser uma coleta inicial e rápida sobre um domínio.
+
+**Prefira outra quando:** precisar de um inventário mais profundo de subdomínios: use o [Amass](#13-owasp-amass).
 
 **Sintaxe e Comandos Principais:**
 
@@ -86,11 +93,18 @@ theHarvester -d alvo.com -b all -l 500 -f recon_alvo_inicial
 
     O sistema opera através de uma interface de linha de comando (CLI) que gerencia workspaces, garantindo a segregação de dados entre diferentes projetos de auditoria. Sua extensibilidade via APIs de terceiros permite a automação de consultas complexas e o processamento de grandes volumes de dados de inteligência sem interação direta com o alvo.
 
-* **Principais Funcionalidades:**
-  * Arquitetura modular dividida em: *Discovery*, *Exploitation*, *Import*, *Recon* e *Reporting*.
-  * Gestão de inventário técnico através de tabelas em banco de dados interno.
-  * Sistema de *Marketplace* para instalação e atualização dinâmica de módulos.
-  * Normalização de dados provenientes de múltiplas fontes OSINT.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Módulos por tipo | Escolher só o necessário entre módulos de descoberta, exploração, importação, pesquisa e relatório. |
+| Inventário em banco de dados | Guardar e consultar em tabelas o que foi encontrado. |
+| *Marketplace* de módulos | Instalar e atualizar módulos conforme a necessidade. |
+| Normalização de dados | Comparar, no mesmo formato, informações de várias fontes. |
+
+**Escolha quando:** quiser organizar pesquisas em um ambiente modular com banco próprio.
+
+**Prefira outra quando:** preferir varreduras automáticas com interface web: use o [SpiderFoot](#15-spiderfoot).
 
 **Sintaxe e Comandos Principais:**
 
@@ -153,12 +167,19 @@ show hosts
 
     Em baixo nível, a ferramenta implementa técnicas heurísticas, incluindo consultas a dezenas de APIs de *Threat Intelligence*, *scraping* de mecanismos de busca, análise de *Certificate Transparency* (CT Logs), resolução recursiva de DNS, detecção de *wildcards* e permutações de nomes para inferir a existência de infraestruturas não documentadas.
 
-* **Principais Funcionalidades:**
-  * Mapeamento de organizações através de *Autonomous System Numbers* (ASN) e blocos CIDR.
-  * Execução de enumeração ativa (resolução e força bruta DNS) e passiva (coleta de terceiros sem tocar no alvo).
-  * Identificação de *subdomain takeover* e validação estrutural de apontamentos de DNS.
-  * *Tracking* contínuo da infraestrutura, permitindo identificar diferenças (*diffing*) e novos ativos entre ciclos de execução.
-  * Integração para exportação de malhas visuais e topologia para ferramentas como Maltego.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Mapeamento por ASN e CIDR | Relacionar uma organização aos seus blocos de rede. |
+| Enumeração ativa e passiva | Escolher entre consultar só fontes de terceiros ou também resolver nomes no DNS. |
+| Verificação de apontamentos DNS | Encontrar registros incorretos e subdomínios sujeitos a *takeover*. |
+| Acompanhamento contínuo | Perceber ativos novos ou alterados entre execuções. |
+| Exportação visual | Levar a topologia para ferramentas como o Maltego. |
+
+**Escolha quando:** precisar de um inventário profundo de subdomínios e acompanhar mudanças.
+
+**Prefira outra quando:** só precisar de e-mails e de uma coleta rápida: use o [theHarvester](#11-theharvester).
 
 **Sintaxe e Comandos Principais:**
 
@@ -237,11 +258,18 @@ amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
 
     O retorno de dados em formato XML é instantaneamente renderizado em um grafo direcionado, permitindo ao analista correlacionar dezenas de milhares de artefatos de infraestrutura de TI, e identificar interdependências ocultas durante a modelagem de ameaças.
 
-* **Principais Funcionalidades:**
-  * Mapeamento visual e interativo de topologias de rede, domínios, *Autonomous Systems* (ASNs) e relações de confiança.
-  * Execução paralela de coletas OSINT a partir de um único ponto de dados (semente).
-  * Extensibilidade massiva via *Maltego Transform Hub* (integração com VirusTotal, AlienVault OTX, MITRE ATT&CK, entre outros).
-  * Agrupamento hierárquico e análise estatística de grandes volumes de entidades para identificação de padrões.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Mapa visual | Ver topologias, domínios, ASNs e relações de confiança em um grafo. |
+| Coletas paralelas | Reunir várias informações a partir de um único ponto de partida. |
+| *Transform Hub* | Acrescentar fontes como VirusTotal, AlienVault OTX e MITRE ATT&CK. |
+| Agrupamento e análise | Encontrar padrões em grandes volumes de entidades. |
+
+**Escolha quando:** quiser explorar relações de forma visual.
+
+**Prefira outra quando:** quiser automatizar a coleta em muitas fontes: use o [SpiderFoot](#15-spiderfoot).
 
 **Sintaxe e Comandos Principais:** Apesar de sua natureza inerentemente gráfica, o fluxo de inicialização e o desenvolvimento de módulos customizados (*transforms*) em sistemas *Unix-like* podem ser manipulados via terminal:
 
@@ -286,11 +314,18 @@ python3 project.py local [nome_do_transform] [valor_da_entidade]
 
     Em baixo nível, a ferramenta gerencia requisições assíncronas para APIs de terceiros e realiza *web scraping* para compilar um grafo de informações sobre domínios, sub-redes, e-mails e nomes de usuário, minimizando o esforço manual de correlação de dados brutos.
 
-* **Principais Funcionalidades:**
-  * Execução de varreduras recursivas que automatizam o fluxo de descoberta de ativos.
-  * Integração nativa com APIs de *Threat Intelligence* (Shodan, Censys, VirusTotal, etc.).
-  * Interface web (GUI) integrada para visualização de gráficos de relacionamentos e tabelas de dados.
-  * Capacidade de monitoramento contínuo para detecção de alterações na superfície de ataque.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Varreduras recursivas | Descobrir novos ativos automaticamente a partir dos já encontrados. |
+| Integração com APIs | Consultar serviços como Shodan, Censys e VirusTotal. |
+| Interface web | Ver gráficos de relacionamento e tabelas no navegador. |
+| Monitoramento contínuo | Perceber mudanças na superfície exposta. |
+
+**Escolha quando:** quiser automatizar pesquisas e ver os resultados no navegador.
+
+**Prefira outra quando:** quiser escolher cada módulo da pesquisa: use o [Recon-ng](#12-recon-ng).
 
 **Sintaxe e Comandos Principais:**
 

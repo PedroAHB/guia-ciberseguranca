@@ -53,12 +53,19 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 
     Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) mantidos em cache local para varreduras subsequentes de alta velocidade, sem exigir conectividade repetida com serviços externos.
 
-* **Principais Funcionalidades:**
-  * Varredura de vulnerabilidades (CVEs) em imagens de contêiner, analisando tanto o sistema operacional base quanto dependências de aplicação.
-  * Detecção de segredos expostos (*secrets scanning*), como chaves de API e credenciais *hardcoded*, diretamente no código-fonte ou em camadas de imagens.
-  * Auditoria de má configuração (*misconfiguration*) em arquivos de Infraestrutura como Código (Terraform, Kubernetes, Dockerfile, CloudFormation).
-  * Geração de *Software Bill of Materials* (SBOM) estruturado, documentando exaustivamente todas as dependências de um artefato.
-  * Saída em múltiplos formatos estruturados (JSON, SARIF, tabela), com suporte nativo a códigos de retorno (*exit codes*) configuráveis para interrupção automática de *pipelines*.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Vulnerabilidades em imagens | Encontrar CVEs no sistema da imagem e nas dependências. |
+| Segredos | Achar chaves e senhas em código e em imagens. |
+| Configurações | Encontrar erros em Terraform, Kubernetes, Dockerfile e CloudFormation. |
+| SBOM | Documentar as dependências de um artefato. |
+| Formatos e códigos de saída | Integrar a *pipelines* e interrompê-los quando houver falha. |
+
+**Escolha quando:** quiser analisar contêineres, dependências e configurações com uma só ferramenta.
+
+**Prefira outra quando:** precisar de políticas próprias e conformidade em infraestrutura como código: use o [Checkov](#112-checkov).
 
 **Sintaxe e Comandos Principais:**
 
@@ -125,12 +132,19 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
 
     Sobre essa representação estruturada, a ferramenta aplica centenas de políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
 
-* **Principais Funcionalidades:**
-  * Auditoria estática de centenas de políticas de segurança predefinidas para múltiplos provedores de IaC (Terraform, CloudFormation, Kubernetes, Helm, Dockerfile, ARM).
-  * Detecção de segredos expostos (*hardcoded secrets*) diretamente em arquivos de configuração de infraestrutura.
-  * Suporte à criação de políticas customizadas (*custom policies*) via Python ou uma linguagem declarativa (YAML) para regras específicas da organização.
-  * Geração de relatórios de conformidade mapeados diretamente a frameworks regulatórios (CIS Benchmarks, PCI-DSS, SOC2, HIPAA).
-  * Capacidade de suprimir (*skip*) violações específicas e justificadas diretamente no código através de comentários inline, mantendo rastreabilidade de exceções.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Políticas prontas | Verificar centenas de regras em Terraform, CloudFormation, Kubernetes, Helm, Dockerfile e ARM. |
+| Segredos | Achar senhas e chaves em arquivos de infraestrutura. |
+| Políticas próprias | Criar regras da organização em Python ou YAML. |
+| Conformidade | Relacionar resultados a CIS, PCI-DSS, SOC2 e HIPAA. |
+| Exceções registradas | Ignorar casos justificados sem perder o histórico. |
+
+**Escolha quando:** o foco for infraestrutura como código, com políticas e conformidade.
+
+**Prefira outra quando:** precisar analisar imagens de contêiner: use o [Trivy](#111-trivy).
 
 **Sintaxe e Comandos Principais:**
 
@@ -199,12 +213,19 @@ checkov -d ./infraestrutura_terraform --compact
 
     Essa abordagem permite que analistas de segurança escrevam regras customizadas de detecção (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada) com uma curva de aprendizado significativamente menor do que a exigida por ferramentas SAST tradicionais baseadas em análise de fluxo de dados complexa.
 
-* **Principais Funcionalidades:**
-  * Análise estática de código-fonte (SAST) suportando dezenas de linguagens de programação (Python, JavaScript, Go, Java, C, entre outras).
-  * Motor de regras declarativo e legível (YAML), com suporte a metavariáveis para correspondência de padrões flexíveis.
-  * Repositórios extensos de regras pré-construídas e mantidas pela comunidade (*Semgrep Registry*), mapeadas ao OWASP Top 10 e CWE.
-  * Detecção de vulnerabilidades específicas de linguagem, como injeção de comandos, *deserialization* insegura e uso de funções criptográficas obsoletas.
-  * Integração nativa e otimizada para execução incremental em *pipelines* de CI/CD, analisando exclusivamente os arquivos modificados em um *diff*.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Várias linguagens | Analisar código em Python, JavaScript, Go, Java, C e outras. |
+| Regras em YAML | Escrever padrões legíveis e flexíveis. |
+| Registro de regras | Usar regras prontas, relacionadas ao *OWASP Top 10* e à CWE. |
+| Falhas por linguagem | Encontrar problemas como injeção de comandos e desserialização insegura. |
+| Execução incremental | Analisar só o que mudou, em *pipelines* de CI/CD. |
+
+**Escolha quando:** quiser encontrar falhas no código-fonte da aplicação.
+
+**Prefira outra quando:** precisar analisar dependências e imagens de contêiner: use o [Trivy](#111-trivy).
 
 **Sintaxe e Comandos Principais:**
 

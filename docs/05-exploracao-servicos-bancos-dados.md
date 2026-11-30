@@ -36,12 +36,19 @@ Esta fase representa o ponto de transição entre a identificação teórica de 
 
     O componente central de pós-exploração, o Meterpreter, é um *payload* avançado que opera inteiramente em memória (*in-memory*, sem tocar o disco), comunicando-se com o atacante através de um canal criptografado e extensível dinamicamente via carregamento de novas funcionalidades (*stagers* e *stages*) sem a necessidade de reconexão.
 
-* **Principais Funcionalidades:**
-  * Repositório massivo e constantemente atualizado de *exploits* para vulnerabilidades conhecidas (CVEs) em múltiplas plataformas.
-  * Geração de *payloads* customizados e multiplataforma via *msfvenom* (Windows, Linux, Android, macOS, Web).
-  * Meterpreter: *shell* avançado de pós-exploração operando em memória, com suporte a *pivoting*, captura de tela e *keylogging*.
-  * Banco de dados integrado (PostgreSQL) para correlação de *hosts*, serviços e credenciais descobertas entre sessões.
-  * Módulos *auxiliary* para varredura, *fuzzing* e ataques de força bruta sem necessidade de um *exploit* dedicado.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Biblioteca de *exploits* | Confirmar se vulnerabilidades conhecidas afetam um sistema. |
+| Geração de *payloads* | Preparar testes controlados para vários sistemas. |
+| Meterpreter | Demonstrar, em ambiente autorizado, o impacto de um acesso. |
+| Banco de dados | Relacionar *hosts*, serviços e credenciais encontrados. |
+| Módulos auxiliares | Fazer varreduras e verificações sem usar um *exploit*. |
+
+**Escolha quando:** quiser validar vulnerabilidades em laboratório com uma grande biblioteca.
+
+**Prefira outra quando:** só quiser saber se existe *exploit* público: use o [SearchSploit](#52-searchsploit).
 
 **Sintaxe e Comandos Principais:**
 
@@ -99,11 +106,18 @@ exploit
 
     As consultas são processadas através de um índice de metadados estruturado em CSV (files_exploits.csv), permitindo buscas rápidas por título, plataforma, tipo de vulnerabilidade ou identificador CVE, retornando o caminho exato do código-fonte do *exploit* correspondente no sistema de arquivos local para inspeção ou execução imediata.
 
-* **Principais Funcionalidades:**
-  * Consulta integral e offline ao banco de dados do Exploit-DB, sem exposição de tráfego de busca à internet.
-  * Filtragem granular de resultados por título, CVE, plataforma (Windows, Linux, PHP, etc.) e tipo (*remote, local, webapps, dos*).
-  * Cópia direta (*mirroring*) do código-fonte do *exploit* para o diretório de trabalho atual, facilitando a customização.
-  * Verificação cruzada e correlação com resultados de varreduras do Nmap (via *script* NSE nmap-vulners ou saída XML).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Consulta *offline* | Pesquisar no Exploit-DB sem enviar buscas pela internet. |
+| Filtros | Encontrar registros por título, CVE, plataforma ou tipo. |
+| Cópia do código | Ler e estudar a prova de conceito no diretório atual. |
+| Correlação com o Nmap | Relacionar versões encontradas a registros públicos. |
+
+**Escolha quando:** quiser saber se existe *exploit* público para uma versão.
+
+**Prefira outra quando:** quiser validar a falha com módulos prontos: use o [Metasploit Framework](#51-metasploit-framework).
 
 **Sintaxe e Comandos Principais:**
 
@@ -156,12 +170,19 @@ searchsploit -m unix/remote/36803.py
 
     Diferente de ataques *offline* contra hashes, o Hydra interage diretamente com o serviço em produção, tornando-o suscetível a mecanismos de defesa como *rate limiting*, *account lockout* e detecção por IDS/IPS.
 
-* **Principais Funcionalidades:**
-  * Suporte nativo a mais de 50 protocolos (SSH, FTP, RDP, SMB, HTTP-Form, MySQL, entre outros).
-  * Execução paralela massiva de tentativas de autenticação através de controle granular de *threads* (-t).
-  * Suporte a listas combinadas de usuário/senha (*combo lists*) e geração dinâmica via padrões de caracteres.
-  * Modo de ataque específico para formulários web (http-post-form/http-get-form), com detecção de strings de falha customizadas.
-  * Capacidade de retomada de ataques interrompidos (-R) e controle de *timing* para evasão de bloqueios por tentativas excessivas.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Muitos protocolos | Avaliar senhas em mais de 50 protocolos, como SSH, FTP e RDP. |
+| Execução paralela | Ajustar quantas tentativas ocorrem ao mesmo tempo. |
+| Listas combinadas | Testar pares de usuário e senha ou padrões de caracteres. |
+| Formulários web | Avaliar páginas de *login*, reconhecendo mensagens de falha. |
+| Retomada e ritmo | Continuar testes interrompidos e controlar o intervalo entre tentativas. |
+
+**Escolha quando:** quiser avaliar senhas em serviços de rede variados.
+
+**Prefira outra quando:** o ambiente for Windows ou *Active Directory*: use o [NetExec](#54-netexec-nxc).
 
 **Sintaxe e Comandos Principais:**
 
@@ -210,12 +231,19 @@ hydra -L usuarios_corporativos.txt -P /usr/share/wordlists/rockyou.txt -t 4 -f 1
 
     Sua extensibilidade modular embute funcionalidades avançadas de pós-exploração, como a extração remota do banco SAM/LSA, execução de comandos via WMI/SMBExec e coleta de dados para posterior análise de caminhos de ataque no BloodHound.
 
-* **Principais Funcionalidades:**
-  * Validação massiva e paralela de credenciais (*password spraying*) via SMB, WinRM, LDAP, MSSQL e SSH contra sub-redes inteiras.
-  * Suporte nativo a autenticação *pass-the-hash* (NTLM) e *pass-the-ticket* (Kerberos), sem necessidade de conhecer a senha em texto claro.
-  * Execução remota de comandos arbitrários em *hosts* comprometidos através de múltiplos métodos (WMI, SMBExec, ATExec).
-  * Extração remota de hashes de credenciais armazenadas localmente (SAM) e em cache de domínio (LSA Secrets).
-  * Arquitetura modular extensível (--module) para tarefas específicas, como coleta de dados para o BloodHound ou busca de arquivos sensíveis em compartilhamentos SMB.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Validação de credenciais | Saber em quais máquinas uma credencial é aceita, por SMB, WinRM, LDAP, MSSQL e SSH. |
+| Autenticação por *hash* ou tíquete | Avaliar a exposição de NTLM e Kerberos sem a senha em texto. |
+| Execução remota | Demonstrar o que um acesso permitiria em cada máquina. |
+| Leitura de credenciais locais | Verificar quais *hashes* ficam expostos em SAM e LSA. |
+| Módulos | Acrescentar tarefas, como coleta para o BloodHound ou busca em compartilhamentos. |
+
+**Escolha quando:** quiser avaliar credenciais e permissões em muitas máquinas Windows.
+
+**Prefira outra quando:** precisar testar senhas em protocolos variados: use o [Hydra](#53-hydra).
 
 **Sintaxe e Comandos Principais:**
 

@@ -70,6 +70,11 @@
    não há mais nada para rolar naquele lado. Usa as variáveis do Material para
    funcionar nos temas claro e escuro. Nada muda acima de 600 px. */
 @media screen and (max-width: 600px) {
+  /* Links longos (ex.: endereços de repositório) quebram dentro da célula em vez de alargar a tabela. */
+  .md-typeset td a {
+    overflow-wrap: anywhere;
+  }
+
   .md-typeset .md-typeset__scrollwrap {
     background:
       linear-gradient(to right, var(--md-default-bg-color) 30%, transparent) left center / 2.5rem 100% no-repeat local,

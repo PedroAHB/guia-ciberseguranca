@@ -34,11 +34,18 @@ Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico rea
 
     Essa abordagem de baixo nível (enviando o *payload* exato da exploração) reduz drasticamente a taxa de falsos positivos. Devido à sua altíssima concorrência e capacidade de saída em formatos estruturados (JSON), é amplamente adotado em *pipelines* de Integração e Entrega Contínuas (CI/CD) para testes de regressão de segurança.
 
-* **Principais Funcionalidades:**
-  * Execução massiva e concorrente de verificações de segurança em múltiplos alvos simultaneamente.
-  * Motor de *templates* flexível (YAML) que permite a rápida tradução de *Proof of Concepts* (PoCs) de novas CVEs em automações de detecção.
-  * Suporte a múltiplos protocolos (TCP, HTTP, DNS, SSL, File, Whois, entre outros).
-  * Filtros granulares de execução baseados em *tags*, severidade, autores ou diretórios específicos.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Execução concorrente | Verificar muitos sistemas ao mesmo tempo. |
+| Modelos em YAML | Transformar rapidamente novas CVEs em verificações, com modelos prontos ou próprios. |
+| Vários protocolos | Verificar TCP, HTTP, DNS, SSL e outros com a mesma ferramenta. |
+| Filtros de execução | Executar só o necessário, por tema, severidade, autor ou diretório. |
+
+**Escolha quando:** quiser verificações rápidas e automatizadas com modelos.
+
+**Prefira outra quando:** precisar de varreduras autenticadas e relatórios de conformidade: use o [Nessus](#32-nessus).
 
 **Sintaxe e Comandos Principais:**
 
@@ -110,11 +117,18 @@ nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medi
 
     Sua distinção técnica principal reside na curadoria estrita e na telemetria global de suas assinaturas, o que lhe confere um índice de falsos positivos significativamente menor que as alternativas gratuitas. A ferramenta é projetada não apenas para inferência probabilística de CVEs via rede, mas fundamentalmente para a auditoria determinística do estado interno do sistema operacional.
 
-* **Principais Funcionalidades:**
-  * Execução de varreduras autenticadas (*Credentialed Scans*) de altíssima precisão no registro do Windows e sistemas de arquivos Linux.
-  * Auditoria nativa de conformidade baseada em *benchmarks* rigorosos (CIS, DISA STIG, HIPAA, PCI-DSS).
-  * Avaliação de segurança em dispositivos de infraestrutura de rede (switches, roteadores Cisco/Juniper) e *appliances* de segurança.
-  * Geração de relatórios executivos com priorização baseada em risco (*Vulnerability Priority Rating* - VPR).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Varreduras autenticadas | Avaliar por dentro a configuração de sistemas Windows e Linux. |
+| Auditoria de conformidade | Comparar sistemas com referências como CIS, DISA STIG, HIPAA e PCI-DSS. |
+| Equipamentos de rede | Incluir *switches*, roteadores e *appliances* de segurança na análise. |
+| Relatórios priorizados | Decidir o que corrigir primeiro, com base no risco (VPR). |
+
+**Escolha quando:** precisar de conformidade e relatórios em um produto comercial.
+
+**Prefira outra quando:** quiser uma plataforma de código aberto: use o [OpenVAS](#33-openvas-greenbone-vulnerability-management).
 
 **Sintaxe e Comandos Principais:** Sendo uma plataforma *Enterprise* cuja operação interativa ocorre primariamente através de sua interface gráfica (GUI), a interação via terminal no Kali Linux restringe-se ao controle do *daemon* e manutenção do *backend*:
 
@@ -187,11 +201,18 @@ sudo /opt/nessus/sbin/nessuscli update
 
     O motor processa rotinas de testes denominadas *Network Vulnerability Tests* (NVTs), que são rotinas específicas desenvolvidas na linguagem NASL (*Nessus Attack Scripting Language*). Diferentemente de *scanners* que realizam apenas *banner grabbing* (inferência passiva), o OpenVAS atua de forma determinística por meio de varreduras autenticadas. Ele interage com o sistema de arquivos local do alvo via protocolos de administração (SMB, SSH, WMI) para auditar diretamente chaves de registro, permissões de diretórios e níveis de *patching* do *kernel*.
 
-* **Principais Funcionalidades:**
-  * Execução de varreduras profundas e autenticadas (*Credentialed Scans*) para alta precisão e eliminação de falsos positivos.
-  * Auditoria de conformidade e configurações incorretas diretamente no sistema operacional do ativo.
-  * Atualização contínua do banco de dados de assinaturas (NVTs, SCAP e alertas CERT) via *Greenbone Community Feed* (GCF).
-  * Gerenciamento temporal das vulnerabilidades e geração de relatórios técnicos baseados nas métricas do *Common Vulnerability Scoring System* (CVSS).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Varreduras autenticadas | Avaliar sistemas por dentro, com mais precisão. |
+| Conformidade e configuração | Encontrar configurações incorretas no sistema operacional. |
+| Atualização contínua | Manter as verificações em dia com o *Greenbone Community Feed*. |
+| Acompanhamento e relatórios | Seguir vulnerabilidades ao longo do tempo e priorizá-las pelo CVSS. |
+
+**Escolha quando:** quiser gerenciar vulnerabilidades com uma plataforma de código aberto.
+
+**Prefira outra quando:** só precisar de verificações rápidas no terminal: use o [Nuclei](#31-nuclei).
 
 **Sintaxe e Comandos Principais:** A interação em terminal no Kali Linux é primariamente focada na gestão da infraestrutura da ferramenta, sendo a execução de varreduras conduzida pela interface web:
 
@@ -233,12 +254,19 @@ sudo gvm-check-setup
 
     Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco de dados interno de mais de 6.700 arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Por seu volume massivo e direto de requisições, é uma ferramenta ruidosa, projetada para identificar rapidamente *low-hanging fruits* (falhas de configuração triviais).
 
-* **Principais Funcionalidades:**
-  * Detecção de indexação de diretórios habilitada (*Directory Listing*) e arquivos de *backup/logs* expostos.
-  * Auditoria rigorosa de cabeçalhos de resposta HTTP (ex: X-Frame-Options, Strict-Transport-Security, Server).
-  * Identificação de instalações legadas ou desatualizadas de sistemas de gerenciamento de conteúdo (CMS) e *frameworks*.
-  * Capacidade de evasão básica de Sistemas de Detecção de Intrusão (IDS) via técnicas de mutação e codificação de URIs (ex: *hex encoding*).
-  * Suporte nativo para roteamento de requisições via *proxies* HTTP e autenticação básica (Basic/NTLM).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Arquivos e diretórios expostos | Encontrar listagens de diretórios, *backups* e *logs* acessíveis. |
+| Cabeçalhos HTTP | Conferir se o servidor usa cabeçalhos de segurança. |
+| Versões desatualizadas | Identificar CMS e *frameworks* antigos. |
+| Variação de requisições | Avaliar se sistemas de detecção reconhecem requisições modificadas. |
+| *Proxy* e autenticação | Analisar servidores atrás de *proxy* ou com autenticação Basic e NTLM. |
+
+**Escolha quando:** quiser conferir rapidamente a configuração de um servidor web.
+
+**Prefira outra quando:** quiser escolher verificações por tema e severidade: use o [Nuclei](#31-nuclei).
 
 **Sintaxe e Comandos Principais:**
 

@@ -33,12 +33,19 @@ Uma vez estabelecido o acesso inicial, geralmente restrito a um usuário de baix
 
     Em baixo nível, os *scripts* não exploram vulnerabilidades diretamente; em vez disso, executam centenas de verificações determinísticas e heurísticas (leitura de permissões de arquivos SUID/SGID, análise de tarefas *cron*/*Scheduled Tasks*, enumeração de capacidades do *kernel*, busca por credenciais em arquivos de configuração e histórico de *shell*, verificação de *binários* com permissões de execução elevadas) e correlacionam os achados com bancos de dados conhecidos de técnicas de escalonamento (como o GTFOBins), destacando os resultados via codificação de cores baseada em probabilidade de exploração (vermelho para altíssima probabilidade).
 
-* **Principais Funcionalidades:**
-  * Enumeração exaustiva de permissões de sistema de arquivos, capacidades (*capabilities*) e binários SUID/SGID explorávéis (Linux).
-  * Varredura de credenciais em texto claro em arquivos de configuração, históricos de *shell*, variáveis de ambiente e memória de processos.
-  * Identificação de versões de *kernel*/sistema operacional vulneráveis a *exploits* públicos conhecidos.
-  * Análise de tarefas agendadas (*cron jobs*/*Scheduled Tasks*), serviços mal configurados e permissões de registro (WinPEAS).
-  * Saída colorida e priorizada por probabilidade de exploração, facilitando a triagem rápida em ambientes com grande volume de achados.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Permissões e binários | Encontrar permissões, *capabilities* e arquivos SUID/SGID inseguros no Linux. |
+| Credenciais expostas | Localizar senhas em arquivos, históricos, variáveis e memória. |
+| Versões vulneráveis | Identificar *kernel* ou sistema com falhas públicas conhecidas. |
+| Tarefas, serviços e registro | Encontrar agendamentos, serviços e chaves mal configurados. |
+| Saída priorizada | Ver primeiro o que tem mais chance de ser um problema. |
+
+**Escolha quando:** quiser um relatório amplo da configuração de uma máquina.
+
+**Prefira outra quando:** precisar entender as permissões de um domínio inteiro: use o [BloodHound](#63-bloodhound).
 
 **Sintaxe e Comandos Principais:**
 
@@ -88,12 +95,19 @@ curl -s http://10.0.5.100:8080/linpeas.sh | sh > resultado_linpeas.txt
 
     Em baixo nível, a ferramenta requer privilégios administrativos para abrir um *handle* de acesso ao processo LSASS (via chamadas à API do Windows como OpenProcess e ReadProcessMemory) e realiza a leitura e descriptografia estrutural das regiões de memória onde o sistema operacional armazena, em cache, as credenciais de sessões ativas — incluindo hashes NTLM, tíquetes Kerberos (TGT/TGS) e, em condições específicas (WDigest habilitado), senhas reversivelmente cifradas. Sua funcionalidade mais crítica, o *Pass-the-Hash* e o *Pass-the-Ticket*, permite reutilizar essas credenciais extraídas para autenticação lateral sem jamais conhecer a senha em texto claro do usuário.
 
-* **Principais Funcionalidades:**
-  * Extração de credenciais em texto claro e hashes NTLM diretamente da memória do processo LSASS (*sekurlsa::logonpasswords*).
-  * Extração e manipulação de tíquetes Kerberos para ataques *Pass-the-Ticket* e forja de tíquetes (*Golden Ticket*/*Silver Ticket*).
-  * *Dump* do banco de dados SAM local e do banco NTDS.dit de um *Domain Controller*, incluindo o hash *krbtgt*.
-  * Bypass e desabilitação de mecanismos de proteção do sistema (ex: neutralização temporária do AMSI e do *Antivírus* em memória).
-  * Manipulação de tokens de acesso (*token impersonation*) para elevação e movimentação entre contextos de segurança.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Leitura da memória do LSASS | Demonstrar quais credenciais ficam na memória do Windows. |
+| Tíquetes Kerberos | Avaliar o risco de reutilização ou falsificação de tíquetes. |
+| Bases SAM e NTDS | Mostrar o impacto de um acesso às bases de credenciais locais e do domínio. |
+| Proteções do sistema | Avaliar se AMSI e antivírus resistem a tentativas de desativação. |
+| *Tokens* de acesso | Entender o risco do uso indevido de *tokens* entre contextos. |
+
+**Escolha quando:** quiser demonstrar, em laboratório, o risco de credenciais na memória.
+
+**Prefira outra quando:** quiser avaliar credenciais em muitas máquinas pela rede: use o [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc).
 
 **Sintaxe e Comandos Principais:**
 
@@ -182,12 +196,19 @@ sekurlsa::logonpasswords
 
     A plataforma então aplica a teoria dos grafos para calcular algoritmicamente o *caminho de menor resistência* (*shortest path*) entre um usuário de baixo privilégio comprometido e o objetivo final (tipicamente, o grupo *Domain Admins*), revelando cadeias de ataque não intencionais decorrentes do acúmulo orgânico de permissões ao longo do tempo.
 
-* **Principais Funcionalidades:**
-  * Coleta automatizada e massiva de dados de sessões, permissões (ACLs), grupos e relações de confiança via SharpHound.
-  * Visualização interativa em grafo de toda a estrutura de relacionamentos e privilégios do domínio Active Directory.
-  * Cálculo algorítmico do *caminho de ataque* mais curto entre qualquer nó comprometido e um objetivo de alto privilégio (ex: Domain Admins).
-  * Identificação de configurações abusáveis específicas (ex: *Kerberoasting*, delegação irrestrita, *DCSync rights*, ACLs de *GenericAll*).
-  * Suporte a consultas customizadas via linguagem Cypher (nativa do Neo4j) para investigações direcionadas e complexas.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Coleta de dados | Reunir sessões, permissões, grupos e relações de confiança. |
+| Grafo do domínio | Ver a estrutura de privilégios do *Active Directory*. |
+| Caminhos até privilégios altos | Descobrir relações perigosas e decidir o que corrigir. |
+| Configurações de risco | Identificar delegações, ACLs e direitos que podem ser abusados. |
+| Consultas Cypher | Responder perguntas específicas sobre o domínio. |
+
+**Escolha quando:** quiser entender permissões e relações de risco no *Active Directory*.
+
+**Prefira outra quando:** só precisar verificar a configuração de uma máquina: use o [PEASS-ng](#61-peas-suite-linpeas-winpeas).
 
 **Sintaxe e Comandos Principais:**
 

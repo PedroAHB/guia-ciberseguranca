@@ -39,12 +39,19 @@ Diferente das fases anteriores, voltadas à infraestrutura e rede, esta seção 
 
     Sobre essa camada de interceptação, a suíte agrega múltiplos módulos especializados (Repeater, Intruder, Scanner, Sequencer, Decoder), permitindo desde a manipulação manual granular de parâmetros até a automação de ataques de força bruta e a varredura ativa/passiva de vulnerabilidades lógicas.
 
-* **Principais Funcionalidades:**
-  * Interceptação, suspensão e edição manual de requisições/respostas HTTP em trânsito (módulo *Proxy*).
-  * Reenvio manual e iterativo de requisições isoladas para análise de comportamento da aplicação (módulo *Repeater*).
-  * Automação de ataques de fuzzing e força bruta com múltiplos motores de payload e pontos de inserção customizáveis (módulo *Intruder*).
-  * Motor de varredura automatizada (DAST) para detecção de vulnerabilidades como SQLi, XSS e *command injection* (módulo *Scanner*, restrito à versão *Professional*).
-  * Extensibilidade via *BApp Store* e API em Java/Python (Jython) para desenvolvimento de extensões customizadas.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| *Proxy* | Ver e editar requisições e respostas entre o navegador e a aplicação. |
+| *Repeater* | Repetir uma requisição com pequenas mudanças e comparar as respostas. |
+| *Intruder* | Testar muitos valores em pontos escolhidos de uma requisição. |
+| *Scanner* | Procurar automaticamente falhas como SQLi e XSS (só na versão *Professional*). |
+| Extensões | Acrescentar recursos pela *BApp Store* ou com extensões próprias. |
+
+**Escolha quando:** quiser testar uma aplicação manualmente, com muitas extensões.
+
+**Prefira outra quando:** quiser análise automática de código aberto: use o [ZAP](#42-zap-zed-attack-proxy).
 
 **Sintaxe e Comandos Principais:** Sendo uma aplicação primariamente gráfica em Java, a interação via terminal no Kali Linux restringe-se à inicialização do processo e à configuração do ambiente:
 
@@ -102,12 +109,19 @@ java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-fil
 
     Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider*, baseado no motor de navegação Selenium/HtmlUnit, complementa o rastreamento tradicional ao renderizar e interagir com aplicações que dependem intensamente de JavaScript (*Single Page Applications*).
 
-* **Principais Funcionalidades:**
-  * Rastreamento automatizado de aplicações web tradicionais (*Traditional Spider*) e SPAs renderizadas em JavaScript (*Ajax Spider*).
-  * Motor de varredura passiva (análise não intrusiva de respostas) e ativa (envio de *payloads* de ataque) para detecção de falhas do *OWASP Top 10*.
-  * API REST nativa completa para orquestração integral de varreduras em *pipelines* DevSecOps sem interação manual.
-  * Modo *Automation Framework* baseado em arquivos YAML declarativos para definição reprodutível de planos de varredura.
-  * Suporte a autenticação complexa (formulários, *scripts*, tokens JWT/OAuth) para varreduras autenticadas em áreas restritas da aplicação.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Rastreamento | Mapear páginas de aplicações tradicionais e de SPAs. |
+| Varredura passiva e ativa | Encontrar falhas do *OWASP Top 10*, só observando ou também testando. |
+| API REST | Controlar varreduras a partir de *pipelines*. |
+| *Automation Framework* | Repetir a mesma análise com um plano em YAML. |
+| Autenticação | Analisar áreas restritas com formulários, *scripts* ou *tokens*. |
+
+**Escolha quando:** quiser análise automática de aplicações web com código aberto.
+
+**Prefira outra quando:** quiser testes manuais com muitas extensões: use o [Burp Suite](#41-burp-suite).
 
 **Sintaxe e Comandos Principais:**
 
@@ -157,12 +171,19 @@ zap.sh -cmd -quickurl https://staging.alvo.com -quickprogress -quickout relatori
 
     Uma vez confirmado o vetor de injeção, a ferramenta é capaz de impressão digital do SGBD (*fingerprinting* via banners e comportamento de funções nativas), enumeração de metadados (bancos, tabelas, colunas) através de consultas SQL cegas reconstruídas byte a byte, e, dependendo dos privilégios do usuário do banco, escalonamento para execução de comandos no sistema operacional subjacente via funcionalidades nativas do SGBD (ex: xp_cmdshell no MSSQL).
 
-* **Principais Funcionalidades:**
-  * Detecção automatizada de múltiplos tipos de injeção SQL (*Boolean, Error, Union, Stacked, Time-based*) em parâmetros GET, POST, *headers* e *cookies*.
-  * Suporte nativo a mais de uma dezena de Sistemas Gerenciadores de Banco de Dados (MySQL, PostgreSQL, MSSQL, Oracle, SQLite, entre outros).
-  * Enumeração completa de metadados do banco (bancos de dados, tabelas, colunas, usuários e privilégios) e extração (*dump*) de dados sensíveis.
-  * Técnicas de evasão de *Web Application Firewalls* (WAF/IPS) via *scripts* de manipulação (*tamper scripts*).
-  * Capacidade de escalonamento para acesso ao sistema de arquivos (leitura/escrita) e execução de comandos no sistema operacional hospedeiro do SGBD.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Detecção de injeção | Descobrir se parâmetros, cabeçalhos ou *cookies* permitem injeção de SQL. |
+| Vários bancos de dados | Avaliar aplicações com MySQL, PostgreSQL, MSSQL, Oracle, SQLite e outros. |
+| Leitura de metadados e dados | Demonstrar quais informações ficariam expostas pela falha. |
+| Variação de requisições | Avaliar se um WAF ou IPS reconhece variações do teste. |
+| Acesso ao sistema | Demonstrar quando a falha alcança arquivos ou o sistema operacional do servidor. |
+
+**Escolha quando:** o foco for confirmar injeção de SQL e medir seu impacto.
+
+**Prefira outra quando:** quiser procurar outros tipos de falha na aplicação: use o [ZAP](#42-zap-zed-attack-proxy).
 
 **Sintaxe e Comandos Principais:**
 
@@ -214,12 +235,19 @@ sqlmap -u "http://alvo.com/noticia.php?id=15" -D portal_noticias -T usuarios_adm
 
     Em baixo nível, sua arquitetura aproveita a concorrência nativa do Go (*goroutines*) para disparar um volume massivo de requisições HTTP simultâneas, avaliando as respostas com base em filtros granulares de código de status, tamanho de resposta, contagem de palavras/linhas ou tempo de resposta, permitindo isolar resultados relevantes mesmo em aplicações que retornam página 200 genérica para recursos inexistentes (*soft 404s*). Sua flexibilidade de posicionamento do marcador FUZZ permite aplicá-lo não apenas a diretórios de URL, mas também a parâmetros, *headers*, valores de *cookies* e sub-domínios (*virtual host fuzzing*).
 
-* **Principais Funcionalidades:**
-  * Descoberta de diretórios, arquivos e *endpoints* de API ocultos através de substituição posicional do marcador FUZZ.
-  * *Fuzzing* de sub-domínios (via manipulação do cabeçalho Host) e de parâmetros GET/POST para identificação de entradas ocultas.
-  * Filtragem e correspondência granular de resultados por código HTTP, tamanho de resposta, contagem de palavras/linhas e latência (-fc, -fs, -mc, -ms).
-  * Suporte a múltiplas *wordlists* simultâneas com marcadores distintos, permitindo combinações complexas (ex: FUZZ1/FUZZ2).
-  * Controle refinado de concorrência (*threads*), *rate limiting* e recursividade automática em diretórios descobertos.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Descoberta de conteúdo | Encontrar diretórios, arquivos e *endpoints* que não aparecem na navegação. |
+| Subdomínios e parâmetros | Descobrir *virtual hosts* e entradas não documentadas. |
+| Filtros de resposta | Separar resultados por código, tamanho, palavras, linhas ou tempo. |
+| Várias listas | Combinar diferentes listas no mesmo teste. |
+| Ritmo e recursão | Ajustar a carga sobre o servidor e aprofundar nos diretórios encontrados. |
+
+**Escolha quando:** quiser descobrir conteúdo, parâmetros e *virtual hosts* com listas de nomes.
+
+**Prefira outra quando:** quiser percorrer a aplicação e analisar falhas: use o [ZAP](#42-zap-zed-attack-proxy).
 
 **Sintaxe e Comandos Principais:**
 

@@ -58,9 +58,10 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 4. Tabela `Ficha rápida`, com Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
 5. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
 6. Bloco recolhível `??? info "Como funciona"`, com a descrição técnica em 2 ou 3 parágrafos
-7. `Principais Funcionalidades`
-8. `Sintaxe e Comandos Principais`
-9. `Exemplo Prático de Aplicação`
+7. `Principais Funcionalidades`, em tabela `Função` / `Para que é útil`, sem detalhar como executar
+8. `**Escolha quando:**` e `**Prefira outra quando:**`, uma frase cada; a segunda termina com link para outra ferramenta do guia
+9. `Sintaxe e Comandos Principais`
+10. `Exemplo Prático de Aplicação`
 
 As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
 

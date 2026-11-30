@@ -9,6 +9,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - em seguida, "Para que serve" (até 25 palavras, igual ao índice), a ficha rápida com os campos de
     FICHA_RAPIDA na ordem e "No Kali" coerente com a tabela do capítulo, os quadros de instalação ou aviso,
     quando houver, e o bloco recolhível "Como funciona", de 2 ou 3 parágrafos;
+  - "Principais Funcionalidades" em tabela de duas colunas, e "Prefira outra quando" com um link para
+    outra ficha;
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
   - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
@@ -28,6 +30,8 @@ import sys
 CAMPOS = [
     "Para que serve:",
     "Principais Funcionalidades:",
+    "Escolha quando:",
+    "Prefira outra quando:",
     "Sintaxe e Comandos Principais:",
     "Exemplo Prático de Aplicação:",
 ]
@@ -81,6 +85,7 @@ def ler_etiquetas(onde: str, linha: str) -> list[str]:
 # {(arquivo, âncora): ...} das fichas, para comparar com o índice.
 etiquetas: dict[tuple[str, str], list[str]] = {}
 utilidades: dict[tuple[str, str], str] = {}
+alternativas: dict[tuple[str, str], tuple[str, str]] = {}
 
 
 def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int, dict[str, str]]:
@@ -176,6 +181,17 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
                 posicoes.append(limpo.index(f"**{campo}**"))
         if posicoes != sorted(posicoes):
             erro(onde, "campos fora de ordem")
+
+        m_func = re.search(
+            r"(?m)^\*\*Principais Funcionalidades:\*\*\n\n\| Função \| Para que é útil \|\n\| --- \| --- \|\n((?:\|.*\n)+)", limpo
+        )
+        if not m_func or any(len(celulas(l)) != 2 or not all(celulas(l)) for l in m_func.group(1).splitlines()):
+            erro(onde, '"Principais Funcionalidades" deve ser uma tabela Função / Para que é útil, sem células vazias')
+        m_outra = re.search(r"(?m)^\*\*Prefira outra quando:\*\* .*\[[^\]]+\]\(([^)#]*)#([^)]+)\)\.$", limpo)
+        if not m_outra:
+            erro(onde, '"Prefira outra quando" sem link para outra ficha')
+        else:
+            alternativas[(arquivo.name, ancora)] = (m_outra.group(1) or arquivo.name, m_outra.group(2))
 
         if QUADRO in limpo:
             avulsas_fichas.add(ancora)
@@ -293,6 +309,9 @@ def main() -> int:
         avulsas.update(a)
     if not capitulos:
         erro(str(docs), "nenhum capítulo encontrado")
+    for ficha, alvo in alternativas.items():
+        if alvo == ficha or alvo not in todas:
+            erro(ficha[0], f'"Prefira outra quando" de #{ficha[1]} não aponta para outra ficha: {alvo}')
     verificar_home(docs / "index.md", todas, total, avulsas)
     verificar_indice(docs / "indice-ferramentas.md", todas, avulsas)
     verificar_necessidades(docs / "qual-ferramenta.md", todas, avulsas)

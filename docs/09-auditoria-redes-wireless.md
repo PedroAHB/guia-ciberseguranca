@@ -33,12 +33,19 @@ Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diret
 
     Composta por ferramentas especializadas e encadeadas (airmon-ng para gerência de interfaces, airodump-ng para captura e despejo de pacotes, aireplay-ng para injeção de pacotes forjados, e aircrack-ng propriamente, o motor de quebra criptográfica), a suíte implementa ataques estatísticos contra a cifra RC4 do WEP e a captura determinística do *4-way handshake* do WPA/WPA2, cuja quebra subsequente depende da derivação criptográfica PBKDF2 contra uma *wordlist*.
 
-* **Principais Funcionalidades:**
-  * Gerenciamento de interfaces de rede sem fio, alternando entre modo gerenciado (*managed*) e modo monitor (*monitor mode*).
-  * Captura passiva de tráfego 802.11 e despejo estruturado em arquivos *.cap*, incluindo *beacons*, *probes* e *handshakes*.
-  * Injeção ativa de pacotes forjados, incluindo o envio de *deauthentication frames* para forçar a reconexão de clientes (e a consequente captura do *handshake*).
-  * Quebra criptográfica offline de chaves WEP (via exploração estatística de vetores de inicialização fracos) e de senhas WPA/WPA2-PSK (via ataque de dicionário contra o *handshake* capturado).
-  * Suporte a ataques específicos contra o protocolo WPS (*Wi-Fi Protected Setup*) através de força bruta do PIN.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Modo monitor | Preparar a placa sem fio para observar redes. |
+| Captura de tráfego | Registrar o tráfego 802.11 em arquivos para análise. |
+| Injeção de pacotes | Avaliar, em ambiente autorizado, como a rede e os clientes reagem a quadros forjados. |
+| Avaliação de chaves | Medir a resistência de chaves WEP e de senhas WPA/WPA2-PSK. |
+| Testes de WPS | Verificar a resistência do PIN do WPS. |
+
+**Escolha quando:** quiser controlar cada parte da avaliação de uma rede Wi-Fi.
+
+**Prefira outra quando:** preferir automatizar a avaliação: use o [Wifite](#92-wifite).
 
 **Sintaxe e Comandos Principais:**
 
@@ -95,12 +102,19 @@ aircrack-ng captura_corp-01.cap -w wordlist_techcorp_wifi.txt
 
     Em baixo nível, a ferramenta automatiza integralmente o ciclo operacional que seria manual no Aircrack-ng: ativação do modo monitor, varredura e listagem de todos os alvos próximos ordenados por força de sinal (RSSI), seleção heurística automática do vetor de ataque mais eficiente disponível para cada rede específica (WPS, captura de *handshake* WPA ou quebra de chave WEP), execução do ataque de desautenticação e, por fim, o encaminhamento automático do artefato capturado para o motor de quebra apropriado.
 
-* **Principais Funcionalidades:**
-  * Automação integral do ciclo de ataque contra redes sem fio, minimizando a intervenção manual do operador.
-  * Priorização e seleção automática de alvos com base na força do sinal (RSSI) e no vetor de ataque mais provável de sucesso.
-  * Ataques automatizados contra o protocolo WPS (Pixie-Dust e força bruta de PIN via Reaver/Bully).
-  * Captura automatizada de *handshakes* WPA/WPA2 com envio configurável de pacotes de desautenticação.
-  * Organização automática e estruturada dos artefatos capturados (handshakes, PINs, senhas) em diretório de sessão dedicado.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Automação | Avaliar redes com menos trabalho manual. |
+| Seleção de redes | Ordenar redes pela força do sinal e pelo teste mais adequado. |
+| Testes de WPS | Verificar falhas e PINs fracos no WPS. |
+| Captura de *handshakes* | Obter o material usado para avaliar senhas WPA/WPA2. |
+| Organização dos resultados | Guardar capturas e resultados em um diretório da sessão. |
+
+**Escolha quando:** quiser automatizar a avaliação de redes Wi-Fi.
+
+**Prefira outra quando:** quiser controlar cada ferramenta: use o [Aircrack-ng](#91-aircrack-ng).
 
 **Sintaxe e Comandos Principais:**
 
@@ -145,12 +159,19 @@ sudo wifite --all --kill
 
     Diferente do Aircrack-ng, cuja arquitetura é centrada primariamente em quebra criptográfica ativa, o Kismet é arquitetado como uma plataforma de inteligência de sinais (*Signals Intelligence*/SIGINT) contínua e passiva, empregando um modelo *servidor-cliente*: um processo *backend* (kismet_server) gerencia múltiplas fontes de captura simultâneas (várias placas Wi-Fi, dongles Bluetooth, receptores SDR) e agrega os dados em um banco relacional (SQLite), enquanto a interface web (kismet_client, acessível via navegador) exibe visualizações em tempo real, incluindo detecção heurística de anomalias como *rogue access points*, ataques de desautenticação em andamento e dispositivos realizando *fingerprinting* via *probe requests*.
 
-* **Principais Funcionalidades:**
-  * Detecção e monitoramento passivo e simultâneo de múltiplos protocolos sem fio (802.11, Bluetooth, Zigbee) através de fontes de captura concorrentes.
-  * Identificação heurística de anomalias de segurança em tempo real, como *rogue access points*, redes duplicadas (*Evil Twin*) e ataques de desautenticação ativos.
-  * Rastreamento detalhado (*fingerprinting*) de dispositivos móveis e clientes através da análise de *probe requests* e padrões de endereço MAC.
-  * Interface web nativa para visualização, mapeamento GPS e análise histórica dos dados coletados armazenados em banco de dados SQLite.
-  * Arquitetura extensível via plugins para suporte a novos tipos de fontes de captura, incluindo receptores de Rádio Definido por Software (SDR).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Vários protocolos | Observar Wi-Fi, Bluetooth e Zigbee ao mesmo tempo, de forma passiva. |
+| Alertas | Perceber pontos de acesso falsos, redes duplicadas e desautenticações. |
+| Identificação de dispositivos | Reconhecer aparelhos pelo comportamento e por padrões de MAC. |
+| Interface web | Ver dados, mapas e histórico no navegador. |
+| *Plugins* | Acrescentar fontes de captura, como receptores SDR. |
+
+**Escolha quando:** quiser monitorar redes e dispositivos sem fio de forma passiva.
+
+**Prefira outra quando:** precisar avaliar a senha de uma rede Wi-Fi: use o [Aircrack-ng](#91-aircrack-ng).
 
 **Sintaxe e Comandos Principais:**
 

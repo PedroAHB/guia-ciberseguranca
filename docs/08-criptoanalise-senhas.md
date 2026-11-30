@@ -36,12 +36,19 @@ Ao longo das fases anteriores, diversos artefatos criptográficos são coletados
 
     O motor suporta múltiplos vetores de ataque simultâneos e mutuamente combináveis — força bruta pura (*Brute-Force*), dicionário direto (*Straight*), *combinator* (concatenação de duas listas) e, mais notavelmente, ataques baseados em regras (*Rule-Based*), onde uma sintaxe compacta de transformação (ex: capitalização, substituição de caracteres, adição de sufixos numéricos) é aplicada dinamicamente sobre cada palavra de uma *wordlist* de entrada, multiplicando exponencialmente o espaço de busca sem a necessidade de armazenar fisicamente essas variações.
 
-* **Principais Funcionalidades:**
-  * Aceleração massiva via GPU (OpenCL/CUDA), atingindo taxas de processamento ordens de magnitude superiores a implementações baseadas em CPU.
-  * Suporte a mais de 350 algoritmos de *hash* distintos (NTLM, MD5, SHA-family, bcrypt, Kerberos 5 TGS-REP, WPA/WPA2, entre outros).
-  * Múltiplos modos de ataque combináveis: *Straight* (dicionário), *Combinator*, *Brute-Force* (máscara) e *Rule-Based* (mutação dinâmica).
-  * Motor de regras (*rules engine*) para mutação programática de *wordlists* (ex: capitalização, leet speak, inserção de sufixos), sem necessidade de gerar arquivos intermediários.
-  * Suporte a retomada de sessões interrompidas (*session/restore*) e *benchmarking* nativo de desempenho por algoritmo.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Aceleração por GPU | Avaliar grandes volumes de *hashes* em menos tempo. |
+| Muitos algoritmos | Trabalhar com mais de 350 tipos de *hash*, como NTLM, SHA, bcrypt e WPA. |
+| Modos combináveis | Testar por dicionário, combinação, máscara ou regras. |
+| Motor de regras | Variar palavras de uma lista sem criar novos arquivos. |
+| Retomada e *benchmark* | Continuar sessões e medir o desempenho por algoritmo. |
+
+**Escolha quando:** tiver grandes volumes de *hashes* e uma GPU disponível.
+
+**Prefira outra quando:** precisar identificar formatos ou ler arquivos protegidos: use o [John the Ripper](#82-john-the-ripper).
 
 **Sintaxe e Comandos Principais:**
 
@@ -93,12 +100,19 @@ hashcat -m 1000 hash_ntlm_extraido.txt /usr/share/wordlists/rockyou.txt -r /usr/
 
     O modo de ataque "Single Crack" é particularmente notável por sua inteligência contextual, utilizando os próprios metadados da conta (nome de usuário, campos GECOS) como base para gerar candidatos de senha altamente direcionados antes de recorrer a *wordlists* genéricas.
 
-* **Principais Funcionalidades:**
-  * Identificação automática do formato/algoritmo de *hash* sem necessidade de especificação manual prévia na maioria dos casos.
-  * Suporte extensivo a conversores *\*2john* para extração de hashes de arquivos protegidos (Office, PDF, ZIP, RAR, chaves SSH privadas).
-  * Modo *Single Crack*, que gera candidatos de senha personalizados a partir dos metadados da própria conta do usuário.
-  * Modo incremental (*Incremental Mode*), realizando força bruta estatisticamente ordenada por frequência de caracteres do idioma.
-  * Suporte nativo a arquivos de senha no formato Unix *shadow* combinado com *passwd* (unshadow).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Identificação automática | Descobrir o formato do *hash* na maioria dos casos. |
+| Conversores \*2john | Extrair *hashes* de arquivos protegidos, como Office, PDF, ZIP, RAR e chaves SSH. |
+| Modo *Single* | Verificar senhas derivadas dos dados da própria conta. |
+| Modo incremental | Testar combinações em ordem de probabilidade. |
+| Arquivos *shadow* | Avaliar senhas de sistemas Unix com passwd e shadow. |
+
+**Escolha quando:** tiver formatos variados ou arquivos protegidos por senha.
+
+**Prefira outra quando:** tiver grandes volumes de *hashes* e uma GPU: use o [hashcat](#81-hashcat).
 
 **Sintaxe e Comandos Principais:**
 
@@ -155,12 +169,19 @@ john --wordlist=/usr/share/wordlists/rockyou.txt hashes_servidor.txt
 
     Sua funcionalidade de padrões (-t) é particularmente relevante para engenharia social direcionada, permitindo fixar segmentos conhecidos ou inferidos da senha (ex: o nome da empresa) e permutar apenas as posições variáveis remanescentes (ex: dígitos de ano ou caracteres especiais), reduzindo drasticamente o espaço de busca em relação a uma força bruta genérica e irrestrita.
 
-* **Principais Funcionalidades:**
-  * Geração combinatória e exaustiva de *wordlists* com controle granular de comprimento mínimo e máximo.
-  * Definição de conjuntos de caracteres customizados (numérico, alfabético, especial ou combinações arbitrárias).
-  * Suporte a padrões estruturais fixos (-t) para geração direcionada, mantendo segmentos conhecidos constantes.
-  * Estimativa precisa do tamanho final do arquivo de saída e do número total de combinações antes da geração efetiva.
-  * Capacidade de saída direta para arquivo ou encadeamento via *pipe* (saída padrão) diretamente para outra ferramenta (ex: Hashcat/Aircrack-ng).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Geração por tamanho | Criar listas com comprimento mínimo e máximo definidos. |
+| Conjuntos de caracteres | Escolher quais números, letras e símbolos entram. |
+| Padrões fixos | Manter partes conhecidas e variar o restante. |
+| Estimativa de tamanho | Saber o espaço e o total de combinações antes de gerar. |
+| Saída direta | Gravar em arquivo ou enviar para outra ferramenta. |
+
+**Escolha quando:** souber o tamanho, os caracteres ou o padrão da lista.
+
+**Prefira outra quando:** quiser variar palavras de uma lista existente: use o [hashcat](#81-hashcat).
 
 **Sintaxe e Comandos Principais:**
 

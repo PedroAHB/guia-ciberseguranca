@@ -54,12 +54,19 @@ Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta 
 
     Essa característica é criticamente relevante em ambientes corporativos, pois o tráfego de tunelamento se assemelha a tráfego HTTP/HTTPS legítimo, contornando *firewalls* de saída (*egress filtering*) que tipicamente bloqueiam apenas portas não convencionais, ao mesmo tempo em que multiplexa múltiplos túneis lógicos (*forward* e *reverse*) sobre essa única conexão física.
 
-* **Principais Funcionalidades:**
-  * Tunelamento reverso (*reverse tunneling*) que permite acesso a serviços internos de uma rede segmentada a partir de uma máquina externa, mesmo sem IP público na máquina pivô.
-  * Tunelamento direto (*forward tunneling*) para redirecionamento de portas locais até um serviço remoto interno.
-  * Multiplexação de múltiplos túneis simultâneos sobre uma única conexão TCP, reduzindo a superfície de detecção.
-  * Encapsulamento de tráfego sobre HTTP/WebSocket, dificultando a distinção em relação a tráfego web legítimo por *firewalls* de aplicação.
-  * Suporte nativo a criação de um *SOCKS5 proxy* diretamente através do túnel estabelecido, viabilizando o roteamento de outras ferramentas.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Túnel reverso | Alcançar serviços de uma rede interna com conexão iniciada por dentro dela. |
+| Túnel direto | Levar uma porta local até um serviço remoto. |
+| Vários túneis em uma conexão | Manter vários redirecionamentos com uma única conexão TCP. |
+| Transporte sobre HTTP | Funcionar em redes em que só há tráfego web. |
+| *Proxy* SOCKS5 | Encaminhar outras ferramentas pelo túnel. |
+
+**Escolha quando:** precisar criar um túnel entre duas máquinas.
+
+**Prefira outra quando:** já tiver um *proxy* e só precisar que um programa o use: use o [ProxyChains-NG](#72-proxychains).
 
 **Sintaxe e Comandos Principais:**
 
@@ -107,11 +114,18 @@ chisel client 203.0.113.50:8000 R:socks
 
     Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, permitindo o uso irrestrito de ferramentas como Nmap ou NetExec através de túneis previamente estabelecidos (ex: via Chisel ou SSH).
 
-* **Principais Funcionalidades:**
-  * Redirecionamento transparente e forçado do tráfego de rede de qualquer binário através de um ou mais *proxies*, sem necessidade de suporte nativo da aplicação.
-  * Suporte ao encadeamento de múltiplos *proxies* em sequência (*proxy chaining*), aumentando o anonimato e a complexidade de rastreamento.
-  * Três modos operacionais de encadeamento: *dynamic_chain* (ignora proxies mortos), *strict_chain* (exige que todos estejam ativos, na ordem definida) e *random_chain*.
-  * Integração direta com *proxies* SOCKS5 gerados por outras ferramentas de tunelamento (Chisel, SSH -D, Ligolo-ng).
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Redirecionamento transparente | Fazer programas sem suporte a *proxy* usarem um. |
+| Encadeamento | Passar por vários *proxies* em sequência. |
+| Três modos de cadeia | Escolher como tratar *proxies* fora do ar e a ordem de uso. |
+| Integração com SOCKS5 | Usar túneis criados por outras ferramentas, como Chisel, SSH e Ligolo-ng. |
+
+**Escolha quando:** um programa não tiver suporte próprio a *proxy*.
+
+**Prefira outra quando:** precisar criar o túnel: use o [Chisel](#71-chisel).
 
 **Sintaxe e Comandos Principais:**
 
@@ -159,12 +173,19 @@ proxychains nxc smb 192.168.20.0/24 -u joao.silva -p 'Senha@2024'
 
     Em baixo nível, a ferramenta autentica-se via NTLM ou Kerberos (com suporte nativo a *hashes* NTLM para *Pass-the-Hash*, eliminando a necessidade de senha em texto claro) e, uma vez estabelecida a sessão, opera como um cliente WinRM completo, permitindo não apenas a execução de comandos remotos, mas também a carga dinâmica de *scripts* e módulos PowerShell diretamente na memória do processo remoto (*in-memory loading*), evitando a gravação de artefatos maliciosos em disco e a consequente detecção por soluções de *antivírus* baseadas em assinatura de arquivo.
 
-* **Principais Funcionalidades:**
-  * Estabelecimento de sessão *shell* interativa completa via WinRM, com suporte a autoconclusão de comandos e histórico.
-  * Autenticação flexível via senha em texto claro, *hash* NTLM (*Pass-the-Hash*) ou certificados Kerberos.
-  * Carregamento de *scripts* e módulos PowerShell (.ps1) diretamente na memória da sessão remota, sem necessidade de transferência prévia para o disco do alvo.
-  * Upload e download nativo de arquivos entre a máquina atacante e o alvo através da própria sessão estabelecida.
-  * Execução de comandos com bypass implícito de políticas restritivas de execução de *scripts* do PowerShell local.
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| *Shell* interativo | Administrar uma máquina Windows pelo terminal, com histórico e autocompletar. |
+| Autenticação flexível | Conectar com senha, *hash* NTLM ou Kerberos. |
+| Carregamento de *scripts* | Usar *scripts* PowerShell na sessão remota sem copiá-los antes. |
+| Transferência de arquivos | Enviar e baixar arquivos pela própria sessão. |
+| Políticas de execução | Avaliar se as restrições a *scripts* PowerShell são efetivas. |
+
+**Escolha quando:** precisar de um terminal remoto em uma máquina Windows com WinRM.
+
+**Prefira outra quando:** precisar verificar várias máquinas de uma vez: use o [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc).
 
 **Sintaxe e Comandos Principais:**
 
