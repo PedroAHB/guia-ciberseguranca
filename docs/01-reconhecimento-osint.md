@@ -114,7 +114,9 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 ```bash
 # Inicialização do framework
 recon-ng
+```
 
+```text title="Console do recon-ng"
 # Gerenciamento de espaços de trabalho (workspaces)
 workspaces create [nome_do_projeto]
 workspaces list

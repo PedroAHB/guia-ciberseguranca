@@ -205,7 +205,9 @@ evil-winrm -i [IP_do_alvo] -u [usuario] -H [hash_ntlm]
 
 # Conexão especificando um diretório local para facilitar o upload/download de scripts e ferramentas
 evil-winrm -i [IP_do_alvo] -u [usuario] -p [senha] -s [diretorio_local_de_scripts]
+```
 
+```text title="Console do evil-winrm"
 # Dentro da sessão: carregamento de um script PowerShell diretamente em memória
 menu
 ```
