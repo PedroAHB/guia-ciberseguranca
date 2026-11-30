@@ -24,6 +24,8 @@ Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada 
 
 ## Categorias
 
+Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferramentas.md), de A a Z.
+
 <div class="grid cards" markdown>
 
 -   :material-account-search:{ .lg .middle } **[1. Reconhecimento Passivo e OSINT](01-reconhecimento-osint.md)**

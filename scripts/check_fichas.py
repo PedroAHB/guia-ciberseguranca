@@ -10,7 +10,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
     com o link apontando para a própria ficha;
   - o quadro de instalação tem passos numerados e pelo menos uma fonte.
 Na home, os cartões de "Categorias" precisam listar todas as fichas, uma vez cada, e a lista de
-instalação avulsa e os totais precisam bater com os capítulos.
+instalação avulsa e os totais precisam bater com os capítulos. O índice de A a Z precisa listar todas
+as fichas, uma vez cada, em ordem alfabética e com os mesmos asteriscos.
 
 Ao adotar um campo novo no modelo de ficha, acrescente-o em CAMPOS.
 """
@@ -156,6 +157,35 @@ def verificar_home(home: pathlib.Path, fichas: set[tuple[str, str]], total: int,
         erro(home.name, f"totais da seção de instalação não batem; esperado {esperado}")
 
 
+def verificar_indice(indice: pathlib.Path, fichas: set[tuple[str, str]], avulsas: dict[str, str]) -> None:
+    if not indice.is_file():
+        erro(indice.name, "página ausente")
+        return
+    linha = re.compile(r"^\| \[([^\]]+)\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)? \| \[[^\]]+\]\(([^)#]+)\) \| (.+?) \|$")
+    achados = []
+    for l in indice.read_text(encoding="utf-8").splitlines():
+        if not l.startswith("| ["):
+            continue
+        m = linha.match(l)
+        if not m:
+            erro(indice.name, f"linha fora do padrão: {l}")
+            continue
+        nome, arquivo, ancora, _, categoria, uso = m.groups()
+        if arquivo != categoria:
+            erro(indice.name, f"{nome}: a ferramenta e a categoria apontam para capítulos diferentes")
+        if len(re.findall(r"[\w-]+", uso)) > 20:
+            erro(indice.name, f'{nome}: "Para que serve" com mais de 20 palavras')
+        achados.append(m)
+    links = [(m.group(2), m.group(3)) for m in achados]
+    if set(links) != fichas or len(links) != len(set(links)):
+        erro(indice.name, f"linhas diferentes das fichas: {sorted(set(links) ^ fichas)}")
+    if {m.group(3): m.group(2) for m in achados if m.group(4)} != avulsas:
+        erro(indice.name, "asteriscos diferentes da instalação avulsa")
+    nomes = [m.group(1).lower() for m in achados]
+    if nomes != sorted(nomes):
+        erro(indice.name, "linhas fora de ordem alfabética")
+
+
 def main() -> int:
     docs = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "docs")
     total, avulsas = 0, {}
@@ -169,6 +199,7 @@ def main() -> int:
     if not capitulos:
         erro(str(docs), "nenhum capítulo encontrado")
     verificar_home(docs / "index.md", todas, total, avulsas)
+    verificar_indice(docs / "indice-ferramentas.md", todas, avulsas)
     for e in erros:
         print(f"FALHA {e}")
     print(f"{total} fichas em {len(capitulos)} capítulos, {len(avulsas)} de instalação avulsa, {len(erros)} problema(s)")
