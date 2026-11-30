@@ -61,7 +61,7 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 7. `Principais Funcionalidades`, em tabela `Função` / `Para que é útil`, sem detalhar como executar
 8. `**Escolha quando:**` e `**Prefira outra quando:**`, uma frase cada; a segunda termina com link para outra ferramenta do guia
 9. `Sintaxe e Comandos Principais`
-10. `Exemplo Prático de Aplicação`
+10. `**Exemplo de uso:**`, com até 90 palavras: `**Situação:**` (uma frase, em laboratório próprio e sem história de invasão), um bloco de comando e `**O que observar:**` (até 40 palavras). Cada exemplo vale sozinho, sem depender de outra ficha
 
 As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
 

@@ -11,6 +11,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
     quando houver, e o bloco recolhível "Como funciona", de 2 ou 3 parágrafos;
   - "Principais Funcionalidades" em tabela de duas colunas, e "Prefira outra quando" com um link para
     outra ficha;
+  - "Exemplo de uso" com até 90 palavras, situação em uma frase, um bloco de comando e "O que observar"
+    com até 40 palavras;
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
   - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
@@ -33,7 +35,9 @@ CAMPOS = [
     "Escolha quando:",
     "Prefira outra quando:",
     "Sintaxe e Comandos Principais:",
-    "Exemplo Prático de Aplicação:",
+    "Exemplo de uso:",
+    "Situação:",
+    "O que observar:",
 ]
 # Vocabulário fechado de etiquetas (no máximo 15). Documentado no CONTRIBUTING.md.
 ASSUNTO = {
@@ -192,6 +196,20 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             erro(onde, '"Prefira outra quando" sem link para outra ficha')
         else:
             alternativas[(arquivo.name, ancora)] = (m_outra.group(1) or arquivo.name, m_outra.group(2))
+
+        exemplo = corpo.partition("**Exemplo de uso:**")[2]
+        m_ex = re.fullmatch(
+            r"\s*\*\*Situação:\*\* ([^\n]+)\n\n```[^\n]+\n.+?\n```\n\n\*\*O que observar:\*\* ([^\n]+)\s*", exemplo, re.S
+        )
+        if not m_ex:
+            erro(onde, '"Exemplo de uso" deve ter só Situação, um bloco de comando e O que observar, nessa ordem')
+        else:
+            if len(re.findall(r"[.!?](?:\s|$)", m_ex.group(1))) != 1:
+                erro(onde, "a Situação do exemplo deve ter uma frase")
+            if len(m_ex.group(2).split()) > 40:
+                erro(onde, '"O que observar" com mais de 40 palavras')
+            if len(("**Exemplo de uso:**" + exemplo).split()) > 90:
+                erro(onde, '"Exemplo de uso" com mais de 90 palavras')
 
         if QUADRO in limpo:
             avulsas_fichas.add(ancora)

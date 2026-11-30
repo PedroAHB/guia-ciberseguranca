@@ -58,16 +58,15 @@ theHarvester -d [dominio.com] -b [fonte_ou_all] -l [limite_de_resultados]
 theHarvester -d [dominio.com] -b all -l 500 -f [nome_do_arquivo_de_saida]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Em um engajamento de *Penetration Testing* modalidade *Black Box* contra a organização "alvo.com", o analista necessita mapear a superfície de ataque externa e identificar um padrão de nomenclatura de e-mails corporativos (ex: *nome.sobrenome@alvo.com*). O objetivo é alimentar uma futura campanha de *password spraying* ou engenharia social, sem disparar alertas nos *firewalls* da organização.
-- **Comando Executado:**
+**Situação:** Conferir o que fontes públicas mostram sobre um domínio seu.
 
 ```bash
-theHarvester -d alvo.com -b all -l 500 -f recon_alvo_inicial
+theHarvester -d site.example -b all -l 500 -f resultado_inicial
 ```
 
-- **Resultado Esperado:** O comando consultará todas as fontes públicas disponíveis (all), limitando a busca a 500 resultados por fonte de pesquisa, e salvará a saída estruturada nos formatos XML e JSON no arquivo recon_alvo_inicial, contendo os e-mails e subdomínios vinculados a "alvo.com".
+**O que observar:** A lista de subdomínios, endereços IP e e-mails encontrados, também salva em XML e JSON; confirme cada item, porque as fontes podem estar desatualizadas.
 
 ## 1.2 Recon-ng — v5.1.2 { #12-recon-ng }
 
@@ -129,22 +128,20 @@ options set SOURCE [alvo.com]
 run
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante a fase de reconhecimento de uma infraestrutura baseada em nuvem, é necessário identificar todos os subdomínios de uma organização e verificar se algum está associado a serviços de armazenamento expostos. O analista utiliza o recon-ng para centralizar as descobertas em um único banco de dados, facilitando a exportação posterior para ferramentas de análise de vulnerabilidades.
-- **Comandos Executados:**
+**Situação:** Procurar subdomínios de um domínio seu e guardar os resultados em um espaço de trabalho.
 
-```bash
-recon-ng
-workspaces create auditoria_nuvem
+```text title="Console do recon-ng"
+workspaces create auditoria_propria
 marketplace install recon/domains-hosts/brute_hosts
 modules load recon/domains-hosts/brute_hosts
-options set SOURCE alvo.com
+options set SOURCE site.example
 run
 show hosts
 ```
 
-- **Resultado Esperado:** O framework realizará ataques de força bruta no DNS (via dicionário) para identificar hosts ativos. Os resultados (nomes de host e endereços IP) serão automaticamente inseridos na tabela `hosts` do banco de dados do workspace `auditoria_nuvem`, prontos para serem utilizados por outros módulos de geolocalização ou busca de e-mails.
+**O que observar:** A tabela `hosts`, com nomes e endereços encontrados; este módulo faz consultas DNS ativas.
 
 ## 1.3 OWASP Amass — v5.1.1 { #13-owasp-amass }
 
@@ -197,16 +194,15 @@ amass intel -asn [NUMERO_ASN]
 amass track -d [dominio.com]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Em um ciclo de auditoria contínua integrada a uma esteira DevSecOps, o objetivo é mapear exaustivamente a infraestrutura da organização "alvo.com". O escopo (*White Box*) permite interação direta, e o analista necessita descobrir subdomínios subjacentes, resolver seus IPs correspondentes e armazenar a saída em um diretório específico para alimentar *pipelines* subsequentes de varredura de portas (ex: Nmap).
-- **Comando Executado:**
+**Situação:** Levantar, sem consultas diretas, os subdomínios de um domínio seu.
 
 ```bash
-amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
+amass enum -passive -d site.example
 ```
 
-- **Resultado Esperado:** O Amass acionará resoluções de DNS com listas de permutações e força bruta, consultará *logs* de transparência de certificados e APIs, armazenando a topologia resultante estruturada (incluindo o banco em formato JSON e *logs* de texto) dentro do diretório ./recon_amass_alvo.
+**O que observar:** A lista de nomes encontrados em fontes de terceiros; compare com os subdomínios que você conhece para achar ativos esquecidos.
 
 ## 1.4 Maltego — v4.12.1 { #14-maltego }
 
@@ -284,11 +280,15 @@ maltego-trx start [nome_do_projeto]
 python3 project.py local [nome_do_transform] [valor_da_entidade]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante o reconhecimento de um domínio corporativo de uma organização, a equipe de cibersegurança necessita correlacionar a infraestrutura pública com possíveis credenciais vazadas e identificar relações societárias expostas que possam servir como vetores para campanhas de *phishing* ou comprometimento de contas (*Account Takeover*).
-- **Execução Prática:** O analista insere a entidade Domain com o valor "alvo.com" no centro do grafo. Em seguida, seleciona o nó e executa simultaneamente as transformações To Email address [theHarvester] e To DNS Name [Find sub-domains]. Selecionando as entidades de e-mail resultantes, executa o *transform* To Breach [Have I Been Pwned].
-- **Resultado Esperado:** O sistema renderizará uma árvore visual ramificando o domínio primário em diversos subdomínios e endereços de e-mail funcionais. Adicionalmente, conectará os e-mails a nós que representam incidentes de vazamento de dados documentados (com datas e tipos de dados expostos), fornecendo insumos empíricos e imediatos para a continuidade da auditoria de segurança.
+**Situação:** Ver em um grafo as relações de um domínio seu.
+
+```bash
+maltego
+```
+
+**O que observar:** Ao inserir uma entidade *Domain* e executar transformações, o grafo mostra subdomínios, e-mails e outros itens ligados a ela.
 
 ## 1.5 SpiderFoot — v4.0 { #15-spiderfoot }
 
@@ -340,8 +340,12 @@ spiderfoot -M
 spiderfoot -s alvo.com -m sfp_s3bucket,sfp_whois,sfp_googlemaps -o csv > resultados_recon.csv
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Um analista de infraestrutura precisa identificar buckets S3 da Amazon Web Services (AWS) que possam estar associados ao domínio "alvo.com" e verificar se há exposição de dados sensíveis ou arquivos de configuração críticos.
-- **Execução Prática:** O analista inicia o SpiderFoot, seleciona o alvo e ativa especificamente o módulo sfp_s3bucket.
-- **Resultado Esperado:** O SpiderFoot realizará buscas exaustivas por nomes de buckets que sigam o padrão do domínio alvo. Caso identificados, o analista poderá verificar se o acesso público está habilitado, prevenindo um potencial vazamento de dados antes que seja explorado por agentes maliciosos.
+**Situação:** Iniciar a interface web para pesquisar um domínio seu.
+
+```bash
+spiderfoot -l 127.0.0.1:5001
+```
+
+**O que observar:** Em `http://127.0.0.1:5001`, crie uma varredura e acompanhe os resultados por tipo de dado e nos gráficos de relacionamento.

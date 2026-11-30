@@ -67,19 +67,16 @@ sudo aireplay-ng --deauth [numero_de_pacotes] -a [MAC_do_roteador] -c [MAC_do_cl
 aircrack-ng [arquivo_captura.cap] -w [wordlist.txt]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Em uma auditoria de segurança física autorizada, o analista precisa validar a robustez da senha da rede Wi-Fi corporativa protegida por WPA2-PSK ("RedeCorp_5G"), capturando o *handshake* de autenticação de um dispositivo cliente já conectado e submetendo-o a um ataque de dicionário direcionado (gerado previamente via [Crunch](08-criptoanalise-senhas.md#83-crunch)).
-- **Comandos Executados:**
+**Situação:** Observar as redes Wi-Fi ao redor com uma placa própria em modo monitor.
 
 ```bash
 sudo airmon-ng start wlan0
-sudo airodump-ng --bssid AA:BB:CC:DD:EE:FF --channel 6 -w captura_corp wlan0mon
-sudo aireplay-ng --deauth 10 -a AA:BB:CC:DD:EE:FF -c 11:22:33:44:55:66 wlan0mon
-aircrack-ng captura_corp-01.cap -w wordlist_techcorp_wifi.txt
+sudo airodump-ng wlan0mon
 ```
 
-- **Resultado Esperado:** A desautenticação forçará o cliente a se reconectar automaticamente, momento em que o airodump-ng capturará com sucesso o *4-way handshake* (indicado no cabeçalho superior da tela de captura). O aircrack-ng então testará cada senha candidata da *wordlist* contra o *handshake*, derivando a chave PMK correspondente. Ao encontrar a correspondência, exibirá a mensagem "KEY FOUND!" seguida da senha em texto claro da rede Wi-Fi.
+**O que observar:** O nome, o canal, a força do sinal e o tipo de criptografia de cada rede; redes com WEP ou abertas merecem correção.
 
 ## 9.2 Wifite — v2.8.1 { #92-wifite }
 
@@ -132,11 +129,15 @@ sudo wifite --wps
 sudo wifite --all --kill
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante uma avaliação de segurança física em um perímetro corporativo com múltiplos pontos de acesso Wi-Fi visíveis (redes corporativas, redes de convidados e possíveis roteadores de IoT mal configurados), o analista precisa de uma abordagem rápida e automatizada para identificar qual das redes disponíveis representa o vetor de ataque mais fácil, sem gastar tempo analisando manualmente cada uma.
-- **Execução Prática:** O analista executa sudo wifite, aguardando a listagem de todas as redes detectadas ordenadas por intensidade de sinal. Identificando visualmente que uma das redes ("IoT_Camera_Setup") possui o protocolo WPS habilitado (indicador de alta probabilidade de sucesso), seleciona-a diretamente pelo número correspondente no menu interativo.
-- **Resultado Esperado:** O Wifite identificará automaticamente a vulnerabilidade WPS, executará um ataque *Pixie-Dust* (exploração de aleatoriedade criptográfica fraca na implementação) contra o roteador. Em caso de sucesso, exibirá diretamente no terminal tanto o PIN de 8 dígitos do WPS quanto a senha WPA2-PSK em texto claro derivada, sem exigir qualquer ataque de força bruta prolongado contra a senha propriamente dita.
+**Situação:** Avaliar apenas o seu próprio roteador de testes.
+
+```bash
+sudo wifite --bssid AA:BB:CC:DD:EE:FF
+```
+
+**O que observar:** Os testes executados e o resultado de cada um; se o WPS ou a senha forem fracos, o relatório da sessão mostra onde corrigir.
 
 ## 9.3 Kismet — 2025-09-R1 { #93-kismet }
 
@@ -188,8 +189,12 @@ sudo kismet -c [interface_wifi] -c [interface_bluetooth]
 curl -s http://localhost:2501/devices/all_devices.json -u [usuario]:[senha]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante uma auditoria de segurança física contínua em um escritório corporativo, a equipe de segurança suspeita da presença de um *rogue access point* — um ponto de acesso não autorizado, possivelmente instalado maliciosamente por um insider, imitando o SSID legítimo da rede corporativa para capturar credenciais de funcionários desavisados (*Evil Twin*).
-- **Execução Prática:** O analista posiciona um dispositivo com o Kismet em execução contínua (sudo kismet -c wlan1mon) em um local central do escritório, monitorando passivamente por um período de 24 horas. Periodicamente, acessa a interface web em http://localhost:2501 para revisar os alertas gerados automaticamente pelo motor de detecção de anomalias.
-- **Resultado Esperado:** O Kismet identificará e alertará sobre duas redes distintas fisicamente (endereços MAC/BSSID diferentes) transmitindo exatamente o mesmo SSID corporativo, classificando o evento como uma possível anomalia de *Evil Twin*. O relatório incluirá o endereço MAC do dispositivo suspeito, a intensidade do sinal (permitindo estimativa de localização física) e o histórico temporal de sua atividade, fornecendo evidências concretas para uma investigação de segurança física subsequente.
+**Situação:** Monitorar de forma passiva as redes sem fio do seu ambiente.
+
+```bash
+sudo kismet -c wlan0
+```
+
+**O que observar:** Em `http://localhost:2501`, a lista de redes e dispositivos e os alertas, como redes com o mesmo nome em equipamentos diferentes.

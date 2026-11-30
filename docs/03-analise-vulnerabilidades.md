@@ -63,16 +63,15 @@ nuclei -l [hosts.txt] -json-export [resultados.json]
 nuclei -u [alvo.com] -tags cve,exposure -severity critical,high
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** No contexto de uma esteira DevSecOps, um novo *deploy* de uma aplicação web (*release candidate*) acaba de ser provisionado no ambiente de *staging* ([https://staging.alvo.com](https://staging.alvo.com)). Antes de promover o código para produção, o analista automatiza o Nuclei no *pipeline* para garantir que não haja arquivos de ambiente expostos (como .env ou .git) e que a aplicação não esteja vulnerável a falhas críticas recém-descobertas.
-- **Comando Executado:**
+**Situação:** Verificar um ambiente de testes seu, com foco em configurações e CVEs.
 
 ```bash
-nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medium -o relatorio_nuclei_staging.txt
+nuclei -u https://staging.site.example -tags config,cve -severity critical,high,medium -o relatorio_nuclei.txt
 ```
 
-- **Resultado Esperado:** O Nuclei compilará os *templates* que correspondam às *tags* e severidades solicitadas e disparará requisições simultâneas contra o ambiente de *staging*. Caso encontre, por exemplo, um diretório .git exposto ou um painel de administração vulnerável a uma CVE específica, a correspondência será validada (evitando falsos positivos) e registrada no arquivo relatorio_nuclei_staging.txt, podendo acionar o bloqueio automático do *deploy* na esteira de CI/CD.
+**O que observar:** Cada linha traz o modelo acionado, a severidade e o endereço; confirme manualmente antes de tratar como falha.
 
 ## 3.2 Nessus — v10.12.1 { #32-nessus }
 
@@ -143,11 +142,15 @@ sudo systemctl enable nessusd
 sudo /opt/nessus/sbin/nessuscli update
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Uma instituição financeira necessita validar se a sua infraestrutura interna (10.50.0.0/24) está em estrita conformidade com as diretrizes do PCI-DSS antes de uma auditoria oficial externa. É imperativo atestar a ausência de protocolos legados (como SMBv1 ou Telnet), validar políticas de expiração de senhas e garantir o *patching* de 100% dos *hosts*. O uso de *exploits* é terminantemente proibido para evitar *downtime*.
-- **Execução Prática:** O analista acessa a interface web no localhost, cria uma varredura utilizando o *template* "PCI-DSS Network Scan", insere as credenciais de um usuário com privilégios de leitura no domínio do *Active Directory* e define a sub-rede alvo.
-- **Resultado Esperado:** O Nessus autenticará silenciosamente via SMB/WMI em cada servidor, lerá as chaves de registro e as políticas de grupo local. Ao concluir, entregará um relatório de auditoria segmentando falhas de *software* (CVEs pendentes) de violações de política (ex: ausência de bloqueio de conta após 5 tentativas falhas), exigidas pelo padrão PCI.
+**Situação:** Iniciar o serviço para avaliar máquinas do seu laboratório.
+
+```bash
+sudo systemctl start nessusd
+```
+
+**O que observar:** Em `https://localhost:8834`, crie uma varredura a partir de um modelo e veja os resultados agrupados por severidade e por máquina.
 
 ## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.34 { #33-openvas-greenbone-vulnerability-management }
 
@@ -227,11 +230,15 @@ sudo gvm-start
 sudo gvm-check-setup
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Em um engajamento *White Box*, o analista necessita validar se um bloco de servidores Linux da DMZ (192.168.50.0/24) está vulnerável a falhas de escalonamento de privilégio local ou se possui bibliotecas do sistema desatualizadas (ex: OpenSSL vulnerável). O escopo exige evidências concretas, não apenas inferências baseadas em portas abertas.
-- **Execução Prática:** O analista garante que os serviços estão ativos executando sudo gvm-start. No navegador corporativo, acessa [https://127.0.0.1:9392](https://127.0.0.1:9392). Navega até a seção de configurações e adiciona chaves SSH privadas no gerenciador de credenciais (*Credentials*). Em seguida, cria um escopo (*Target*) apontando para 192.168.50.0/24, associa a credencial SSH previamente cadastrada e inicia uma tarefa (*Task*) de varredura com o perfil "Full and fast".
-- **Resultado Esperado:** O motor OSPd efetuará login SSH legítimo em cada máquina, rodará comandos locais (como consultas ao gerenciador de pacotes dpkg ou rpm) e validará o estado real do sistema. A interface web processará esses dados e disponibilizará um relatório em PDF ou XML pontuando os CVEs confirmados e os respectivos *links* de mitigação do fornecedor.
+**Situação:** Iniciar os serviços para avaliar máquinas do seu laboratório.
+
+```bash
+sudo gvm-start
+```
+
+**O que observar:** Em `https://127.0.0.1:9392`, crie um alvo e uma tarefa; o relatório lista vulnerabilidades com a nota CVSS e a correção sugerida.
 
 ## 3.4 Nikto — v2.6.0 { #34-nikto }
 
@@ -285,13 +292,12 @@ nikto -h [http://alvo.com] -Tuning 1,2,3
 nikto -h [http://alvo.com] -Format htm -o [relatorio_web.html]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Em um engajamento de *Penetration Testing*, a equipe de infraestrutura do cliente subiu às pressas um servidor web Apache legado (10.0.30.15) para hospedar uma intranet temporária. Antes de tentar explorar os formulários de login da aplicação, o analista decide validar se os administradores deixaram arquivos de configuração críticos, *scripts* de teste do Apache ou páginas de documentação acessíveis na raiz do servidor.
-- **Comando Executado:**
+**Situação:** Conferir a configuração de um servidor web do seu laboratório.
 
 ```bash
-nikto -h http://10.0.30.15 -Tuning 1,2,3 -Format txt -o relatorio_nikto_intranet.txt
+nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 ```
 
-- **Resultado Esperado:** O Nikto disparará suas baterias de teste sem evasão. O *output* indicará que o cabeçalho X-Content-Type-Options não está definido e revelará a existência de um arquivo /phpinfo.php esquecido na raiz do servidor (expondo variáveis de ambiente e o *path* absoluto do sistema de arquivos). Todas as ocorrências serão salvas e indexadas no arquivo relatorio_nikto_intranet.txt para inclusão como apontamento de baixa/média severidade no relatório executivo.
+**O que observar:** Cabeçalhos ausentes, arquivos expostos e versões antigas; cada item precisa ser confirmado.

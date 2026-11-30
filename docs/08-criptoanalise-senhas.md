@@ -66,16 +66,15 @@ hashcat -m [modo_hash] -a 3 [arquivo_hashes.txt] ?u?l?l?l?l?l?d?d
 hashcat -m [modo_hash] [arquivo_hashes.txt] --show
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Após extrair o hash NTLM de um usuário de domínio (via [Mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz)) que não pôde ser explorado diretamente por *Pass-the-Hash* devido a restrições de *Protected Users*, o analista precisa recuperar a senha em texto claro. A política de senhas da organização exige complexidade mínima, mas os colaboradores tendem a seguir padrões previsíveis (palavra capitalizada + ano).
-- **Comando Executado:**
+**Situação:** Avaliar a força de senhas de teste a partir de *hashes* NTLM que você criou.
 
 ```bash
-hashcat -m 1000 hash_ntlm_extraido.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule
+hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 ```
 
-- **Resultado Esperado:** O Hashcat carregará a GPU disponível, aplicando cada uma das 64 regras de mutação do arquivo best64.rule sobre cada palavra da *wordlist* rockyou.txt, testando variações como "Empresa2024!" ou "empresa2024". Ao encontrar a correspondência exata com o hash NTLM fornecido, a senha em texto claro será exibida diretamente no terminal e persistida no arquivo de *potfile* padrão da ferramenta para consulta futura via --show.
+**O que observar:** A velocidade, o progresso e, ao final, quantos *hashes* foram recuperados; senhas encontradas rapidamente são fracas.
 
 ## 8.2 John the Ripper — v1.9.0-Jumbo-1 { #82-john-the-ripper }
 
@@ -133,17 +132,16 @@ john --wordlist=[wordlist.txt] [arquivo_de_hashes.txt]
 john --show [arquivo_de_hashes.txt]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante a fase de pós-exploração em um servidor Linux, o analista obtém acesso de leitura aos arquivos /etc/passwd e /etc/shadow (via uma falha de permissão local). O objetivo é recuperar a senha em texto claro do usuário root ou de outra conta privilegiada armazenada nesses arquivos, para uso posterior em outros serviços da rede (dado o comum reaproveitamento de senhas).
-- **Comandos Executados:**
+**Situação:** Avaliar senhas de contas de teste de uma máquina Linux sua.
 
 ```bash
-unshadow passwd.txt shadow.txt > hashes_servidor.txt
-john --wordlist=/usr/share/wordlists/rockyou.txt hashes_servidor.txt
+unshadow passwd.txt shadow.txt > hashes_teste.txt
+john --wordlist=senhas_teste.txt hashes_teste.txt
 ```
 
-- **Resultado Esperado:** O John identificará automaticamente o algoritmo de *hash* (ex: SHA-512 *crypt*, indicado pelo prefixo $6$ no arquivo *shadow*) e testará cada entrada da *wordlist* rockyou.txt contra os hashes combinados. Ao concluir, o comando john --show hashes_servidor.txt exibirá diretamente no terminal a lista de contas cujas senhas foram recuperadas com sucesso, no formato usuario:senha_em_texto_claro.
+**O que observar:** O formato de *hash* identificado e as senhas encontradas, ao lado do nome da conta.
 
 ## 8.3 Crunch — v3.6 { #83-crunch }
 
@@ -199,13 +197,12 @@ crunch 6 8 abcdefghijklmnopqrstuvwxyz0123456789 | hashcat -m [modo_hash] [arquiv
 crunch 8 8 -t Empresa%%%% --stats
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Através de engenharia social e OSINT prévio, o analista descobriu que a política de senha da rede Wi-Fi corporativa da empresa "TechCorp" segue rigorosamente o padrão nome_da_empresa seguido de 4 dígitos numéricos (ex: TechCorp2024). O objetivo é gerar uma *wordlist* extremamente direcionada e compacta (em vez de uma genérica massiva) para uso subsequente em um ataque de quebra do *handshake* WPA2 capturado via [Aircrack-ng](09-auditoria-redes-wireless.md#91-aircrack-ng).
-- **Comando Executado:**
+**Situação:** Gerar uma lista pequena com um prefixo fixo e três dígitos.
 
 ```bash
-crunch 10 10 -t TechCorp%%%% -o wordlist_techcorp_wifi.txt
+crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 ```
 
-- **Resultado Esperado:** O Crunch gerará instantaneamente um arquivo compacto contendo exatas 10.000 combinações (de TechCorp0000 a TechCorp9999), fixando o prefixo "TechCorp" e permutando exclusivamente os 4 últimos dígitos numéricos. Esse arquivo, drasticamente menor e mais direcionado que uma *wordlist* genérica de milhões de entradas, será utilizado como entrada direta para o Aircrack-ng, aumentando exponencialmente a velocidade e a probabilidade de sucesso da quebra da senha Wi-Fi.
+**O que observar:** O tamanho do arquivo e o total de 1.000 combinações, informados antes da geração, de `Exemplo000` a `Exemplo999`.

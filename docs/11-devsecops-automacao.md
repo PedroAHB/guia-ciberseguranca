@@ -83,16 +83,15 @@ trivy config [caminho_do_diretorio_iac]
 trivy image --exit-code 1 --severity CRITICAL -f json -o [relatorio.json] [nome_da_imagem:tag]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Antes de publicar uma nova imagem de contêiner (api-pagamentos:v2.3) no registro de produção, a esteira de CI/CD precisa garantir automaticamente que a imagem não contenha vulnerabilidades críticas conhecidas em suas dependências de base ou de aplicação, interrompendo o *pipeline* imediatamente caso alguma seja encontrada.
-- **Comando Executado:**
+**Situação:** Verificar uma imagem de contêiner sua antes de publicá-la.
 
 ```bash
-trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
+trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 ```
 
-- **Resultado Esperado:** O Trivy extrairá e analisará cada camada da imagem, exibindo uma tabela detalhada de vulnerabilidades encontradas (incluindo o pacote afetado, a versão instalada, a versão corrigida e o identificador CVE). Caso qualquer vulnerabilidade de severidade CRITICAL ou HIGH seja identificada, o comando retornará o código de saída 1, provocando a falha automática (*fail*) da etapa correspondente no *pipeline* de CI/CD e bloqueando a promoção da imagem vulnerável para produção.
+**O que observar:** A tabela com pacote, versão instalada, versão corrigida e CVE; o código de saída 1 indica que algo foi encontrado.
 
 ## 11.2 Checkov — v3.3.8 { #112-checkov }
 
@@ -162,16 +161,15 @@ checkov -d [caminho_do_diretorio] --skip-check [ID_da_verificacao]
 checkov -d [caminho_do_diretorio] --framework terraform --compact
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Antes de aplicar (terraform apply) um novo módulo de infraestrutura que provisiona um *bucket* de armazenamento S3 e um banco de dados RDS na AWS, a equipe de DevSecOps precisa garantir automaticamente, dentro do *pipeline* de revisão de *Pull Requests*, que nenhum recurso seja provisionado com configurações de segurança inadequadas (ex: *bucket* público ou banco sem criptografia).
-- **Comando Executado:**
+**Situação:** Revisar arquivos Terraform de um projeto seu.
 
 ```bash
 checkov -d ./infraestrutura_terraform --compact
 ```
 
-- **Resultado Esperado:** O Checkov analisará estaticamente todos os arquivos .tf do diretório, exibindo um resumo compacto indicando, por exemplo, a falha na verificação "CKV_AWS_18: Ensure the S3 bucket has access logging configured" e "CKV_AWS_16: Ensure that RDS instances have encryption enabled". Essas falhas, identificadas antes do provisionamento real, permitem que o desenvolvedor corrija o código Terraform diretamente no *Pull Request*, evitando a criação de infraestrutura vulnerável em produção.
+**O que observar:** O total de verificações aprovadas e reprovadas e, para cada reprovação, o identificador, o arquivo e as linhas.
 
 ## 11.3 Semgrep — v1.170.0 { #113-semgrep }
 
@@ -243,16 +241,15 @@ semgrep --config auto --baseline-commit [hash_do_commit_base]
 semgrep --config auto --sarif -o [relatorio.sarif] [caminho_do_diretorio]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Uma equipe de desenvolvimento precisa incorporar uma verificação automatizada de segurança de código diretamente no *Pull Request* de um repositório Python, detectando especificamente o uso perigoso da função eval() com entradas potencialmente controláveis pelo usuário, uma prática que introduz risco crítico de execução arbitrária de código.
-- **Comando Executado:**
+**Situação:** Analisar o código Python de um projeto seu.
 
 ```bash
 semgrep --config p/python --config p/owasp-top-ten ./src
 ```
 
-- **Resultado Esperado:** O Semgrep percorrerá recursivamente o diretório ./src, e ao encontrar uma linha de código como eval(input_do_usuario), reportará uma descoberta (*finding*) indicando a regra violada (ex: python.lang.security.audit.eval-detected), a severidade (ERROR), o número exato da linha no arquivo e uma descrição educativa da vulnerabilidade, permitindo que o desenvolvedor corrija a falha antes mesmo da aprovação e *merge* do código na branch principal.
+**O que observar:** Cada achado traz a regra, o arquivo, a linha e a explicação do problema.
 
 ## 11.4 Pipeline integrado no GitHub Actions
 

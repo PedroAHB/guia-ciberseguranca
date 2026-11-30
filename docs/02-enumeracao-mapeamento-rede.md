@@ -67,16 +67,15 @@ sudo nmap -A [alvo_ou_IP]
 sudo nmap -sS -p- -sV [alvo_ou_IP] -oA [nome_do_arquivo_saida]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante um engajamento de *Internal Pentest*, o analista obteve acesso à VLAN corporativa interna de servidores (10.0.5.0/24). A prioridade é mapear rapidamente todos os *hosts* vivos, descobrir todas as portas TCP abertas e identificar as versões exatas dos serviços para posterior pesquisa de *exploits* no Metasploit, garantindo que os artefatos fiquem salvos para documentação.
-- **Comando Executado:**
+**Situação:** Fazer o inventário dos serviços de uma rede do seu laboratório.
 
 ```bash
-sudo nmap -sS -p- -sV -O --min-rate 1000 10.0.5.0/24 -oA recon_interna_vlan5
+sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 ```
 
-- **Resultado Esperado:** O comando enviará pacotes SYN massivos de forma assíncrona (garantindo o envio mínimo de 1000 pacotes por segundo via --min-rate) para todas as 65.535 portas (-p-) de cada IP vivo na sub-rede. Ele aplicará assinaturas para descobrir o Sistema Operacional (-O) e as versões dos serviços (-sV). O resultado será exportado em três formatos distintos (XML, formato Nmap e formato *Grepable*) utilizando o prefixo recon_interna_vlan5, facilitando a integração contínua na esteira de auditoria.
+**O que observar:** Para cada dispositivo, as portas abertas e a versão de cada serviço; o resultado também fica salvo em três formatos.
 
 ## 2.2 Masscan — v1.3.2 { #22-masscan }
 
@@ -123,16 +122,15 @@ sudo masscan -p[porta] [bloco_IP_ou_CIDR] --rate=[numero_de_pacotes]
 sudo masscan --top-ports 100 10.0.0.0/8 192.168.0.0/16 --rate=100000 -oG [arquivo.grep]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante um engajamento de *Red Teaming* ou análise de superfície de ataque externa de um grande provedor de serviços, o analista recebe um escopo abrangendo um bloco de endereços /16 (65.536 IPs). O objetivo primário e imediato é identificar todos os *hosts* que possuem serviços de administração remota expostos para a internet (RDP - 3389 e SSH - 22), operando em velocidade máxima antes de aplicar varreduras de vulnerabilidades mais lentas (via [Nmap](#21-nmap-network-mapper)).
-- **Comando Executado:**
+**Situação:** Verificar duas portas em toda a rede do seu laboratório, com ritmo controlado.
 
 ```bash
-sudo masscan -p22,3389 198.18.0.0/16 --rate=50000 -oG recon_massivo_admin.grep
+sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 ```
 
-- **Resultado Esperado:** O Masscan processará todos os endereços do bloco /16 focado estritamente nas portas 22 e 3389, transmitindo a uma taxa constante de 50.000 pacotes por segundo. A execução será concluída em poucos segundos. Os IPs que responderem positivamente terão seus registros (IP e porta aberta) salvos no arquivo recon_massivo_admin.grep, fornecendo uma sub-lista de alvos refinada para a próxima etapa da auditoria.
+**O que observar:** As portas abertas encontradas e o progresso da varredura; o arquivo gerado pode ser lido por outras ferramentas.
 
 ## 2.3 Netdiscover — v0.21 { #23-netdiscover }
 
@@ -179,16 +177,15 @@ sudo netdiscover -i [interface] -r [bloco_IP_ou_CIDR]
 sudo netdiscover -p -i [interface]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Em um engajamento de *Physical Penetration Testing* ou após comprometer um dispositivo na rede interna (ex: via *pivot* de uma máquina Windows), o analista precisa mapear os *hosts* da VLAN corporativa 192.168.10.0/24. O ambiente possui um IPS rigoroso (*Intrusion Prevention System*) que bloqueia varreduras ICMP/TCP de imediato. A prioridade é obter uma lista silenciosa de endereços IP e MACs vivos antes de lançar ataques direcionados.
-- **Comando Executado:**
+**Situação:** Descobrir dispositivos da rede do seu laboratório apenas escutando o tráfego.
 
 ```bash
 sudo netdiscover -p -i eth0
 ```
 
-- **Resultado Esperado:** A placa de rede eth0 entrará em modo promíscuo, escutando passivamente os anúncios ARP pela rede sem transmitir um único pacote. A ferramenta construirá em tempo real uma tabela contendo os IPs, endereços MAC associados e o fabricante do *hardware* de cada *host* ativo na rede que esteja transmitindo dados.
+**O que observar:** A tabela cresce com IP, MAC e fabricante conforme os dispositivos se comunicam; nenhum pacote é enviado.
 
 ## 2.4 Legion — v0.7.0 { #24-legion }
 
@@ -233,8 +230,12 @@ sudo netdiscover -p -i eth0
 sudo legion
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Um auditor de segurança recebe um escopo de 50 servidores corporativos mesclados (Windows e Linux). Para otimizar o tempo de *assessment* e evitar a digitação manual de dezenas de comandos para cada serviço descoberto (ex: mapeamento SMB, *fuzzing* web, tentativas de login anônimo via FTP), ele opta por uma abordagem orquestrada que centralize os dados para facilitar a escrita do relatório final.
-- **Execução Prática:** O analista abre o terminal e executa sudo legion. Na interface gráfica, adiciona a sub-rede 10.0.10.0/24 ao escopo e inicia uma varredura padrão.
-- **Resultado Esperado:** O Legion executará o Nmap em *background*. Assim que descobrir, por exemplo, a porta 445 aberta em um *host*, ele automaticamente ativará *scripts* NSE do Nmap para enumeração de SMB e rodará o enum4linux contra aquele IP específico. O analista poderá navegar pela GUI e clicar no *host* para ler os resultados estruturados de todas essas ferramentas simultaneamente em um único painel.
+**Situação:** Analisar uma rede do seu laboratório em interface gráfica.
+
+```bash
+sudo legion
+```
+
+**O que observar:** Ao adicionar a rede ao escopo, os dispositivos aparecem com suas portas e serviços, e cada ferramenta acionada mostra a própria saída.

@@ -63,11 +63,15 @@ burpsuite
 java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-file=[config.json] --unpause-spider-and-scanner
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante uma auditoria de segurança em uma aplicação de *e-commerce*, o analista precisa validar se o fluxo de checkout é vulnerável a manipulação de preços (*price tampering*) ou a *Insecure Direct Object References* (IDOR), alterando o identificador de pedido de outro cliente para visualizar dados sensíveis não autorizados.
-- **Execução Prática:** O analista configura o navegador para rotear o tráfego pelo *proxy* local (127.0.0.1:8080) do Burp Suite e realiza a navegação normal pela loja até a etapa de finalização de compra. A requisição de confirmação do pedido é capturada na aba *Proxy*, enviada ao *Repeater* (Ctrl+R), e o parâmetro order_id é manualmente alterado para o valor de um pedido pertencente a outro usuário.
-- **Resultado Esperado:** Caso a aplicação não valide corretamente a propriedade do recurso (falha de *Broken Access Control*), o servidor retornará o código HTTP 200 juntamente com os dados completos do pedido de terceiros (endereço, itens e valores), confirmando a vulnerabilidade de IDOR para inclusão imediata no relatório de risco crítico.
+**Situação:** Observar as requisições de uma aplicação de testes sua.
+
+```bash
+burpsuite
+```
+
+**O que observar:** Com o navegador usando o *proxy* `127.0.0.1:8080`, cada requisição aparece na aba *Proxy* e pode ser repetida e alterada no *Repeater*.
 
 ## 4.2 ZAP (Zed Attack Proxy) — v2.17.0 { #42-zap-zed-attack-proxy }
 
@@ -139,16 +143,15 @@ zap.sh -cmd -autorun [plano_automacao.yaml]
 zap.sh -daemon -host 127.0.0.1 -port 8090 -config api.key=[chave_api]
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Uma equipe de DevSecOps precisa incorporar uma verificação de segurança dinâmica (DAST) automatizada ao *pipeline* de integração contínua, garantindo que nenhuma *build* seja promovida ao ambiente de produção caso vulnerabilidades de severidade alta sejam introduzidas na aplicação (https://staging.alvo.com), sem exigir intervenção manual de um analista.
-- **Comando Executado:**
+**Situação:** Fazer uma análise rápida de um ambiente de testes seu pelo terminal.
 
 ```bash
-zap.sh -cmd -quickurl https://staging.alvo.com -quickprogress -quickout relatorio_zap_staging.xml
+zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout relatorio_zap.html
 ```
 
-- **Resultado Esperado:** O ZAP executará em modo *headless* o rastreamento completo da aplicação seguido da varredura ativa padrão, exibindo o progresso percentual em tempo real no terminal (-quickprogress). Ao término, o relatório estruturado em XML será gerado, permitindo que um *script* subsequente na esteira de CI/CD analise a severidade dos achados e determine automaticamente a aprovação ou reprovação (*fail the build*) do *deploy*.
+**O que observar:** O progresso no terminal e, ao final, um relatório com os alertas por nível de risco.
 
 ## 4.3 SQLmap — v1.10.6 { #43-sqlmap }
 
@@ -202,17 +205,15 @@ sqlmap -u [http://alvo.com/pagina.php?id=1] -D [nome_do_banco] --tables
 sqlmap -u [http://alvo.com/pagina.php?id=1] -D [banco] -T [tabela] --dump --tamper=space2comment
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Durante a auditoria de uma aplicação de portal de notícias, o analista identifica que o parâmetro id na URL de exibição de artigos (http://alvo.com/noticia.php?id=15) retorna comportamentos distintos ao ser manipulado com aspas simples, sugerindo uma potencial injeção SQL cega (*blind*). O objetivo é confirmar a falha e extrair a tabela de credenciais administrativas sem interromper a disponibilidade do serviço.
-- **Comandos Executados:**
+**Situação:** Conferir se um parâmetro de uma aplicação vulnerável do seu laboratório permite injeção de SQL.
 
 ```bash
-sqlmap -u "http://alvo.com/noticia.php?id=15" --batch --dbs
-sqlmap -u "http://alvo.com/noticia.php?id=15" -D portal_noticias -T usuarios_admin --dump
+sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 ```
 
-- **Resultado Esperado:** O SQLmap primeiramente confirmará o vetor de injeção (provavelmente do tipo *Time-based blind*), identificará o SGBD como MySQL e listará os bancos de dados disponíveis no servidor. Na segunda execução, a ferramenta reconstruirá byte a byte o conteúdo da tabela usuarios_admin, exibindo em formato tabular no terminal os hashes de senha e nomes de usuário administrativos, prontos para uma tentativa subsequente de quebra offline via [Hashcat](08-criptoanalise-senhas.md#81-hashcat) ou [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper).
+**O que observar:** A indicação de que o parâmetro é vulnerável ou não, o tipo de injeção, o banco de dados identificado e os nomes dos bancos.
 
 ## 4.4 ffuf (Fuzz Faster U Fool) — v2.2.1 { #44-ffuf-fuzz-faster-u-fool }
 
@@ -265,13 +266,12 @@ ffuf -w [parametros.txt] -u [http://alvo.com/login] -X POST -d "FUZZ=teste" -H "
 ffuf -w [wordlist.txt] -u [http://alvo.com/FUZZ] -e .php,.bak,.zip -recursion -t 100
 ```
 
-**Exemplo Prático de Aplicação:**
+**Exemplo de uso:**
 
-- **Cenário:** Após identificar que uma aplicação retorna sistematicamente o código HTTP 200 com um corpo de resposta idêntico (tamanho fixo de 3.245 bytes) para qualquer recurso inexistente (*soft 404*), o analista precisa localizar painéis administrativos e arquivos de backup ocultos em http://alvo.com sem que os falsos positivos poluam a saída.
-- **Comando Executado:**
+**Situação:** Descobrir arquivos e diretórios de um servidor web do seu laboratório.
 
 ```bash
-ffuf -w /usr/share/wordlists/dirb/common.txt -u http://alvo.com/FUZZ -e .php,.bak -fs 3245 -t 80 -o resultado_ffuf.json -of json
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .php,.bak -o resultado_ffuf.json -of json
 ```
 
-- **Resultado Esperado:** O ffuf disparará requisições concorrentes (80 *threads*) testando cada entrada da *wordlist* com e sem as extensões especificadas, filtrando ativamente qualquer resposta cujo tamanho seja exatamente 3.245 bytes (o padrão do *soft 404*). O terminal exibirá apenas as ocorrências anômalas e legítimas (ex: /admin.php retornando 200 com tamanho de resposta distinto, ou /backup.zip retornando 403), com os resultados estruturados persistidos no arquivo resultado_ffuf.json para posterior análise e inclusão no relatório técnico.
+**O que observar:** Código, tamanho e número de palavras de cada resposta; diferenças de tamanho ajudam a separar o que existe do que não existe.
