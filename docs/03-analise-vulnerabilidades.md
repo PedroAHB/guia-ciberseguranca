@@ -14,7 +14,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 | [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
 | [SSLyze](#35-sslyze) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas | Terminal | Livre (AGPL-3.0) | Já vem instalada |
 
-## 3.1 Nuclei — v3.11.0 { #31-nuclei }
+## 3.1 Nuclei — v3.11.1 { #31-nuclei }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -33,7 +33,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 
     Desenvolvido em linguagem Go pela ProjectDiscovery, o Nuclei é um motor de varredura de vulnerabilidades arquitetado sobre um modelo de execução declarativo baseado em *templates* YAML. Diferente de *scanners* tradicionais que operam primariamente via *banner grabbing* ou heurísticas fechadas, o Nuclei executa requisições HTTP, TCP, DNS e SSL exatas e customizadas, analisando as respostas contra padrões de expressões regulares (RegEx) ou *matchers* lógicos definidos pela comunidade.
 
-    Essa abordagem de baixo nível (enviando o *payload* exato da exploração) reduz drasticamente a taxa de falsos positivos. Devido à sua altíssima concorrência e capacidade de saída em formatos estruturados (JSON), é amplamente adotado em *pipelines* de Integração e Entrega Contínuas (CI/CD) para testes de regressão de segurança.
+    Como cada modelo define a requisição e a resposta esperada, o resultado se baseia no comportamento observado, e não só na versão anunciada. A execução concorrente e a saída em JSON facilitam o uso em *pipelines* de Integração e Entrega Contínuas (CI/CD).
 
 **Principais Funcionalidades:**
 
@@ -59,7 +59,7 @@ nuclei -ut
 # Varredura básica de um único alvo utilizando todos os templates padrão
 nuclei -u [https://alvo.com]
 
-# Varredura massiva a partir de um arquivo de IPs/Domínios exportando os resultados para JSON
+# Varredura a partir de um arquivo de IPs/Domínios exportando os resultados para JSON
 nuclei -l [hosts.txt] -json-export [resultados.json]
 
 # Varredura focada estritamente em vulnerabilidades críticas e altas (CVEs e exposições)
@@ -76,7 +76,7 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 **O que observar:** Cada linha traz o modelo acionado, a severidade e o endereço; confirme manualmente antes de tratar como falha.
 
-## 3.2 Nessus — v10.12.1 { #32-nessus }
+## 3.2 Nessus — v10.12.7 { #32-nessus }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -115,16 +115,16 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 ??? info "Como funciona"
 
-    O Nessus, desenvolvido pela Tenable, é uma solução proprietária de varredura de vulnerabilidades amplamente consolidada como padrão na indústria corporativa. Em baixo nível, opera de forma arquiteturalmente análoga ao OpenVAS (que derivou de seu código *open-source* original), utilizando um motor que executa dezenas de milhares de *plugins* compilados, escritos na linguagem NASL (*Nessus Attack Scripting Language*).
+    O Nessus, desenvolvido pela Tenable, é uma solução proprietária de varredura de vulnerabilidades. Em baixo nível, opera de forma arquiteturalmente análoga ao OpenVAS (que derivou de seu código *open-source* original), utilizando um motor que executa dezenas de milhares de *plugins* compilados, escritos na linguagem NASL (*Nessus Attack Scripting Language*).
 
-    Sua distinção técnica principal reside na curadoria estrita e na telemetria global de suas assinaturas, o que lhe confere um índice de falsos positivos significativamente menor que as alternativas gratuitas. A ferramenta é projetada não apenas para inferência probabilística de CVEs via rede, mas fundamentalmente para a auditoria determinística do estado interno do sistema operacional.
+    Além de inferir CVEs pela rede, a ferramenta pode entrar no sistema com credenciais e auditar seu estado interno. Os modelos de conformidade não estão disponíveis na edição Essentials.
 
 **Principais Funcionalidades:**
 
 | Função | Para que é útil |
 | --- | --- |
 | Varreduras autenticadas | Avaliar por dentro a configuração de sistemas Windows e Linux. |
-| Auditoria de conformidade | Comparar sistemas com referências como CIS, DISA STIG, HIPAA e PCI-DSS. |
+| Auditoria de conformidade | Comparar sistemas com referências como CIS, DISA STIG, HIPAA e PCI-DSS (só nas edições pagas). |
 | Equipamentos de rede | Incluir *switches*, roteadores e *appliances* de segurança na análise. |
 | Relatórios priorizados | Decidir o que corrigir primeiro, com base no risco (VPR). |
 
@@ -143,8 +143,11 @@ sudo systemctl start nessusd
 # Habilitação do serviço para inicialização contínua junto ao boot do SO
 sudo systemctl enable nessusd
 
-# Atualização manual do banco de dados de plugins (útil para redes air-gapped)
-sudo /opt/nessus/sbin/nessuscli update
+# Atualização manual dos plugins pela internet
+sudo /opt/nessus/sbin/nessuscli update --plugins-only
+
+# Atualização sem internet, com o arquivo baixado da Tenable
+sudo /opt/nessus/sbin/nessuscli update [arquivo_plugins.tar.gz]
 ```
 
 **Exemplo de uso:**
@@ -157,7 +160,7 @@ sudo systemctl start nessusd
 
 **O que observar:** Em `https://localhost:8834`, crie uma varredura a partir de um modelo e veja os resultados agrupados por severidade e por máquina.
 
-## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.34 { #33-openvas-greenbone-vulnerability-management }
+## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.43 { #33-openvas-greenbone-vulnerability-management }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -247,7 +250,7 @@ sudo gvm-start
 
 **O que observar:** Em `https://127.0.0.1:9392`, crie um alvo e uma tarefa; o relatório lista vulnerabilidades com a nota CVSS e a correção sugerida.
 
-## 3.4 Nikto — v2.6.0 { #34-nikto }
+## 3.4 Nikto — v2.6.1 { #34-nikto }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -266,7 +269,7 @@ sudo gvm-start
 
     Desenvolvido em linguagem Perl e fundamentado na biblioteca de rede *LibWhisker*, o Nikto é um *scanner* de código aberto projetado estritamente para a auditoria infraestrutural de servidores HTTP/HTTPS (Camada 7 do modelo OSI). Diferente de ferramentas de análise dinâmica de aplicações (DAST), que testam a lógica da aplicação em execução (buscando falhas como SQLi ou XSS), o Nikto foca na configuração do *host*.
 
-    Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco de dados interno de mais de 6.700 arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Por seu volume massivo e direto de requisições, é uma ferramenta ruidosa, projetada para identificar rapidamente *low-hanging fruits* (falhas de configuração triviais).
+    Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco interno com mais de 7.000 testes de arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Pelo volume de requisições, é uma ferramenta ruidosa, voltada a falhas de configuração conhecidas.
 
 **Principais Funcionalidades:**
 
