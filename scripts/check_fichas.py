@@ -4,6 +4,8 @@ Uso: python scripts/check_fichas.py [pasta_docs]
 
 Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - título com versão e id estável, sem repetição na página;
+  - logo abaixo do título, de 2 a 4 etiquetas do vocabulário, com ao menos uma de assunto e uma de
+    forma de uso, iguais às do índice de A a Z;
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
   - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
@@ -26,6 +28,13 @@ CAMPOS = [
     "Sintaxe e Comandos Principais:",
     "Exemplo Prático de Aplicação:",
 ]
+# Vocabulário fechado de etiquetas (no máximo 15). Documentado no CONTRIBUTING.md.
+ASSUNTO = {
+    "osint", "rede", "vulnerabilidades", "web", "senhas", "active-directory",
+    "windows", "wi-fi", "binários", "tráfego", "contêineres", "código",
+}
+FORMA = {"terminal", "interface-gráfica", "automação"}
+ETIQUETA = re.compile(r'<span class="tool-tag">([^<]+)</span>')
 # Seções numeradas que não são fichas de ferramenta.
 NAO_SAO_FICHAS = {"11.4"}
 QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
@@ -47,6 +56,25 @@ def sem_codigo(texto: str) -> str:
 
 def celulas(linha: str) -> list[str]:
     return [c.strip() for c in linha.strip().strip("|").split("|")]
+
+
+def ler_etiquetas(onde: str, linha: str) -> list[str]:
+    """Lê as etiquetas de uma linha que só pode conter etiquetas e valida o vocabulário."""
+    tags = ETIQUETA.findall(linha)
+    if ETIQUETA.sub("", linha).strip():
+        erro(onde, "a linha logo abaixo do título deve ter só etiquetas")
+    if not 2 <= len(tags) <= 4 or len(tags) != len(set(tags)):
+        erro(onde, f"{len(tags)} etiquetas; esperado de 2 a 4, sem repetição")
+    fora = set(tags) - ASSUNTO - FORMA
+    if fora:
+        erro(onde, f"etiquetas fora do vocabulário: {sorted(fora)}")
+    if not set(tags) & ASSUNTO or not set(tags) & FORMA:
+        erro(onde, "falta etiqueta de assunto ou de forma de uso")
+    return tags
+
+
+# {(arquivo, âncora): etiquetas} das fichas, para comparar com o índice.
+etiquetas: dict[tuple[str, str], list[str]] = {}
 
 
 def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int, dict[str, str]]:
@@ -100,6 +128,8 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         ids.add(ancora)
 
         limpo = sem_codigo(corpo)
+        primeira, _, resto = limpo.lstrip().partition("\n")
+        etiquetas[(arquivo.name, ancora)] = ler_etiquetas(onde, primeira.strip())
         posicoes = []
         for campo in CAMPOS:
             n = limpo.count(f"**{campo}**")
@@ -112,8 +142,8 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
 
         if QUADRO in limpo:
             avulsas_fichas.add(ancora)
-            if limpo.lstrip().split("\n")[0].strip() != QUADRO:
-                erro(onde, "o quadro de instalação deve vir logo abaixo do título")
+            if resto.lstrip().split("\n")[0].strip() != QUADRO:
+                erro(onde, "o quadro de instalação deve vir logo abaixo das etiquetas")
             quadro = limpo.split(QUADRO, 1)[1].split("\n* **", 1)[0]
             if not re.search(r"(?m)^    1\. ", quadro):
                 erro(onde, "quadro de instalação sem passos numerados")
@@ -162,7 +192,7 @@ def verificar_indice(indice: pathlib.Path, fichas: set[tuple[str, str]], avulsas
     if not indice.is_file():
         erro(indice.name, "página ausente")
         return
-    linha = re.compile(r"^\| \[([^\]]+)\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)? \| \[[^\]]+\]\(([^)#]+)\) \| (.+?) \|$")
+    linha = re.compile(r"^\| \[([^\]]+)\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)? \| \[[^\]]+\]\(([^)#]+)\) \| (.+?) \| (.+?) \|$")
     achados = []
     for l in indice.read_text(encoding="utf-8").splitlines():
         if not l.startswith("| ["):
@@ -171,7 +201,9 @@ def verificar_indice(indice: pathlib.Path, fichas: set[tuple[str, str]], avulsas
         if not m:
             erro(indice.name, f"linha fora do padrão: {l}")
             continue
-        nome, arquivo, ancora, _, categoria, uso = m.groups()
+        nome, arquivo, ancora, _, categoria, uso, tags = m.groups()
+        if ETIQUETA.findall(tags) != etiquetas.get((arquivo, ancora)):
+            erro(indice.name, f"{nome}: etiquetas diferentes das da ficha")
         if arquivo != categoria:
             erro(indice.name, f"{nome}: a ferramenta e a categoria apontam para capítulos diferentes")
         if len(re.findall(r"[\w-]+", uso)) > 20:

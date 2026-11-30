@@ -15,6 +15,8 @@ Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico rea
 
 ## 3.1 Nuclei — v3.11.0 { #31-nuclei }
 
+<span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
+
 * **Descrição Acadêmica/Técnica:** Desenvolvido em linguagem Go pela ProjectDiscovery, o Nuclei é um motor de varredura de vulnerabilidades arquitetado sobre um modelo de execução declarativo baseado em *templates* YAML. Diferente de *scanners* tradicionais que operam primariamente via *banner grabbing* ou heurísticas fechadas, o Nuclei executa requisições HTTP, TCP, DNS e SSL exatas e customizadas, analisando as respostas contra padrões de expressões regulares (RegEx) ou *matchers* lógicos definidos pela comunidade. Essa abordagem de baixo nível (enviando o *payload* exato da exploração) reduz drasticamente a taxa de falsos positivos. Devido à sua altíssima concorrência e capacidade de saída em formatos estruturados (JSON), é amplamente adotado em *pipelines* de Integração e Entrega Contínuas (CI/CD) para testes de regressão de segurança.
 * **Principais Funcionalidades:**
   * Execução massiva e concorrente de verificações de segurança em múltiplos alvos simultaneamente.
@@ -50,6 +52,8 @@ nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medi
 - **Resultado Esperado:** O Nuclei compilará os *templates* que correspondam às *tags* e severidades solicitadas e disparará requisições simultâneas contra o ambiente de *staging*. Caso encontre, por exemplo, um diretório .git exposto ou um painel de administração vulnerável a uma CVE específica, a correspondência será validada (evitando falsos positivos) e registrada no arquivo relatorio_nuclei_staging.txt, podendo acionar o bloqueio automático do *deploy* na esteira de CI/CD.
 
 ## 3.2 Nessus — v10.12.1 { #32-nessus }
+
+<span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -100,6 +104,8 @@ sudo /opt/nessus/sbin/nessuscli update
 - **Resultado Esperado:** O Nessus autenticará silenciosamente via SMB/WMI em cada servidor, lerá as chaves de registro e as políticas de grupo local. Ao concluir, entregará um relatório de auditoria segmentando falhas de *software* (CVEs pendentes) de violações de política (ex: ausência de bloqueio de conta após 5 tentativas falhas), exigidas pelo padrão PCI.
 
 ## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.34 { #33-openvas-greenbone-vulnerability-management }
+
+<span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -159,6 +165,8 @@ sudo gvm-check-setup
 - **Resultado Esperado:** O motor OSPd efetuará login SSH legítimo em cada máquina, rodará comandos locais (como consultas ao gerenciador de pacotes dpkg ou rpm) e validará o estado real do sistema. A interface web processará esses dados e disponibilizará um relatório em PDF ou XML pontuando os CVEs confirmados e os respectivos *links* de mitigação do fornecedor.
 
 ## 3.4 Nikto — v2.6.0 { #34-nikto }
+
+<span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
 * **Descrição Acadêmica/Técnica:** Desenvolvido em linguagem Perl e fundamentado na biblioteca de rede *LibWhisker*, o Nikto é um *scanner* de código aberto projetado estritamente para a auditoria infraestrutural de servidores HTTP/HTTPS (Camada 7 do modelo OSI). Diferente de ferramentas de análise dinâmica de aplicações (DAST), que testam a lógica da aplicação em execução (buscando falhas como SQLi ou XSS), o Nikto foca na configuração do *host*. Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco de dados interno de mais de 6.700 arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Por seu volume massivo e direto de requisições, é uma ferramenta ruidosa, projetada para identificar rapidamente *low-hanging fruits* (falhas de configuração triviais).
 * **Principais Funcionalidades:**

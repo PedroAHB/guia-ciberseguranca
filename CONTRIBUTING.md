@@ -53,11 +53,21 @@ Ao criar uma página nova, adicione-a ao `nav:` do `mkdocs.yml`.
 Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 
 1. Título `## N.M Nome — versão { #id-estável }`
-2. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
-3. `Descrição Acadêmica/Técnica`
-4. `Principais Funcionalidades`
-5. `Sintaxe e Comandos Principais`
-6. `Exemplo Prático de Aplicação`
+2. Etiquetas, de 2 a 4, com ao menos uma de assunto e uma de forma de uso: `<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>`
+3. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
+4. `Descrição Acadêmica/Técnica`
+5. `Principais Funcionalidades`
+6. `Sintaxe e Comandos Principais`
+7. `Exemplo Prático de Aplicação`
+
+As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
+
+| Tipo | Etiquetas |
+| ---- | --------- |
+| Assunto | `osint`, `rede`, `vulnerabilidades`, `web`, `senhas`, `active-directory`, `windows`, `wi-fi`, `binários`, `tráfego`, `contêineres`, `código` |
+| Forma de uso | `terminal`, `interface-gráfica` (inclui painel no navegador), `automação` |
+
+Para mudar o vocabulário, atualize esta tabela e as constantes `ASSUNTO` e `FORMA` do script.
 
 A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida. Inclua-a também no cartão da categoria, na home, e no [índice de ferramentas](docs/indice-ferramentas.md), em ordem alfabética, e em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md). Se for de instalação avulsa, marque-a com um asterisco nesses três lugares e acrescente-a à seção "Instalação das ferramentas". Outros quadros de aviso são opcionais.
 

@@ -90,3 +90,22 @@
     padding: 0.6em 0.75em;
   }
 }
+
+/* Etiquetas das ferramentas (fichas e índice). O texto usa a cor padrão do tema sobre um
+   fundo levemente azulado; o contraste passa de 4,5:1 nos dois temas. */
+.md-typeset .tool-tag {
+  display: inline-block;
+  padding: 0.05em 0.55em;
+  border: 1px solid var(--md-accent-fg-color);
+  border-radius: 0.8em;
+  background-color: var(--md-accent-fg-color--transparent);
+  color: var(--md-default-fg-color);
+  font-size: 0.64rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.md-typeset td .tool-tag {
+  margin-block: 0.1em;
+  font-size: 0.58rem;
+}

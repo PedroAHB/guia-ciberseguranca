@@ -17,6 +17,8 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 
 ## 11.1 Trivy — v0.72.0 { #111-trivy }
 
+<span class="tool-tag">contêineres</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -71,6 +73,8 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
 
 ## 11.2 Checkov — v3.3.8 { #112-checkov }
 
+<span class="tool-tag">código</span> <span class="tool-tag">contêineres</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Instale com o `pipx`, que isola a ferramenta do Python do sistema:
@@ -124,6 +128,8 @@ checkov -d ./infraestrutura_terraform --compact
 - **Resultado Esperado:** O Checkov analisará estaticamente todos os arquivos .tf do diretório, exibindo um resumo compacto indicando, por exemplo, a falha na verificação "CKV_AWS_18: Ensure the S3 bucket has access logging configured" e "CKV_AWS_16: Ensure that RDS instances have encryption enabled". Essas falhas, identificadas antes do provisionamento real, permitem que o desenvolvedor corrija o código Terraform diretamente no *Pull Request*, evitando a criação de infraestrutura vulnerável em produção.
 
 ## 11.3 Semgrep — v1.170.0 { #113-semgrep }
+
+<span class="tool-tag">código</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 

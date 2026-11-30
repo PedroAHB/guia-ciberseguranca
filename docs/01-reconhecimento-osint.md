@@ -16,6 +16,8 @@ Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, est
 
 ## 1.1 TheHarvester — v4.11.1 { #11-theharvester }
 
+<span class="tool-tag">osint</span> <span class="tool-tag">terminal</span>
+
 * **Descrição Acadêmica/Técnica:** O theHarvester é um *script* desenvolvido em Python projetado para a automação da coleta de dados de inteligência em fontes abertas. Operando em nível de aplicação (Camada 7 do modelo OSI), ele realiza requisições iterativas a motores de busca públicos, servidores de chaves PGP e APIs de terceiros (como Shodan, Hunter.io, e DNSdumpster) para compilar metadados associados a um domínio alvo. A arquitetura da ferramenta minimiza o tráfego de rede direto contra a infraestrutura do alvo, caracterizando-se primariamente como uma técnica de reconhecimento passivo, mitigando a probabilidade de detecção por sistemas de prevenção de intrusão (IPS).
 
 * **Principais Funcionalidades:**
@@ -46,6 +48,8 @@ theHarvester -d alvo.com -b all -l 500 -f recon_alvo_inicial
 - **Resultado Esperado:** O comando consultará todas as fontes públicas disponíveis (all), limitando a busca a 500 resultados por fonte de pesquisa, e salvará a saída estruturada nos formatos XML e JSON no arquivo recon_alvo_inicial, contendo os e-mails e subdomínios vinculados a "alvo.com".
 
 ## 1.2 Recon-ng — v5.1.2 { #12-recon-ng }
+
+<span class="tool-tag">osint</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
 !!! warning "Projeto sem atualizações recentes"
     O código do Recon-ng não muda desde novembro de 2024 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali, mas módulos que dependem de APIs externas podem falhar. Alternativas em desenvolvimento ativo: [BBOT](https://github.com/blacklanternsecurity/bbot) e, para subdomínios, [Subfinder](https://github.com/projectdiscovery/subfinder).
@@ -99,6 +103,8 @@ show hosts
 
 ## 1.3 OWASP Amass — v5.1.1 { #13-owasp-amass }
 
+<span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
+
 * **Descrição Acadêmica/Técnica:** O OWASP Amass é uma ferramenta desenvolvida em linguagem Go, arquitetada para o mapeamento profundo da superfície de ataque e descoberta de ativos em redes externas. Diferente de *scripts* de enumeração simples, o Amass estrutura os dados coletados utilizando um banco de dados de grafos, o que permite a análise relacional entre domínios, endereços IP e provedores de hospedagem. Em baixo nível, a ferramenta implementa técnicas heurísticas, incluindo consultas a dezenas de APIs de *Threat Intelligence*, *scraping* de mecanismos de busca, análise de *Certificate Transparency* (CT Logs), resolução recursiva de DNS, detecção de *wildcards* e permutações de nomes para inferir a existência de infraestruturas não documentadas.
 * **Principais Funcionalidades:**
   * Mapeamento de organizações através de *Autonomous System Numbers* (ASN) e blocos CIDR.
@@ -135,6 +141,8 @@ amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
 - **Resultado Esperado:** O Amass acionará resoluções de DNS com listas de permutações e força bruta, consultará *logs* de transparência de certificados e APIs, armazenando a topologia resultante estruturada (incluindo o banco em formato JSON e *logs* de texto) dentro do diretório ./recon_amass_alvo.
 
 ## 1.4 Maltego — v4.12.1 { #14-maltego }
+
+<span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span>
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -191,6 +199,8 @@ python3 project.py local [nome_do_transform] [valor_da_entidade]
 - **Resultado Esperado:** O sistema renderizará uma árvore visual ramificando o domínio primário em diversos subdomínios e endereços de e-mail funcionais. Adicionalmente, conectará os e-mails a nós que representam incidentes de vazamento de dados documentados (com datas e tipos de dados expostos), fornecendo insumos empíricos e imediatos para a continuidade da auditoria de segurança.
 
 ## 1.5 SpiderFoot — v4.0 { #15-spiderfoot }
+
+<span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
 !!! warning "Projeto sem atualizações recentes"
     O SpiderFoot não recebe mudanças no repositório desde novembro de 2023, e a versão 4.0 é de 2022 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali, mas módulos que dependem de APIs externas podem falhar. Alternativa em desenvolvimento ativo: [BBOT](https://github.com/blacklanternsecurity/bbot).

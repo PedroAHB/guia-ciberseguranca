@@ -14,6 +14,8 @@ Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta 
 
 ## 7.1 Chisel — v1.11.8 { #71-chisel }
 
+<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -68,6 +70,8 @@ chisel client 203.0.113.50:8000 R:socks
 
 ## 7.2 Proxychains — v4.17 (proxychains-ng) { #72-proxychains }
 
+<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
+
 * **Descrição Acadêmica/Técnica:** O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de qualquer aplicação para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa. Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, permitindo o uso irrestrito de ferramentas como Nmap ou NetExec através de túneis previamente estabelecidos (ex: via Chisel ou SSH).
 * **Principais Funcionalidades:**
   * Redirecionamento transparente e forçado do tráfego de rede de qualquer binário através de um ou mais *proxies*, sem necessidade de suporte nativo da aplicação.
@@ -101,6 +105,8 @@ proxychains nxc smb 192.168.20.0/24 -u joao.silva -p 'Senha@2024'
 - **Resultado Esperado:** O Proxychains interceptará todas as chamadas de conexão TCP realizadas pelo NetExec, redirecionando-as através do *proxy* SOCKS5 estabelecido pelo Chisel na porta 1080 local. O terminal exibirá o *log* de cada conexão sendo roteada pela cadeia (S-chain), seguido dos resultados normais do NetExec, agora referentes a *hosts* da rede interna que, sem o tunelamento, seriam completamente inacessíveis pela máquina do analista.
 
 ## 7.3 Evil-WinRM — v3.9 { #73-evil-winrm }
+
+<span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
 * **Descrição Acadêmica/Técnica:** O Evil-WinRM é um cliente ofensivo em Ruby para o protocolo *Windows Remote Management* (WinRM), que implementa o padrão WS-Management sobre HTTP/HTTPS (portas 5985/5986) para estabelecer sessões de *shell* remota interativa e completa em sistemas Windows, análoga a uma sessão PowerShell legítima e nativa do sistema operacional alvo. Em baixo nível, a ferramenta autentica-se via NTLM ou Kerberos (com suporte nativo a *hashes* NTLM para *Pass-the-Hash*, eliminando a necessidade de senha em texto claro) e, uma vez estabelecida a sessão, opera como um cliente WinRM completo, permitindo não apenas a execução de comandos remotos, mas também a carga dinâmica de *scripts* e módulos PowerShell diretamente na memória do processo remoto (*in-memory loading*), evitando a gravação de artefatos maliciosos em disco e a consequente detecção por soluções de *antivírus* baseadas em assinatura de arquivo.
 * **Principais Funcionalidades:**
