@@ -22,6 +22,132 @@ Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada 
 !!! info "Nota sobre versionamento"
     Ao lado do nome de cada ferramenta é indicada a versão estável mais recente identificada em julho de 2026. Essa referência serve como baseline para identificar eventuais mudanças de sintaxe, *flags* descontinuadas ou funcionalidades ausentes em instalações mais antigas. Como diversos projetos possuem ciclos de lançamento contínuos (*rolling release*), recomenda-se sempre confirmar a versão instalada localmente (geralmente via `--version`, `-v` ou `-h`) antes de aplicar os comandos deste documento.
 
+## Categorias
+
+<div class="grid cards" markdown>
+
+-   :material-account-search:{ .lg .middle } **[1. Reconhecimento Passivo e OSINT](01-reconhecimento-osint.md)**
+
+    ---
+
+    Para reunir informações públicas sobre domínios, e-mails e organizações a partir de fontes abertas.
+
+    [theHarvester](01-reconhecimento-osint.md#11-theharvester) ·
+    [Recon-ng](01-reconhecimento-osint.md#12-recon-ng) ·
+    [Amass](01-reconhecimento-osint.md#13-owasp-amass) ·
+    [Maltego](01-reconhecimento-osint.md#14-maltego)\* ·
+    [SpiderFoot](01-reconhecimento-osint.md#15-spiderfoot)
+
+-   :material-lan:{ .lg .middle } **[2. Enumeração Ativa e Mapeamento de Rede](02-enumeracao-mapeamento-rede.md)**
+
+    ---
+
+    Para descobrir dispositivos, portas e serviços em uma rede.
+
+    [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) ·
+    [Masscan](02-enumeracao-mapeamento-rede.md#22-masscan) ·
+    [Netdiscover](02-enumeracao-mapeamento-rede.md#23-netdiscover) ·
+    [Legion](02-enumeracao-mapeamento-rede.md#24-legion)
+
+-   :material-shield-search:{ .lg .middle } **[3. Análise de Vulnerabilidades](03-analise-vulnerabilidades.md)**
+
+    ---
+
+    Para encontrar falhas conhecidas e configurações inseguras em sistemas e servidores.
+
+    [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) ·
+    [Nessus](03-analise-vulnerabilidades.md#32-nessus)\* ·
+    [OpenVAS/GVM](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management)\* ·
+    [Nikto](03-analise-vulnerabilidades.md#34-nikto)
+
+-   :material-web:{ .lg .middle } **[4. Segurança de Aplicações Web e APIs](04-seguranca-web-apis.md)**
+
+    ---
+
+    Para analisar a segurança de sites, aplicações web e APIs.
+
+    [Burp Suite](04-seguranca-web-apis.md#41-burp-suite) ·
+    [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* ·
+    [SQLmap](04-seguranca-web-apis.md#43-sqlmap) ·
+    [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool)
+
+-   :material-server-security:{ .lg .middle } **[5. Exploração de Serviços e Bancos de Dados](05-exploracao-servicos-bancos-dados.md)**
+
+    ---
+
+    Para validar falhas em serviços de rede, pesquisar *exploits* e testar credenciais.
+
+    [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) ·
+    [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) ·
+    [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) ·
+    [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc)
+
+-   :material-account-arrow-up:{ .lg .middle } **[6. Pós-Exploração e Escalonamento de Privilégios](06-pos-exploracao-escalonamento.md)**
+
+    ---
+
+    Para verificar permissões, credenciais e caminhos de privilégio em Linux, Windows e *Active Directory*.
+
+    [PEAS Suite](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) ·
+    [Mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz) ·
+    [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound)\*
+
+-   :material-transit-connection-variant:{ .lg .middle } **[7. Movimentação Lateral e Persistência](07-movimentacao-lateral-persistencia.md)**
+
+    ---
+
+    Para criar túneis, usar *proxies* e acessar remotamente sistemas em redes internas.
+
+    [Chisel](07-movimentacao-lateral-persistencia.md#71-chisel)\* ·
+    [Proxychains-ng](07-movimentacao-lateral-persistencia.md#72-proxychains) ·
+    [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm)
+
+-   :material-key-variant:{ .lg .middle } **[8. Criptoanálise e Quebra de Senhas](08-criptoanalise-senhas.md)**
+
+    ---
+
+    Para avaliar a força de senhas a partir de *hashes* e gerar listas de palavras.
+
+    [Hashcat](08-criptoanalise-senhas.md#81-hashcat) ·
+    [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) ·
+    [Crunch](08-criptoanalise-senhas.md#83-crunch)
+
+-   :material-wifi:{ .lg .middle } **[9. Auditoria de Redes Sem Fio (Wireless/RF)](09-auditoria-redes-wireless.md)**
+
+    ---
+
+    Para avaliar a segurança de redes Wi-Fi e identificar dispositivos sem fio.
+
+    [Aircrack-ng](09-auditoria-redes-wireless.md#91-aircrack-ng) ·
+    [Wifite](09-auditoria-redes-wireless.md#92-wifite) ·
+    [Kismet](09-auditoria-redes-wireless.md#93-kismet)
+
+-   :material-bug:{ .lg .middle } **[10. Engenharia Reversa e Análise de Malware](10-engenharia-reversa-malware.md)**
+
+    ---
+
+    Para entender o funcionamento de programas e arquivos suspeitos e analisar tráfego de rede.
+
+    [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* ·
+    [Radare2](10-engenharia-reversa-malware.md#102-radare2) ·
+    [Wireshark](10-engenharia-reversa-malware.md#103-wireshark)
+
+-   :material-source-branch-check:{ .lg .middle } **[11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md)**
+
+    ---
+
+    Para encontrar vulnerabilidades em código, contêineres e infraestrutura como código.
+
+    [Trivy](11-devsecops-automacao.md#111-trivy)\* ·
+    [Checkov](11-devsecops-automacao.md#112-checkov)\* ·
+    [Semgrep](11-devsecops-automacao.md#113-semgrep)\*
+
+</div>
+
+\* Não vem por padrão no Kali: veja [Instalação das ferramentas](#instalacao-das-ferramentas).
+
+[Conclusão](conclusao.md)
+
 ## Instalação das ferramentas
 
 Das 39 ferramentas do guia, 29 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
@@ -45,18 +171,3 @@ Se o seu Kali foi instalado sem o conjunto padrão (por exemplo, em uma imagem m
 sudo apt update
 sudo apt install -y kali-linux-default
 ```
-
-## Capítulos
-
-- [1. Reconhecimento Passivo e OSINT](01-reconhecimento-osint.md)
-- [2. Enumeração Ativa e Mapeamento de Rede](02-enumeracao-mapeamento-rede.md)
-- [3. Análise de Vulnerabilidades](03-analise-vulnerabilidades.md)
-- [4. Segurança de Aplicações Web e APIs](04-seguranca-web-apis.md)
-- [5. Exploração de Serviços e Bancos de Dados](05-exploracao-servicos-bancos-dados.md)
-- [6. Pós-Exploração e Escalonamento de Privilégios](06-pos-exploracao-escalonamento.md)
-- [7. Movimentação Lateral e Persistência](07-movimentacao-lateral-persistencia.md)
-- [8. Criptoanálise e Quebra de Senhas](08-criptoanalise-senhas.md)
-- [9. Auditoria de Redes Sem Fio (Wireless/RF)](09-auditoria-redes-wireless.md)
-- [10. Engenharia Reversa e Análise de Malware](10-engenharia-reversa-malware.md)
-- [11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md)
-- [Conclusão](conclusao.md)
