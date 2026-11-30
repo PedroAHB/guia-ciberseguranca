@@ -54,19 +54,19 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 ```bash
 # Ativação do modo monitor na interface sem fio, encerrando processos conflitantes previamente
 sudo airmon-ng check kill
-sudo airmon-ng start [interface_sem_fio]
+sudo airmon-ng start <interface_wifi>
 
 # Varredura e captura de tráfego de todas as redes próximas visíveis no alcance de rádio
-sudo airodump-ng [interface_em_modo_monitor]
+sudo airodump-ng <interface_monitor>
 
 # Captura direcionada a uma rede específica (BSSID e canal), salvando os pacotes em arquivo
-sudo airodump-ng --bssid [MAC_do_roteador] --channel [canal] -w [arquivo_captura] [interface_em_modo_monitor]
+sudo airodump-ng --bssid <mac_do_roteador> --channel <canal> -w <captura> <interface_monitor>
 
 # Injeção de pacotes de desautenticação para forçar a reconexão de um cliente (e captura do handshake)
-sudo aireplay-ng --deauth [numero_de_pacotes] -a [MAC_do_roteador] -c [MAC_do_cliente] [interface_em_modo_monitor]
+sudo aireplay-ng --deauth <numero_de_pacotes> -a <mac_do_roteador> -c <mac_do_cliente> <interface_monitor>
 
 # Quebra offline da senha WPA/WPA2 a partir do handshake capturado, utilizando uma wordlist
-aircrack-ng [arquivo_captura.cap] -w [wordlist.txt]
+aircrack-ng <captura.cap> -w <wordlist>
 ```
 
 **Exemplo de uso:**
@@ -124,13 +124,13 @@ sudo airodump-ng wlan0mon
 sudo wifite
 
 # Execução direcionada a um alvo específico pelo BSSID, ignorando o menu de seleção interativo
-sudo wifite -b [MAC_do_roteador]
+sudo wifite -b <mac_do_roteador>
 
 # Execução restrita aos testes de WPS (--wps apenas filtra a lista de redes)
 sudo wifite --wps-only
 
 # Execução não interativa: após o tempo de busca, em segundos, avalia todas as redes encontradas (só com todas no escopo)
-sudo wifite -p [segundos] --kill
+sudo wifite -p <segundos> --kill
 ```
 
 **Exemplo de uso:**
@@ -184,15 +184,15 @@ sudo wifite -b AA:BB:CC:DD:EE:FF
 
 ```bash
 # Inicialização com a interface de captura (usuário no grupo kismet; o projeto recomenda não usar root)
-kismet -c [interface_sem_fio]
+kismet -c <interface_wifi>
 
 # Inicialização com múltiplas fontes de captura simultâneas (ex: Wi-Fi e Bluetooth)
-kismet -c [interface_wifi] -c [interface_bluetooth]
+kismet -c <interface_wifi> -c <interface_bluetooth>
 
 # Acesso à interface web de visualização e análise (padrão: porta 2501)
 # Navegador: http://localhost:2501
 # Consulta, pela API REST, aos dispositivos ativos no último minuto
-curl -s http://localhost:2501/devices/last-time/-60/devices.json -u [usuario]:[senha]
+curl -s http://localhost:2501/devices/last-time/-60/devices.json -u <usuario>:<senha>
 ```
 
 **Exemplo de uso:**

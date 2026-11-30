@@ -57,16 +57,16 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 ```bash
 # Ataque de dicionário simples especificando o modo do algoritmo de hash (ex: 1000 = NTLM)
-hashcat -m [modo_hash] -a 0 [arquivo_hashes.txt] [wordlist.txt]
+hashcat -m <modo> -a 0 <arquivo_de_hashes> <wordlist>
 
 # Ataque de dicionário combinado com um arquivo de regras de mutação (ex: best66.rule)
-hashcat -m [modo_hash] -a 0 [arquivo_hashes.txt] [wordlist.txt] -r [regras.rule]
+hashcat -m <modo> -a 0 <arquivo_de_hashes> <wordlist> -r <regras.rule>
 
 # Ataque de força bruta baseado em máscara (ex: 8 caracteres, iniciando com letra maiúscula e terminando em 2 dígitos)
-hashcat -m [modo_hash] -a 3 [arquivo_hashes.txt] ?u?l?l?l?l?l?d?d
+hashcat -m <modo> -a 3 <arquivo_de_hashes> ?u?l?l?l?l?l?d?d
 
 # Exibição das senhas já quebradas em execuções anteriores, referenciando o arquivo de hashes original
-hashcat -m [modo_hash] [arquivo_hashes.txt] --show
+hashcat -m <modo> <arquivo_de_hashes> --show
 ```
 
 **Exemplo de uso:**
@@ -120,19 +120,19 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 ```bash
 # Conversão de um arquivo protegido (ex: chave privada SSH) para um formato de hash reconhecido pelo John
-ssh2john [chave_privada_id_rsa] > [hash_extraido.txt]
+ssh2john <chave_privada> > <arquivo_de_hashes>
 
 # Combinação dos arquivos passwd e shadow do Linux em um único arquivo processável
-unshadow [arquivo_passwd] [arquivo_shadow] > [hashes_combinados.txt]
+unshadow <arquivo_passwd> <arquivo_shadow> > <arquivo_de_hashes>
 
 # Ataque de quebra utilizando o modo Single Crack (baseado nos metadados da própria conta)
-john --single [arquivo_de_hashes.txt]
+john --single <arquivo_de_hashes>
 
 # Ataque de dicionário padrão especificando a wordlist a ser utilizada
-john --wordlist=[wordlist.txt] [arquivo_de_hashes.txt]
+john --wordlist=<wordlist> <arquivo_de_hashes>
 
 # Exibição das senhas já recuperadas em execuções anteriores
-john --show [arquivo_de_hashes.txt]
+john --show <arquivo_de_hashes>
 ```
 
 **Exemplo de uso:**
@@ -188,13 +188,13 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 ```bash
 # Geração de uma wordlist numérica pura (ex: todos os PINs de 4 dígitos), redirecionada para um arquivo
-crunch 4 4 0123456789 -o [pins_4digitos.txt]
+crunch 4 4 0123456789 -o <arquivo>
 
 # Geração baseada em um padrão fixo, combinando um prefixo conhecido com sufixo numérico variável (@ = minúscula, % = número)
-crunch 11 11 -t Empresa%%%% -o [wordlist_direcionada.txt]
+crunch 11 11 -t Empresa%%%% -o <arquivo>
 
 # Geração com conjunto de caracteres customizado (letras minúsculas e dígitos), com saída direta via pipe para o Hashcat
-crunch 6 8 abcdefghijklmnopqrstuvwxyz0123456789 | hashcat -m [modo_hash] [arquivo_hashes.txt]
+crunch 6 8 abcdefghijklmnopqrstuvwxyz0123456789 | hashcat -m <modo> <arquivo_de_hashes>
 
 # Estimativa do tamanho e da quantidade de linhas: aparece antes da geração, que pode ser interrompida com Ctrl+C
 crunch 11 11 -t Empresa%%%%
@@ -250,13 +250,13 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 
 ```bash
 # Lista com a profundidade padrão
-cewl -w [lista.txt] [https://site.example]
+cewl -w <arquivo> https://site.example
 
 # Palavras com pelo menos seis letras, até um nível
-cewl -d 1 -m 6 -w [lista.txt] [https://site.example]
+cewl -d 1 -m 6 -w <arquivo> https://site.example
 
 # Palavras com números e contagem de cada uma
-cewl --with-numbers -c [https://site.example]
+cewl --with-numbers -c https://site.example
 ```
 
 **Exemplo de uso:**

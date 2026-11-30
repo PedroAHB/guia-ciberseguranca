@@ -61,7 +61,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 burpsuite
 
 # Abertura de um projeto existente em modo headless (sem GUI), sem pausar o Spider e o Scanner (versão Professional)
-java -Djava.awt.headless=true -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-file=[config.json] --unpause-spider-and-scanner
+java -Djava.awt.headless=true -jar <burpsuite_pro.jar> --project-file=<projeto.burp> --config-file=<config.json> --unpause-spider-and-scanner
 ```
 
 **Exemplo de uso:**
@@ -135,13 +135,13 @@ burpsuite
 zaproxy
 
 # Varredura rápida e automatizada via linha de comando (modo headless), com relatório em HTML
-zaproxy -cmd -quickurl [https://alvo.com] -quickout [relatorio_zap.html]
+zaproxy -cmd -quickurl https://alvo.com -quickout <relatorio.html>
 
 # Execução de um plano declarativo via Automation Framework (YAML), integrável em esteiras CI/CD
-zaproxy -cmd -autorun [plano_automacao.yaml]
+zaproxy -cmd -autorun <plano.yaml>
 
 # Inicialização em modo daemon expondo a API REST apenas localmente (evite 0.0.0.0, que expõe a API à rede)
-zaproxy -daemon -host 127.0.0.1 -port 8090 -config api.key=[chave_api]
+zaproxy -daemon -host 127.0.0.1 -port 8090 -config api.key=<chave_de_api>
 ```
 
 **Exemplo de uso:**
@@ -193,17 +193,17 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 ```bash
 # Teste e identificação inicial de injeção em um parâmetro de URL específico
-sqlmap -u [http://alvo.com/pagina.php?id=1]
+sqlmap -u http://alvo.com/pagina.php?id=1
 
 # Varredura a partir de uma requisição HTTP bruta capturada (ex: exportada do Burp Suite), incluindo cookies de sessão
-sqlmap -r [requisicao.txt] --batch
+sqlmap -r <requisicao> --batch
 
 # Enumeração de bancos de dados e tabelas após confirmação da injeção
-sqlmap -u [http://alvo.com/pagina.php?id=1] --dbs
-sqlmap -u [http://alvo.com/pagina.php?id=1] -D [nome_do_banco] --tables
+sqlmap -u http://alvo.com/pagina.php?id=1 --dbs
+sqlmap -u http://alvo.com/pagina.php?id=1 -D <banco> --tables
 
 # Extração completa (dump) de uma tabela específica com aplicação de scripts de evasão de WAF
-sqlmap -u [http://alvo.com/pagina.php?id=1] -D [banco] -T [tabela] --dump --tamper=space2comment
+sqlmap -u http://alvo.com/pagina.php?id=1 -D <banco> -T <tabela> --dump --tamper=space2comment
 ```
 
 **Exemplo de uso:**
@@ -255,16 +255,16 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 ```bash
 # Descoberta básica de diretórios e arquivos utilizando uma wordlist padrão
-ffuf -w [wordlist.txt] -u [http://alvo.com/FUZZ]
+ffuf -w <wordlist> -u http://alvo.com/FUZZ
 
 # Fuzzing de subdomínios via manipulação do cabeçalho Host, filtrando por tamanho de resposta
-ffuf -w [subdominios.txt] -u [https://alvo.com] -H "Host: FUZZ.alvo.com" -fs [tamanho_a_ignorar]
+ffuf -w <wordlist> -u https://alvo.com -H "Host: FUZZ.alvo.com" -fs <tamanho>
 
 # Fuzzing de parâmetros em uma requisição POST, ocultando respostas com código 404
-ffuf -w [parametros.txt] -u [http://alvo.com/login] -X POST -d "FUZZ=teste" -H "Content-Type: application/x-www-form-urlencoded" -fc 404
+ffuf -w <wordlist> -u http://alvo.com/login -X POST -d "FUZZ=teste" -H "Content-Type: application/x-www-form-urlencoded" -fc 404
 
 # Descoberta recursiva de diretórios com extensões específicas e múltiplas threads
-ffuf -w [wordlist.txt] -u [http://alvo.com/FUZZ] -e .php,.bak,.zip -recursion -t 100
+ffuf -w <wordlist> -u http://alvo.com/FUZZ -e .php,.bak,.zip -recursion -t 100
 ```
 
 **Exemplo de uso:**
@@ -320,13 +320,13 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 wpscan --update
 
 # Verificação padrão de um site
-wpscan --url [https://site.example]
+wpscan --url https://site.example
 
 # Extensões e temas vulneráveis, com token de API
-wpscan --url [https://site.example] --enumerate vp,vt --api-token [token]
+wpscan --url https://site.example --enumerate vp,vt --api-token <token>
 
 # Resultado salvo em JSON
-wpscan --url [https://site.example] --format json --output [resultado.json]
+wpscan --url https://site.example --format json --output <resultado.json>
 ```
 
 **Exemplo de uso:**

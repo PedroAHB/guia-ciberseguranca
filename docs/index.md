@@ -154,6 +154,20 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
 [Conclusão](conclusao.md)
 
+## Como ler as fichas
+
+Cada ficha traz, abaixo do nome, da versão e das etiquetas:
+
+- **Para que serve** e **Ficha rápida:** utilidade, interface, licença, sistemas e situação no Kali.
+- **Como funciona:** descrição técnica, recolhida.
+- **Principais Funcionalidades:** cada função e sua utilidade.
+- **Escolha quando** e **Prefira outra quando:** como decidir entre as opções.
+- **Atenção:** o principal cuidado, quando houver.
+- **Sintaxe e Comandos Principais:** formato dos comandos.
+- **Exemplo de uso:** um caso curto em laboratório.
+
+Nos comandos, troque `<marcador>` pelo seu valor, sem os sinais `<` e `>`; o resto é digitado como aparece. O `sudo` indica que o comando precisa de privilégios de administrador.
+
 ## Instalação das ferramentas
 
 Das 43 ferramentas do guia, 33 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.

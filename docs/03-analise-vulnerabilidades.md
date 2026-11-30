@@ -57,13 +57,13 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 nuclei -ut
 
 # Varredura básica de um único alvo utilizando todos os templates padrão
-nuclei -u [https://alvo.com]
+nuclei -u https://alvo.com
 
 # Varredura a partir de um arquivo de IPs/Domínios exportando os resultados para JSON
-nuclei -l [hosts.txt] -json-export [resultados.json]
+nuclei -l <lista_de_alvos> -json-export <resultado.json>
 
 # Varredura focada estritamente em vulnerabilidades críticas e altas (CVEs e exposições)
-nuclei -u [alvo.com] -tags cve,exposure -severity critical,high
+nuclei -u <alvo> -tags cve,exposure -severity critical,high
 ```
 
 **Exemplo de uso:**
@@ -147,7 +147,7 @@ sudo systemctl enable nessusd
 sudo /opt/nessus/sbin/nessuscli update --plugins-only
 
 # Atualização sem internet, com o arquivo baixado da Tenable
-sudo /opt/nessus/sbin/nessuscli update [arquivo_plugins.tar.gz]
+sudo /opt/nessus/sbin/nessuscli update <plugins.tar.gz>
 ```
 
 **Exemplo de uso:**
@@ -291,17 +291,17 @@ sudo gvm-start
 
 ```bash
 # Varredura padrão contra a porta HTTP (80) de um domínio ou IP
-nikto -h [http://alvo.com]
+nikto -h http://alvo.com
 
 # Varredura forçando a comunicação via SSL/TLS (porta 443)
-nikto -h [https://alvo.com] -ssl
+nikto -h https://alvo.com -ssl
 
 # Varredura direcionada a arquivos interessantes, configurações padrão e divulgação de informações
 # (Tuning: 1 = arquivos interessantes, 2 = configuração/arquivo padrão, 3 = divulgação de informações)
-nikto -h [http://alvo.com] -Tuning 1,2,3
+nikto -h http://alvo.com -Tuning 1,2,3
 
 # Varredura abrangente com exportação estruturada do relatório em formato HTML
-nikto -h [http://alvo.com] -Format htm -o [relatorio_web.html]
+nikto -h http://alvo.com -Format htm -o <relatorio.html>
 ```
 
 **Exemplo de uso:**
@@ -354,16 +354,16 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 
 ```bash
 # Verificação com o conjunto padrão de testes
-sslyze [servidor:porta]
+sslyze <servidor>:<porta>
 
 # Apenas a análise do certificado
-sslyze --certinfo [servidor:porta]
+sslyze --certinfo <servidor>:<porta>
 
 # Serviço de e-mail com STARTTLS
-sslyze --starttls smtp [servidor:porta]
+sslyze --starttls smtp <servidor>:<porta>
 
 # Resultado salvo em JSON
-sslyze --json_out=[resultado.json] [servidor:porta]
+sslyze --json_out=<resultado.json> <servidor>:<porta>
 ```
 
 **Exemplo de uso:**

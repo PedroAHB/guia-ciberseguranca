@@ -88,6 +88,7 @@ Ao adotar um campo novo no modelo, atualize a lista `CAMPOS` do script.
 - Siga a estrutura de cabeçalhos e o formato dos blocos de comando já usados nos capítulos.
 - Informe a **versão da ferramenta** sobre a qual o conteúdo foi escrito.
 - Cite a **fonte oficial** (documentação, man page ou repositório do projeto) para comandos e parâmetros.
+- Nos comandos, escreva `<marcador>` onde o leitor deve pôr um valor, com nomes já usados no guia (`<alvo>`, `<rede>`, `<arquivo>`, `<wordlist>`). Use colchetes só quando fizerem parte da sintaxe.
 - Escreva em português, mantendo termos técnicos consagrados em inglês em *itálico*.
 
 ## Ética e segurança do conteúdo

@@ -54,10 +54,10 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 
 ```bash
 # Sintaxe básica para pesquisa passiva
-theHarvester -d [dominio.com] -b [fonte_ou_all] -l [limite_de_resultados]
+theHarvester -d <dominio> -b <fonte_ou_all> -l <limite>
 
 # Sintaxe para execução abrangente com exportação de dados
-theHarvester -d [dominio.com] -b all -l 500 -f [nome_do_arquivo_de_saida]
+theHarvester -d <dominio> -b all -l 500 -f <arquivo>
 ```
 
 **Exemplo de uso:**
@@ -118,19 +118,19 @@ recon-ng
 
 ```text title="Console do recon-ng"
 # Gerenciamento de espaços de trabalho (workspaces)
-workspaces create [nome_do_projeto]
+workspaces create <projeto>
 workspaces list
 
 # Instalação e carregamento de módulos via Marketplace
-marketplace install [modulo]
-modules load [modulo]
+marketplace install <modulo>
+modules load <modulo>
 
 # Configuração de chaves de API (ex: Shodan, Virustotal)
-keys add [nome_da_api] [valor_da_chave]
+keys add <api> <chave_de_api>
 
 # Execução de fluxo de trabalho (exemplo: busca de hosts)
 info              # Exibe opções do módulo carregado
-options set SOURCE [alvo.com]
+options set SOURCE <alvo>
 run
 ```
 
@@ -190,19 +190,19 @@ show hosts
 
 ```bash
 # Enumeração passiva, que é o modo padrão desde a versão 5
-amass enum -d [dominio.com]
+amass enum -d <dominio>
 
 # Enumeração ativa com força bruta de DNS
-amass enum -active -d [dominio.com] -brute
+amass enum -active -d <dominio> -brute
 
 # Exibição dos nomes encontrados, com seus endereços IP
-amass subs -names -ip -d [dominio.com]
+amass subs -names -ip -d <dominio>
 
 # Enumeração a partir de um ASN específico
-amass enum -asn [NUMERO_ASN] -d [dominio.com]
+amass enum -asn <asn> -d <dominio>
 
 # Identificação de novos ativos em relação a varreduras anteriores (tracking histórico)
-amass track -d [dominio.com]
+amass track -d <dominio>
 ```
 
 **Exemplo de uso:**
@@ -288,7 +288,7 @@ amass subs -names -d site.example
 maltego
 
 # Criação de um projeto base para transforms customizados em Python (SDK maltego-transforms)
-maltego-transforms start [nome_do_projeto]
+maltego-transforms start <projeto>
 
 # Na pasta do projeto: servidor local de transforms (padrão: 127.0.0.1:3000)
 python project.py

@@ -62,13 +62,13 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 nmap -sn 192.168.1.0/24
 
 # Varredura TCP SYN furtiva padrão (requer privilégios de root)
-sudo nmap -sS [alvo_ou_IP]
+sudo nmap -sS <alvo>
 
 # Varredura Agressiva (Detecção de SO, Versões, Scripting padrão e Traceroute)
-sudo nmap -A [alvo_ou_IP]
+sudo nmap -A <alvo>
 
 # Varredura completa (65535 portas), extração de versões e exportação de relatórios
-sudo nmap -sS -p- -sV [alvo_ou_IP] -oA [nome_do_arquivo_saida]
+sudo nmap -sS -p- -sV <alvo> -oA <arquivo>
 ```
 
 **Exemplo de uso:**
@@ -122,10 +122,10 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 ```bash
 # Varredura de uma porta específica em um bloco de rede definindo a taxa (ex: 10.000 pacotes/segundo)
-sudo masscan -p[porta] [bloco_IP_ou_CIDR] --rate=[numero_de_pacotes]
+sudo masscan -p<porta> <rede> --rate=<numero_de_pacotes>
 
 # Varredura das portas mais comuns em múltiplos blocos, com exportação no formato Grepable
-sudo masscan --top-ports 100 10.0.0.0/8 192.168.0.0/16 --rate=100000 -oG [arquivo.grep]
+sudo masscan --top-ports 100 10.0.0.0/8 192.168.0.0/16 --rate=100000 -oG <resultado.grep>
 ```
 
 **Exemplo de uso:**
@@ -176,13 +176,13 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 
 ```bash
 # Varredura ativa em uma sub-rede específica (requer privilégios de root)
-sudo netdiscover -r [bloco_IP_ou_CIDR]
+sudo netdiscover -r <rede>
 
 # Varredura ativa especificando a interface de rede (ex: eth0 ou wlan0)
-sudo netdiscover -i [interface] -r [bloco_IP_ou_CIDR]
+sudo netdiscover -i <interface> -r <rede>
 
 # Modo de escuta passiva (não envia pacotes, apenas analisa o tráfego ARP local)
-sudo netdiscover -p -i [interface]
+sudo netdiscover -p -i <interface>
 ```
 
 **Exemplo de uso:**
