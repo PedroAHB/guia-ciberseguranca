@@ -11,7 +11,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - o quadro de instalação tem passos numerados e pelo menos uma fonte.
 Na home, os cartões de "Categorias" precisam listar todas as fichas, uma vez cada, e a lista de
 instalação avulsa e os totais precisam bater com os capítulos. O índice de A a Z precisa listar todas
-as fichas, uma vez cada, em ordem alfabética e com os mesmos asteriscos.
+as fichas, uma vez cada, em ordem alfabética e com os mesmos asteriscos. Na página "Qual ferramenta usar?", cada ficha precisa
+aparecer ao menos uma vez, com de uma a três ferramentas por linha.
 
 Ao adotar um campo novo no modelo de ficha, acrescente-o em CAMPOS.
 """
@@ -186,6 +187,29 @@ def verificar_indice(indice: pathlib.Path, fichas: set[tuple[str, str]], avulsas
         erro(indice.name, "linhas fora de ordem alfabética")
 
 
+def verificar_necessidades(pagina: pathlib.Path, fichas: set[tuple[str, str]], avulsas: dict[str, str]) -> None:
+    if not pagina.is_file():
+        erro(pagina.name, "página ausente")
+        return
+    vistas: set[tuple[str, str]] = set()
+    for l in pagina.read_text(encoding="utf-8").splitlines():
+        if not l.startswith("|") or l.startswith(("| ---", "| Quero")):
+            continue
+        c = celulas(l)
+        if len(c) != 3 or not all(c):
+            erro(pagina.name, f"linha incompleta: {l}")
+            continue
+        links = re.findall(r"\[[^\]]+\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)?", c[1])
+        if not 1 <= len(links) <= 3:
+            erro(pagina.name, f"{c[0]}: {len(links)} ferramentas; esperado de 1 a 3")
+        for f, a, asterisco in links:
+            vistas.add((f, a))
+            if bool(asterisco) != (a in avulsas):
+                erro(pagina.name, f"{c[0]}: asterisco incorreto em #{a}")
+    if vistas != fichas:
+        erro(pagina.name, f"ferramentas diferentes das fichas: {sorted(vistas ^ fichas)}")
+
+
 def main() -> int:
     docs = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "docs")
     total, avulsas = 0, {}
@@ -200,6 +224,7 @@ def main() -> int:
         erro(str(docs), "nenhum capítulo encontrado")
     verificar_home(docs / "index.md", todas, total, avulsas)
     verificar_indice(docs / "indice-ferramentas.md", todas, avulsas)
+    verificar_necessidades(docs / "qual-ferramenta.md", todas, avulsas)
     for e in erros:
         print(f"FALHA {e}")
     print(f"{total} fichas em {len(capitulos)} capítulos, {len(avulsas)} de instalação avulsa, {len(erros)} problema(s)")

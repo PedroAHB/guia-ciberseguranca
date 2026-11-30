@@ -59,7 +59,7 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 5. `Sintaxe e Comandos Principais`
 6. `Exemplo Prático de Aplicação`
 
-A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida. Inclua-a também no cartão da categoria, na home, e no [índice de ferramentas](docs/indice-ferramentas.md), em ordem alfabética. Se for de instalação avulsa, marque-a com um asterisco no cartão e no índice e acrescente-a à seção "Instalação das ferramentas". Outros quadros de aviso são opcionais.
+A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida. Inclua-a também no cartão da categoria, na home, e no [índice de ferramentas](docs/indice-ferramentas.md), em ordem alfabética, e em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md). Se for de instalação avulsa, marque-a com um asterisco nesses três lugares e acrescente-a à seção "Instalação das ferramentas". Outros quadros de aviso são opcionais.
 
 O build check confere esse formato em cada PR. Para rodar localmente:
 

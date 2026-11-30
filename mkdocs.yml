@@ -93,6 +93,7 @@ extra_css:
 nav:
   - Início: index.md
   - Índice de ferramentas: indice-ferramentas.md
+  - Qual ferramenta usar?: qual-ferramenta.md
   - 1. Reconhecimento Passivo e OSINT: 01-reconhecimento-osint.md
   - 2. Enumeração Ativa e Mapeamento de Rede: 02-enumeracao-mapeamento-rede.md
   - 3. Análise de Vulnerabilidades: 03-analise-vulnerabilidades.md
