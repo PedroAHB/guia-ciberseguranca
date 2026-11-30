@@ -248,7 +248,7 @@ amass subs -names -d site.example
 
     3. Na primeira execução, siga o assistente de ativação, que exige uma conta Maltego.
 
-    4. Opcional: para criar *transforms*, instale o SDK atual, um pacote Python separado, em um ambiente virtual. O `maltego-trx`, citado na sintaxe abaixo, é o SDK anterior e foi arquivado em 2026:
+    4. Opcional: para criar *transforms*, instale o SDK atual, um pacote Python separado, em um ambiente virtual. O SDK anterior, `maltego-trx`, foi arquivado em 2026:
 
         ```bash
         python3 -m venv ~/maltego-transforms
