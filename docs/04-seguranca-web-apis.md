@@ -320,13 +320,13 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 wpscan --update
 
 # Verificação padrão de um site
-wpscan --url [https://site]
+wpscan --url [https://site.example]
 
 # Extensões e temas vulneráveis, com token de API
-wpscan --url [https://site] --enumerate vp,vt --api-token [token]
+wpscan --url [https://site.example] --enumerate vp,vt --api-token [token]
 
 # Resultado salvo em JSON
-wpscan --url [https://site] --format json --output [resultado.json]
+wpscan --url [https://site.example] --format json --output [resultado.json]
 ```
 
 **Exemplo de uso:**

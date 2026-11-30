@@ -250,13 +250,13 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 
 ```bash
 # Lista com a profundidade padrão
-cewl -w [lista.txt] [https://site]
+cewl -w [lista.txt] [https://site.example]
 
 # Palavras com pelo menos seis letras, até um nível
-cewl -d 1 -m 6 -w [lista.txt] [https://site]
+cewl -d 1 -m 6 -w [lista.txt] [https://site.example]
 
 # Palavras com números e contagem de cada uma
-cewl --with-numbers -c [https://site]
+cewl --with-numbers -c [https://site.example]
 ```
 
 **Exemplo de uso:**
