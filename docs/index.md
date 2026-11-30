@@ -20,7 +20,7 @@ Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada 
     Execute as técnicas somente em laboratórios próprios ou ambientes cobertos por autorização formal e regras de engajamento. O operador é responsável por respeitar a legislação, o escopo acordado e a disponibilidade dos sistemas avaliados.
 
 !!! info "Nota sobre versionamento"
-    Ao lado do nome de cada ferramenta é indicada a versão estável mais recente identificada em julho de 2026 ou, nas ferramentas acrescentadas depois, na data da inclusão. Essa referência serve como baseline para identificar eventuais mudanças de sintaxe, *flags* descontinuadas ou funcionalidades ausentes em instalações mais antigas. Como diversos projetos possuem ciclos de lançamento contínuos (*rolling release*), recomenda-se sempre confirmar a versão instalada localmente (geralmente via `--version`, `-v` ou `-h`) antes de aplicar os comandos deste documento.
+    Ao lado do nome de cada ferramenta é indicada a versão estável mais recente do projeto, conferida em novembro de 2026; a do Kali pode ser anterior. Essa referência serve como baseline para identificar eventuais mudanças de sintaxe, *flags* descontinuadas ou funcionalidades ausentes em instalações mais antigas. Como diversos projetos possuem ciclos de lançamento contínuos (*rolling release*), recomenda-se sempre confirmar a versão instalada localmente (geralmente via `--version`, `-v` ou `-h`) antes de aplicar os comandos deste documento.
 
 ## Categorias
 
