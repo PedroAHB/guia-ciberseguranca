@@ -16,7 +16,14 @@ Esta seção desvia-se do paradigma de redes cabeadas (TCP/IP) para operar diret
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O Aircrack-ng não é uma ferramenta isolada, mas uma suíte completa de utilitários em C, especializada na auditoria de segurança de redes Wi-Fi (802.11), cuja operação fundamental depende da capacidade da placa de rede sem fio de operar em *modo monitor* — um estado de baixo nível no qual a interface captura todos os quadros (*frames*) 802.11 no ar dentro do seu alcance de rádio, incluindo aqueles não destinados ao próprio dispositivo, ao contrário do *modo managed* convencional. Composta por ferramentas especializadas e encadeadas (airmon-ng para gerência de interfaces, airodump-ng para captura e despejo de pacotes, aireplay-ng para injeção de pacotes forjados, e aircrack-ng propriamente, o motor de quebra criptográfica), a suíte implementa ataques estatísticos contra a cifra RC4 do WEP e a captura determinística do *4-way handshake* do WPA/WPA2, cuja quebra subsequente depende da derivação criptográfica PBKDF2 contra uma *wordlist*.
+**Para que serve:** Monitorar redes Wi-Fi e avaliar a segurança de WEP, WPA e WPA2.
+
+??? info "Como funciona"
+
+    O Aircrack-ng não é uma ferramenta isolada, mas uma suíte completa de utilitários em C, especializada na auditoria de segurança de redes Wi-Fi (802.11), cuja operação fundamental depende da capacidade da placa de rede sem fio de operar em *modo monitor* — um estado de baixo nível no qual a interface captura todos os quadros (*frames*) 802.11 no ar dentro do seu alcance de rádio, incluindo aqueles não destinados ao próprio dispositivo, ao contrário do *modo managed* convencional.
+
+    Composta por ferramentas especializadas e encadeadas (airmon-ng para gerência de interfaces, airodump-ng para captura e despejo de pacotes, aireplay-ng para injeção de pacotes forjados, e aircrack-ng propriamente, o motor de quebra criptográfica), a suíte implementa ataques estatísticos contra a cifra RC4 do WEP e a captura determinística do *4-way handshake* do WPA/WPA2, cuja quebra subsequente depende da derivação criptográfica PBKDF2 contra uma *wordlist*.
+
 * **Principais Funcionalidades:**
   * Gerenciamento de interfaces de rede sem fio, alternando entre modo gerenciado (*managed*) e modo monitor (*monitor mode*).
   * Captura passiva de tráfego 802.11 e despejo estruturado em arquivos *.cap*, incluindo *beacons*, *probes* e *handshakes*.
@@ -62,7 +69,14 @@ aircrack-ng captura_corp-01.cap -w wordlist_techcorp_wifi.txt
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
-* **Descrição Acadêmica/Técnica:** O Wifite é uma ferramenta de automação escrita em Python, projetada para orquestrar o fluxo completo de ataques contra redes sem fio ao encapsular e sequenciar a execução de múltiplas ferramentas subjacentes especializadas (Aircrack-ng, Reaver, Hashcat, entre outras) sob uma única interface de linha de comando simplificada. Em baixo nível, a ferramenta automatiza integralmente o ciclo operacional que seria manual no Aircrack-ng: ativação do modo monitor, varredura e listagem de todos os alvos próximos ordenados por força de sinal (RSSI), seleção heurística automática do vetor de ataque mais eficiente disponível para cada rede específica (WPS, captura de *handshake* WPA ou quebra de chave WEP), execução do ataque de desautenticação e, por fim, o encaminhamento automático do artefato capturado para o motor de quebra apropriado.
+**Para que serve:** Automatizar a avaliação de redes Wi-Fi com outras ferramentas.
+
+??? info "Como funciona"
+
+    O Wifite é uma ferramenta de automação escrita em Python, projetada para orquestrar o fluxo completo de ataques contra redes sem fio ao encapsular e sequenciar a execução de múltiplas ferramentas subjacentes especializadas (Aircrack-ng, Reaver, Hashcat, entre outras) sob uma única interface de linha de comando simplificada.
+
+    Em baixo nível, a ferramenta automatiza integralmente o ciclo operacional que seria manual no Aircrack-ng: ativação do modo monitor, varredura e listagem de todos os alvos próximos ordenados por força de sinal (RSSI), seleção heurística automática do vetor de ataque mais eficiente disponível para cada rede específica (WPS, captura de *handshake* WPA ou quebra de chave WEP), execução do ataque de desautenticação e, por fim, o encaminhamento automático do artefato capturado para o motor de quebra apropriado.
+
 * **Principais Funcionalidades:**
   * Automação integral do ciclo de ataque contra redes sem fio, minimizando a intervenção manual do operador.
   * Priorização e seleção automática de alvos com base na força do sinal (RSSI) e no vetor de ataque mais provável de sucesso.
@@ -96,7 +110,14 @@ sudo wifite --all --kill
 
 <span class="tool-tag">wi-fi</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">interface-gráfica</span>
 
-* **Descrição Acadêmica/Técnica:** O Kismet é um *framework* de detecção, coleta e análise de redes sem fio, desenvolvido em C++, que opera como um *sniffer* passivo multiplataforma e multiprotocolo (802.11 Wi-Fi, Bluetooth Classic/BLE, Zigbee, RFID e Sistemas de Rádio Definido por Software - SDR). Diferente do Aircrack-ng, cuja arquitetura é centrada primariamente em quebra criptográfica ativa, o Kismet é arquitetado como uma plataforma de inteligência de sinais (*Signals Intelligence*/SIGINT) contínua e passiva, empregando um modelo *servidor-cliente*: um processo *backend* (kismet_server) gerencia múltiplas fontes de captura simultâneas (várias placas Wi-Fi, dongles Bluetooth, receptores SDR) e agrega os dados em um banco relacional (SQLite), enquanto a interface web (kismet_client, acessível via navegador) exibe visualizações em tempo real, incluindo detecção heurística de anomalias como *rogue access points*, ataques de desautenticação em andamento e dispositivos realizando *fingerprinting* via *probe requests*.
+**Para que serve:** Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio.
+
+??? info "Como funciona"
+
+    O Kismet é um *framework* de detecção, coleta e análise de redes sem fio, desenvolvido em C++, que opera como um *sniffer* passivo multiplataforma e multiprotocolo (802.11 Wi-Fi, Bluetooth Classic/BLE, Zigbee, RFID e Sistemas de Rádio Definido por Software - SDR).
+
+    Diferente do Aircrack-ng, cuja arquitetura é centrada primariamente em quebra criptográfica ativa, o Kismet é arquitetado como uma plataforma de inteligência de sinais (*Signals Intelligence*/SIGINT) contínua e passiva, empregando um modelo *servidor-cliente*: um processo *backend* (kismet_server) gerencia múltiplas fontes de captura simultâneas (várias placas Wi-Fi, dongles Bluetooth, receptores SDR) e agrega os dados em um banco relacional (SQLite), enquanto a interface web (kismet_client, acessível via navegador) exibe visualizações em tempo real, incluindo detecção heurística de anomalias como *rogue access points*, ataques de desautenticação em andamento e dispositivos realizando *fingerprinting* via *probe requests*.
+
 * **Principais Funcionalidades:**
   * Detecção e monitoramento passivo e simultâneo de múltiplos protocolos sem fio (802.11, Bluetooth, Zigbee) através de fontes de captura concorrentes.
   * Identificação heurística de anomalias de segurança em tempo real, como *rogue access points*, redes duplicadas (*Evil Twin*) e ataques de desautenticação ativos.

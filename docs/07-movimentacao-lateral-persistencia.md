@@ -16,6 +16,8 @@ Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta 
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
+**Para que serve:** Criar túneis TCP e UDP sobre HTTP entre duas máquinas.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -35,7 +37,14 @@ Com privilégios elevados estabelecidos em um ponto de apoio (*foothold*), esta 
 
     Fonte: [kali.org/tools/chisel](https://www.kali.org/tools/chisel/).
 
-* **Descrição Acadêmica/Técnica:** O Chisel é uma ferramenta de tunelamento TCP/UDP rápida, desenvolvida em Go e compilada como um binário estático único (sem dependências externas), projetada para estabelecer túneis criptografados sobre HTTP/WebSocket entre um cliente e um servidor. Em baixo nível, a ferramenta opera em uma arquitetura cliente-servidor: uma instância atua como servidor (tipicamente na máquina do atacante, expondo uma porta de escuta), enquanto a outra atua como cliente (executada no *host* pivô comprometido), estabelecendo uma conexão *outbound* multiplexada sobre uma única sessão SSH encapsulada dentro de WebSocket. Essa característica é criticamente relevante em ambientes corporativos, pois o tráfego de tunelamento se assemelha a tráfego HTTP/HTTPS legítimo, contornando *firewalls* de saída (*egress filtering*) que tipicamente bloqueiam apenas portas não convencionais, ao mesmo tempo em que multiplexa múltiplos túneis lógicos (*forward* e *reverse*) sobre essa única conexão física.
+??? info "Como funciona"
+
+    O Chisel é uma ferramenta de tunelamento TCP/UDP rápida, desenvolvida em Go e compilada como um binário estático único (sem dependências externas), projetada para estabelecer túneis criptografados sobre HTTP/WebSocket entre um cliente e um servidor.
+
+    Em baixo nível, a ferramenta opera em uma arquitetura cliente-servidor: uma instância atua como servidor (tipicamente na máquina do atacante, expondo uma porta de escuta), enquanto a outra atua como cliente (executada no *host* pivô comprometido), estabelecendo uma conexão *outbound* multiplexada sobre uma única sessão SSH encapsulada dentro de WebSocket.
+
+    Essa característica é criticamente relevante em ambientes corporativos, pois o tráfego de tunelamento se assemelha a tráfego HTTP/HTTPS legítimo, contornando *firewalls* de saída (*egress filtering*) que tipicamente bloqueiam apenas portas não convencionais, ao mesmo tempo em que multiplexa múltiplos túneis lógicos (*forward* e *reverse*) sobre essa única conexão física.
+
 * **Principais Funcionalidades:**
   * Tunelamento reverso (*reverse tunneling*) que permite acesso a serviços internos de uma rede segmentada a partir de uma máquina externa, mesmo sem IP público na máquina pivô.
   * Tunelamento direto (*forward tunneling*) para redirecionamento de portas locais até um serviço remoto interno.
@@ -72,7 +81,14 @@ chisel client 203.0.113.50:8000 R:socks
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de qualquer aplicação para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa. Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, permitindo o uso irrestrito de ferramentas como Nmap ou NetExec através de túneis previamente estabelecidos (ex: via Chisel ou SSH).
+**Para que serve:** Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*.
+
+??? info "Como funciona"
+
+    O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de qualquer aplicação para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa.
+
+    Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, permitindo o uso irrestrito de ferramentas como Nmap ou NetExec através de túneis previamente estabelecidos (ex: via Chisel ou SSH).
+
 * **Principais Funcionalidades:**
   * Redirecionamento transparente e forçado do tráfego de rede de qualquer binário através de um ou mais *proxies*, sem necessidade de suporte nativo da aplicação.
   * Suporte ao encadeamento de múltiplos *proxies* em sequência (*proxy chaining*), aumentando o anonimato e a complexidade de rastreamento.
@@ -108,7 +124,14 @@ proxychains nxc smb 192.168.20.0/24 -u joao.silva -p 'Senha@2024'
 
 <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O Evil-WinRM é um cliente ofensivo em Ruby para o protocolo *Windows Remote Management* (WinRM), que implementa o padrão WS-Management sobre HTTP/HTTPS (portas 5985/5986) para estabelecer sessões de *shell* remota interativa e completa em sistemas Windows, análoga a uma sessão PowerShell legítima e nativa do sistema operacional alvo. Em baixo nível, a ferramenta autentica-se via NTLM ou Kerberos (com suporte nativo a *hashes* NTLM para *Pass-the-Hash*, eliminando a necessidade de senha em texto claro) e, uma vez estabelecida a sessão, opera como um cliente WinRM completo, permitindo não apenas a execução de comandos remotos, mas também a carga dinâmica de *scripts* e módulos PowerShell diretamente na memória do processo remoto (*in-memory loading*), evitando a gravação de artefatos maliciosos em disco e a consequente detecção por soluções de *antivírus* baseadas em assinatura de arquivo.
+**Para que serve:** Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM.
+
+??? info "Como funciona"
+
+    O Evil-WinRM é um cliente ofensivo em Ruby para o protocolo *Windows Remote Management* (WinRM), que implementa o padrão WS-Management sobre HTTP/HTTPS (portas 5985/5986) para estabelecer sessões de *shell* remota interativa e completa em sistemas Windows, análoga a uma sessão PowerShell legítima e nativa do sistema operacional alvo.
+
+    Em baixo nível, a ferramenta autentica-se via NTLM ou Kerberos (com suporte nativo a *hashes* NTLM para *Pass-the-Hash*, eliminando a necessidade de senha em texto claro) e, uma vez estabelecida a sessão, opera como um cliente WinRM completo, permitindo não apenas a execução de comandos remotos, mas também a carga dinâmica de *scripts* e módulos PowerShell diretamente na memória do processo remoto (*in-memory loading*), evitando a gravação de artefatos maliciosos em disco e a consequente detecção por soluções de *antivírus* baseadas em assinatura de arquivo.
+
 * **Principais Funcionalidades:**
   * Estabelecimento de sessão *shell* interativa completa via WinRM, com suporte a autoconclusão de comandos e histórico.
   * Autenticação flexível via senha em texto claro, *hash* NTLM (*Pass-the-Hash*) ou certificados Kerberos.

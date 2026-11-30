@@ -17,7 +17,14 @@ Nesta fase do ciclo de auditoria, o foco transita do [mapeamento topológico rea
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">web</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
-* **Descrição Acadêmica/Técnica:** Desenvolvido em linguagem Go pela ProjectDiscovery, o Nuclei é um motor de varredura de vulnerabilidades arquitetado sobre um modelo de execução declarativo baseado em *templates* YAML. Diferente de *scanners* tradicionais que operam primariamente via *banner grabbing* ou heurísticas fechadas, o Nuclei executa requisições HTTP, TCP, DNS e SSL exatas e customizadas, analisando as respostas contra padrões de expressões regulares (RegEx) ou *matchers* lógicos definidos pela comunidade. Essa abordagem de baixo nível (enviando o *payload* exato da exploração) reduz drasticamente a taxa de falsos positivos. Devido à sua altíssima concorrência e capacidade de saída em formatos estruturados (JSON), é amplamente adotado em *pipelines* de Integração e Entrega Contínuas (CI/CD) para testes de regressão de segurança.
+**Para que serve:** Procurar vulnerabilidades e configurações inseguras conhecidas com modelos prontos ou personalizados.
+
+??? info "Como funciona"
+
+    Desenvolvido em linguagem Go pela ProjectDiscovery, o Nuclei é um motor de varredura de vulnerabilidades arquitetado sobre um modelo de execução declarativo baseado em *templates* YAML. Diferente de *scanners* tradicionais que operam primariamente via *banner grabbing* ou heurísticas fechadas, o Nuclei executa requisições HTTP, TCP, DNS e SSL exatas e customizadas, analisando as respostas contra padrões de expressões regulares (RegEx) ou *matchers* lógicos definidos pela comunidade.
+
+    Essa abordagem de baixo nível (enviando o *payload* exato da exploração) reduz drasticamente a taxa de falsos positivos. Devido à sua altíssima concorrência e capacidade de saída em formatos estruturados (JSON), é amplamente adotado em *pipelines* de Integração e Entrega Contínuas (CI/CD) para testes de regressão de segurança.
+
 * **Principais Funcionalidades:**
   * Execução massiva e concorrente de verificações de segurança em múltiplos alvos simultaneamente.
   * Motor de *templates* flexível (YAML) que permite a rápida tradução de *Proof of Concepts* (PoCs) de novas CVEs em automações de detecção.
@@ -55,6 +62,8 @@ nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medi
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
+**Para que serve:** Analisar vulnerabilidades e conformidade em sistemas, com produto comercial e interface web.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Baixe o pacote `.deb` para Debian/Kali (amd64) em [tenable.com/downloads/nessus](https://www.tenable.com/downloads/nessus) e confira o *checksum* informado na página.
@@ -77,7 +86,12 @@ nuclei -u https://staging.alvo.com -tags config,cve -severity critical,high,medi
 
     Fonte: [documentação da Tenable](https://docs.tenable.com/nessus/Content/InstallNessusLinux.htm).
 
-* **Descrição Acadêmica/Técnica:** O Nessus, desenvolvido pela Tenable, é uma solução proprietária de varredura de vulnerabilidades amplamente consolidada como padrão na indústria corporativa. Em baixo nível, opera de forma arquiteturalmente análoga ao OpenVAS (que derivou de seu código *open-source* original), utilizando um motor que executa dezenas de milhares de *plugins* compilados, escritos na linguagem NASL (*Nessus Attack Scripting Language*). Sua distinção técnica principal reside na curadoria estrita e na telemetria global de suas assinaturas, o que lhe confere um índice de falsos positivos significativamente menor que as alternativas gratuitas. A ferramenta é projetada não apenas para inferência probabilística de CVEs via rede, mas fundamentalmente para a auditoria determinística do estado interno do sistema operacional.
+??? info "Como funciona"
+
+    O Nessus, desenvolvido pela Tenable, é uma solução proprietária de varredura de vulnerabilidades amplamente consolidada como padrão na indústria corporativa. Em baixo nível, opera de forma arquiteturalmente análoga ao OpenVAS (que derivou de seu código *open-source* original), utilizando um motor que executa dezenas de milhares de *plugins* compilados, escritos na linguagem NASL (*Nessus Attack Scripting Language*).
+
+    Sua distinção técnica principal reside na curadoria estrita e na telemetria global de suas assinaturas, o que lhe confere um índice de falsos positivos significativamente menor que as alternativas gratuitas. A ferramenta é projetada não apenas para inferência probabilística de CVEs via rede, mas fundamentalmente para a auditoria determinística do estado interno do sistema operacional.
+
 * **Principais Funcionalidades:**
   * Execução de varreduras autenticadas (*Credentialed Scans*) de altíssima precisão no registro do Windows e sistemas de arquivos Linux.
   * Auditoria nativa de conformidade baseada em *benchmarks* rigorosos (CIS, DISA STIG, HIPAA, PCI-DSS).
@@ -106,6 +120,8 @@ sudo /opt/nessus/sbin/nessuscli update
 ## 3.3 OpenVAS (Greenbone Vulnerability Management) — GVM v26.34 { #33-openvas-greenbone-vulnerability-management }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
+
+**Para que serve:** Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web.
 
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
@@ -138,7 +154,12 @@ sudo /opt/nessus/sbin/nessuscli update
 
     Fontes: [kali.org/tools/gvm](https://www.kali.org/tools/gvm/) e [guia da Greenbone para Kali](https://greenbone.github.io/docs/latest/22.4/kali/index.html).
 
-* **Descrição Acadêmica/Técnica:** O OpenVAS (*Open Vulnerability Assessment System*) é um *framework* corporativo de código aberto destinado ao gerenciamento centralizado de vulnerabilidades. Em baixo nível, não consiste em um executável isolado, mas sim em uma arquitetura baseada em múltiplos serviços: um processo gerenciador (gvmd), um servidor web para a interface de usuário (gsad) e o motor de varredura subjacente (ospd-openvas). O motor processa rotinas de testes denominadas *Network Vulnerability Tests* (NVTs), que são rotinas específicas desenvolvidas na linguagem NASL (*Nessus Attack Scripting Language*). Diferentemente de *scanners* que realizam apenas *banner grabbing* (inferência passiva), o OpenVAS atua de forma determinística por meio de varreduras autenticadas. Ele interage com o sistema de arquivos local do alvo via protocolos de administração (SMB, SSH, WMI) para auditar diretamente chaves de registro, permissões de diretórios e níveis de *patching* do *kernel*.
+??? info "Como funciona"
+
+    O OpenVAS (*Open Vulnerability Assessment System*) é um *framework* corporativo de código aberto destinado ao gerenciamento centralizado de vulnerabilidades. Em baixo nível, não consiste em um executável isolado, mas sim em uma arquitetura baseada em múltiplos serviços: um processo gerenciador (gvmd), um servidor web para a interface de usuário (gsad) e o motor de varredura subjacente (ospd-openvas).
+
+    O motor processa rotinas de testes denominadas *Network Vulnerability Tests* (NVTs), que são rotinas específicas desenvolvidas na linguagem NASL (*Nessus Attack Scripting Language*). Diferentemente de *scanners* que realizam apenas *banner grabbing* (inferência passiva), o OpenVAS atua de forma determinística por meio de varreduras autenticadas. Ele interage com o sistema de arquivos local do alvo via protocolos de administração (SMB, SSH, WMI) para auditar diretamente chaves de registro, permissões de diretórios e níveis de *patching* do *kernel*.
+
 * **Principais Funcionalidades:**
   * Execução de varreduras profundas e autenticadas (*Credentialed Scans*) para alta precisão e eliminação de falsos positivos.
   * Auditoria de conformidade e configurações incorretas diretamente no sistema operacional do ativo.
@@ -168,7 +189,14 @@ sudo gvm-check-setup
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** Desenvolvido em linguagem Perl e fundamentado na biblioteca de rede *LibWhisker*, o Nikto é um *scanner* de código aberto projetado estritamente para a auditoria infraestrutural de servidores HTTP/HTTPS (Camada 7 do modelo OSI). Diferente de ferramentas de análise dinâmica de aplicações (DAST), que testam a lógica da aplicação em execução (buscando falhas como SQLi ou XSS), o Nikto foca na configuração do *host*. Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco de dados interno de mais de 6.700 arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Por seu volume massivo e direto de requisições, é uma ferramenta ruidosa, projetada para identificar rapidamente *low-hanging fruits* (falhas de configuração triviais).
+**Para que serve:** Verificar falhas de configuração e arquivos inseguros em servidores web.
+
+??? info "Como funciona"
+
+    Desenvolvido em linguagem Perl e fundamentado na biblioteca de rede *LibWhisker*, o Nikto é um *scanner* de código aberto projetado estritamente para a auditoria infraestrutural de servidores HTTP/HTTPS (Camada 7 do modelo OSI). Diferente de ferramentas de análise dinâmica de aplicações (DAST), que testam a lógica da aplicação em execução (buscando falhas como SQLi ou XSS), o Nikto foca na configuração do *host*.
+
+    Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco de dados interno de mais de 6.700 arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Por seu volume massivo e direto de requisições, é uma ferramenta ruidosa, projetada para identificar rapidamente *low-hanging fruits* (falhas de configuração triviais).
+
 * **Principais Funcionalidades:**
   * Detecção de indexação de diretórios habilitada (*Directory Listing*) e arquivos de *backup/logs* expostos.
   * Auditoria rigorosa de cabeçalhos de resposta HTTP (ex: X-Frame-Options, Strict-Transport-Security, Server).

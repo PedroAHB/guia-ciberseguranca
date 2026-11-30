@@ -19,6 +19,8 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 
 <span class="tool-tag">contêineres</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
+**Para que serve:** Encontrar vulnerabilidades, segredos e erros de configuração em contêineres, código e infraestrutura.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -36,7 +38,12 @@ Esta seção final rompe com o paradigma reativo do *pentest* tradicional (audit
 
     Fontes: [kali.org/tools/trivy](https://www.kali.org/tools/trivy/) e [documentação do Trivy](https://trivy.dev/docs/latest/getting-started/installation/).
 
-* **Descrição Acadêmica/Técnica:** O Trivy, desenvolvido em Go pela Aqua Security, é um *scanner* de segurança unificado e abrangente, projetado para consolidar múltiplas superfícies de análise (imagens de contêiner, sistemas de arquivos, repositórios Git e definições IaC) em uma única ferramenta de execução rápida. Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) mantidos em cache local para varreduras subsequentes de alta velocidade, sem exigir conectividade repetida com serviços externos.
+??? info "Como funciona"
+
+    O Trivy, desenvolvido em Go pela Aqua Security, é um *scanner* de segurança unificado e abrangente, projetado para consolidar múltiplas superfícies de análise (imagens de contêiner, sistemas de arquivos, repositórios Git e definições IaC) em uma única ferramenta de execução rápida.
+
+    Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) mantidos em cache local para varreduras subsequentes de alta velocidade, sem exigir conectividade repetida com serviços externos.
+
 * **Principais Funcionalidades:**
   * Varredura de vulnerabilidades (CVEs) em imagens de contêiner, analisando tanto o sistema operacional base quanto dependências de aplicação.
   * Detecção de segredos expostos (*secrets scanning*), como chaves de API e credenciais *hardcoded*, diretamente no código-fonte ou em camadas de imagens.
@@ -75,6 +82,8 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
 
 <span class="tool-tag">código</span> <span class="tool-tag">contêineres</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
+**Para que serve:** Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Instale com o `pipx`, que isola a ferramenta do Python do sistema:
@@ -92,7 +101,12 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH api-pagamentos:v2.3
 
     Fontes: [documentação do Checkov](https://www.checkov.io/2.Basics/Installing%20Checkov.html) e [uso do pipx no Kali](https://www.kali.org/docs/general-use/python3-external-packages/).
 
-* **Descrição Acadêmica/Técnica:** O Checkov, desenvolvido em Python pela Bridgecrew (Palo Alto Networks), é uma ferramenta de análise estática (SAST) especializada exclusivamente na auditoria de Infraestrutura como Código (IaC). Em baixo nível, a ferramenta realiza o *parsing* sintático completo de arquivos de definição de infraestrutura (Terraform, CloudFormation, Kubernetes YAML, ARM Templates, Dockerfile), convertendo-os em uma representação de grafo abstrato de recursos e suas propriedades. Sobre essa representação estruturada, a ferramenta aplica centenas de políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
+??? info "Como funciona"
+
+    O Checkov, desenvolvido em Python pela Bridgecrew (Palo Alto Networks), é uma ferramenta de análise estática (SAST) especializada exclusivamente na auditoria de Infraestrutura como Código (IaC). Em baixo nível, a ferramenta realiza o *parsing* sintático completo de arquivos de definição de infraestrutura (Terraform, CloudFormation, Kubernetes YAML, ARM Templates, Dockerfile), convertendo-os em uma representação de grafo abstrato de recursos e suas propriedades.
+
+    Sobre essa representação estruturada, a ferramenta aplica centenas de políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
+
 * **Principais Funcionalidades:**
   * Auditoria estática de centenas de políticas de segurança predefinidas para múltiplos provedores de IaC (Terraform, CloudFormation, Kubernetes, Helm, Dockerfile, ARM).
   * Detecção de segredos expostos (*hardcoded secrets*) diretamente em arquivos de configuração de infraestrutura.
@@ -131,6 +145,8 @@ checkov -d ./infraestrutura_terraform --compact
 
 <span class="tool-tag">código</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
+**Para que serve:** Encontrar falhas e padrões inseguros em código-fonte.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Instale com o `pipx`, que isola a ferramenta do Python do sistema:
@@ -148,7 +164,14 @@ checkov -d ./infraestrutura_terraform --compact
 
     Fontes: [documentação do Semgrep](https://docs.semgrep.dev/getting-started/quickstart) e [uso do pipx no Kali](https://www.kali.org/docs/general-use/python3-external-packages/).
 
-* **Descrição Acadêmica/Técnica:** O Semgrep, desenvolvido em OCaml/Python pela Semgrep Inc. (anteriormente r2c), é uma ferramenta de análise estática de código-fonte (SAST) *multi-linguagem*, arquitetada para detectar padrões de vulnerabilidade e má prática de programação sem a necessidade de compilar o código analisado. Em baixo nível, a ferramenta realiza o *parsing* do código-fonte em uma Árvore de Sintaxe Abstrata (AST) genérica e independente de linguagem, sobre a qual aplica regras de correspondência de padrões (*pattern matching*) escritas em uma sintaxe declarativa YAML que se assemelha intencionalmente ao próprio código-fonte alvo, mas com suporte a metavariáveis (ex: $VAR) que capturam expressões arbitrárias. Essa abordagem permite que analistas de segurança escrevam regras customizadas de detecção (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada) com uma curva de aprendizado significativamente menor do que a exigida por ferramentas SAST tradicionais baseadas em análise de fluxo de dados complexa.
+??? info "Como funciona"
+
+    O Semgrep, desenvolvido em OCaml/Python pela Semgrep Inc. (anteriormente r2c), é uma ferramenta de análise estática de código-fonte (SAST) *multi-linguagem*, arquitetada para detectar padrões de vulnerabilidade e má prática de programação sem a necessidade de compilar o código analisado.
+
+    Em baixo nível, a ferramenta realiza o *parsing* do código-fonte em uma Árvore de Sintaxe Abstrata (AST) genérica e independente de linguagem, sobre a qual aplica regras de correspondência de padrões (*pattern matching*) escritas em uma sintaxe declarativa YAML que se assemelha intencionalmente ao próprio código-fonte alvo, mas com suporte a metavariáveis (ex: $VAR) que capturam expressões arbitrárias.
+
+    Essa abordagem permite que analistas de segurança escrevam regras customizadas de detecção (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada) com uma curva de aprendizado significativamente menor do que a exigida por ferramentas SAST tradicionais baseadas em análise de fluxo de dados complexa.
+
 * **Principais Funcionalidades:**
   * Análise estática de código-fonte (SAST) suportando dezenas de linguagens de programação (Python, JavaScript, Go, Java, C, entre outras).
   * Motor de regras declarativo e legível (YAML), com suporte a metavariáveis para correspondência de padrões flexíveis.

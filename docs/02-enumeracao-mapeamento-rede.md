@@ -20,7 +20,14 @@ Diferente do reconhecimento passivo, esta fase exige interação direta com a in
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** Nmap é um utilitário de código aberto para exploração de rede e auditoria de segurança. Em baixo nível, opera manipulando *sockets* brutos (*Raw Sockets*) para forjar pacotes customizados nas camadas 3 (Rede) e 4 (Transporte) do modelo OSI. Através da análise determinística e probabilística dos pacotes de resposta (como *flags* TCP SYN/ACK/RST, mensagens ICMP e peculiaridades do *Initial Sequence Number* - ISN), a ferramenta infere o estado das portas e a identidade do *stack* TCP/IP do alvo. Além do mapeamento, o Nmap integra um motor de execução (NSE - *Nmap Scripting Engine*) baseado na linguagem Lua, expandindo sua capacidade para auditoria automatizada e detecção de vulnerabilidades (*CVEs*).
+**Para que serve:** Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede.
+
+??? info "Como funciona"
+
+    Nmap é um utilitário de código aberto para exploração de rede e auditoria de segurança. Em baixo nível, opera manipulando *sockets* brutos (*Raw Sockets*) para forjar pacotes customizados nas camadas 3 (Rede) e 4 (Transporte) do modelo OSI.
+
+    Através da análise determinística e probabilística dos pacotes de resposta (como *flags* TCP SYN/ACK/RST, mensagens ICMP e peculiaridades do *Initial Sequence Number* - ISN), a ferramenta infere o estado das portas e a identidade do *stack* TCP/IP do alvo. Além do mapeamento, o Nmap integra um motor de execução (NSE - *Nmap Scripting Engine*) baseado na linguagem Lua, expandindo sua capacidade para auditoria automatizada e detecção de vulnerabilidades (*CVEs*).
+
 * **Principais Funcionalidades:**
   * Descoberta de *hosts* (*Host Discovery/Ping Sweep*) via requisições ICMP, TCP e ARP.
   * Execução de múltiplos algoritmos de varredura (TCP SYN *Stealth*, TCP Connect, UDP, XMAS, FIN, ACK).
@@ -59,7 +66,14 @@ sudo nmap -sS -p- -sV -O --min-rate 1000 10.0.5.0/24 -oA recon_interna_vlan5
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O Masscan é um *scanner* de portas TCP/UDP assíncrono arquitetado para varreduras de escopo global (ex: mapeamento de todo o espaço de endereçamento IPv4). Diferente do Nmap, que interage com a pilha TCP/IP do *kernel* do sistema operacional e aloca recursos para gerenciar o estado de cada conexão, o Masscan implementa sua própria micro-pilha TCP/IP em espaço de usuário (*user-space*). Operando de forma estritamente assíncrona via *raw sockets* (e suportando *drivers* de captura otimizados como o PF_RING), ele separa as *threads* de transmissão e recepção. Isso permite o envio ininterrupto de pacotes SYN e o processamento reativo de respostas SYN/ACK de forma independente, atingindo taxas teóricas de até 10 milhões de pacotes por segundo.
+**Para que serve:** Varrer portas em faixas de rede muito grandes com alta velocidade.
+
+??? info "Como funciona"
+
+    O Masscan é um *scanner* de portas TCP/UDP assíncrono arquitetado para varreduras de escopo global (ex: mapeamento de todo o espaço de endereçamento IPv4). Diferente do Nmap, que interage com a pilha TCP/IP do *kernel* do sistema operacional e aloca recursos para gerenciar o estado de cada conexão, o Masscan implementa sua própria micro-pilha TCP/IP em espaço de usuário (*user-space*).
+
+    Operando de forma estritamente assíncrona via *raw sockets* (e suportando *drivers* de captura otimizados como o PF_RING), ele separa as *threads* de transmissão e recepção. Isso permite o envio ininterrupto de pacotes SYN e o processamento reativo de respostas SYN/ACK de forma independente, atingindo taxas teóricas de até 10 milhões de pacotes por segundo.
+
 * **Principais Funcionalidades:**
   * Transmissão assíncrona de alto desempenho com *bypass* da pilha de rede do *kernel*.
   * Controle restrito e granular da banda utilizada via limitação exata de pacotes por segundo (--rate).
@@ -92,7 +106,14 @@ sudo masscan -p22,3389 198.18.0.0/16 --rate=50000 -oG recon_massivo_admin.grep
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** Operando exclusivamente na Camada 2 (Enlace de Dados) do modelo OSI, o Netdiscover é uma ferramenta projetada para a identificação de *hosts* vivos em redes locais (LANs) utilizando o protocolo ARP (*Address Resolution Protocol*). Diferente de varredores tradicionais que operam nas camadas 3 e 4 via ICMP ou TCP/UDP, o Netdiscover não depende de roteamento. Ele identifica ativos injetando requisições ARP no domínio de *broadcast* (modo ativo) ou interceptando tráfego ARP preexistente (modo passivo). Como o tráfego ARP é fundamental para a comunicação em rede local e raramente filtrado por *firewalls* de *host* (como o Windows Defender Firewall), o Netdiscover é altamente eficaz para mapear ativos antes da execução de varreduras de portas em camadas superiores.
+**Para que serve:** Encontrar dispositivos ativos na rede local por meio do protocolo ARP.
+
+??? info "Como funciona"
+
+    Operando exclusivamente na Camada 2 (Enlace de Dados) do modelo OSI, o Netdiscover é uma ferramenta projetada para a identificação de *hosts* vivos em redes locais (LANs) utilizando o protocolo ARP (*Address Resolution Protocol*). Diferente de varredores tradicionais que operam nas camadas 3 e 4 via ICMP ou TCP/UDP, o Netdiscover não depende de roteamento.
+
+    Ele identifica ativos injetando requisições ARP no domínio de *broadcast* (modo ativo) ou interceptando tráfego ARP preexistente (modo passivo). Como o tráfego ARP é fundamental para a comunicação em rede local e raramente filtrado por *firewalls* de *host* (como o Windows Defender Firewall), o Netdiscover é altamente eficaz para mapear ativos antes da execução de varreduras de portas em camadas superiores.
+
 * **Principais Funcionalidades:**
   * Operação bidirecional: Mapeamento ativo (injeção de *requests*) e reconhecimento estritamente passivo (escuta de *promiscuous mode*).
   * Resolução automática de *Organizationally Unique Identifier* (OUI) para identificar os fabricantes das placas de rede (ex: Cisco, VMware, Apple), auxiliando no *fingerprinting* inicial de dispositivos (ex: impressoras vs. *hypervisors*).
@@ -126,7 +147,16 @@ sudo netdiscover -p -i eth0
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
-* **Descrição Acadêmica/Técnica:** O Legion é um *framework* de *penetration testing* semi-automatizado, com interface gráfica desenvolvida em Python (via PyQt), que atua como um orquestrador para diversas ferramentas subjacentes de varredura e exploração (como Nmap, Masscan, Nikto, Dirb, Enum4linux e Hydra). Sua arquitetura baseia-se em execução sensível ao contexto (*context-aware automation*): ao identificar um serviço específico em uma porta (ex: HTTP na porta 80), o *framework* dinamicamente sugere e automatiza a execução de *scripts* e varreduras direcionadas exclusivamente àquele protocolo. Em baixo nível, ele abstrai a sintaxe complexa de múltiplos utilitários de linha de comando, estruturando os retornos padrão (*stdout/stderr*) em um banco de dados relacional local (SQLite) para centralização de evidências e gerenciamento de estado do projeto.
+**Para que serve:** Reunir várias ferramentas de varredura de rede em uma interface gráfica.
+
+??? info "Como funciona"
+
+    O Legion é um *framework* de *penetration testing* semi-automatizado, com interface gráfica desenvolvida em Python (via PyQt), que atua como um orquestrador para diversas ferramentas subjacentes de varredura e exploração (como Nmap, Masscan, Nikto, Dirb, Enum4linux e Hydra).
+
+    Sua arquitetura baseia-se em execução sensível ao contexto (*context-aware automation*): ao identificar um serviço específico em uma porta (ex: HTTP na porta 80), o *framework* dinamicamente sugere e automatiza a execução de *scripts* e varreduras direcionadas exclusivamente àquele protocolo.
+
+    Em baixo nível, ele abstrai a sintaxe complexa de múltiplos utilitários de linha de comando, estruturando os retornos padrão (*stdout/stderr*) em um banco de dados relacional local (SQLite) para centralização de evidências e gerenciamento de estado do projeto.
+
 * **Principais Funcionalidades:**
   * Interface gráfica interativa para visualização em árvore de *hosts*, portas, serviços e vulnerabilidades.
   * Execução modular e encadeada de ferramentas baseada em assinaturas de serviços descobertos.

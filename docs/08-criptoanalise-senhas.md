@@ -19,7 +19,14 @@ Ao longo das fases anteriores, diversos artefatos criptográficos são coletados
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O Hashcat é o motor de quebra de senhas mais performático da indústria, desenvolvido em C e OpenCL/CUDA, arquitetado para explorar o paralelismo massivo de Unidades de Processamento Gráfico (GPUs) em vez de depender exclusivamente do processamento sequencial de CPUs. Em baixo nível, a ferramenta compila *kernels* de computação específicos para cada algoritmo de *hash* suportado (mais de 350 modos, identificados numericamente), distribuindo o cálculo de milhões a bilhões de tentativas de *hash* por segundo entre os múltiplos núcleos de processamento paralelo de uma GPU. O motor suporta múltiplos vetores de ataque simultâneos e mutuamente combináveis — força bruta pura (*Brute-Force*), dicionário direto (*Straight*), *combinator* (concatenação de duas listas) e, mais notavelmente, ataques baseados em regras (*Rule-Based*), onde uma sintaxe compacta de transformação (ex: capitalização, substituição de caracteres, adição de sufixos numéricos) é aplicada dinamicamente sobre cada palavra de uma *wordlist* de entrada, multiplicando exponencialmente o espaço de busca sem a necessidade de armazenar fisicamente essas variações.
+**Para que serve:** Avaliar a força de senhas a partir de *hashes*, usando GPU.
+
+??? info "Como funciona"
+
+    O Hashcat é o motor de quebra de senhas mais performático da indústria, desenvolvido em C e OpenCL/CUDA, arquitetado para explorar o paralelismo massivo de Unidades de Processamento Gráfico (GPUs) em vez de depender exclusivamente do processamento sequencial de CPUs. Em baixo nível, a ferramenta compila *kernels* de computação específicos para cada algoritmo de *hash* suportado (mais de 350 modos, identificados numericamente), distribuindo o cálculo de milhões a bilhões de tentativas de *hash* por segundo entre os múltiplos núcleos de processamento paralelo de uma GPU.
+
+    O motor suporta múltiplos vetores de ataque simultâneos e mutuamente combináveis — força bruta pura (*Brute-Force*), dicionário direto (*Straight*), *combinator* (concatenação de duas listas) e, mais notavelmente, ataques baseados em regras (*Rule-Based*), onde uma sintaxe compacta de transformação (ex: capitalização, substituição de caracteres, adição de sufixos numéricos) é aplicada dinamicamente sobre cada palavra de uma *wordlist* de entrada, multiplicando exponencialmente o espaço de busca sem a necessidade de armazenar fisicamente essas variações.
+
 * **Principais Funcionalidades:**
   * Aceleração massiva via GPU (OpenCL/CUDA), atingindo taxas de processamento ordens de magnitude superiores a implementações baseadas em CPU.
   * Suporte a mais de 350 algoritmos de *hash* distintos (NTLM, MD5, SHA-family, bcrypt, Kerberos 5 TGS-REP, WPA/WPA2, entre outros).
@@ -58,7 +65,16 @@ hashcat -m 1000 hash_ntlm_extraido.txt /usr/share/wordlists/rockyou.txt -r /usr/
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O John the Ripper (JtR) é um dos motores de quebra de senhas mais tradicionais e versáteis da indústria, desenvolvido em C, historicamente otimizado para processamento em CPU (embora sua variante *jumbo* também ofereça suporte experimental a OpenCL). Sua distinção arquitetural central reside no utilitário auxiliar *format-agnostic*, capaz de identificar automaticamente o algoritmo de um *hash* através de análise estrutural (comprimento, *salt*, delimitadores), e no script auxiliar *\*2john*, uma família de conversores que extrai hashes de formatos de arquivo proprietários e complexos (ex: documentos protegidos do Office, arquivos ZIP/RAR criptografados, chaves privadas SSH) para o formato de texto simples que o motor de quebra consegue processar. O modo de ataque "Single Crack" é particularmente notável por sua inteligência contextual, utilizando os próprios metadados da conta (nome de usuário, campos GECOS) como base para gerar candidatos de senha altamente direcionados antes de recorrer a *wordlists* genéricas.
+**Para que serve:** Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos.
+
+??? info "Como funciona"
+
+    O John the Ripper (JtR) é um dos motores de quebra de senhas mais tradicionais e versáteis da indústria, desenvolvido em C, historicamente otimizado para processamento em CPU (embora sua variante *jumbo* também ofereça suporte experimental a OpenCL).
+
+    Sua distinção arquitetural central reside no utilitário auxiliar *format-agnostic*, capaz de identificar automaticamente o algoritmo de um *hash* através de análise estrutural (comprimento, *salt*, delimitadores), e no script auxiliar *\*2john*, uma família de conversores que extrai hashes de formatos de arquivo proprietários e complexos (ex: documentos protegidos do Office, arquivos ZIP/RAR criptografados, chaves privadas SSH) para o formato de texto simples que o motor de quebra consegue processar.
+
+    O modo de ataque "Single Crack" é particularmente notável por sua inteligência contextual, utilizando os próprios metadados da conta (nome de usuário, campos GECOS) como base para gerar candidatos de senha altamente direcionados antes de recorrer a *wordlists* genéricas.
+
 * **Principais Funcionalidades:**
   * Identificação automática do formato/algoritmo de *hash* sem necessidade de especificação manual prévia na maioria dos casos.
   * Suporte extensivo a conversores *\*2john* para extração de hashes de arquivos protegidos (Office, PDF, ZIP, RAR, chaves SSH privadas).
@@ -101,10 +117,17 @@ john --wordlist=/usr/share/wordlists/rockyou.txt hashes_servidor.txt
 
 <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
+**Para que serve:** Gerar listas de palavras com tamanho e caracteres definidos.
+
 !!! warning "Projeto sem atualizações recentes"
     A versão 3.6 do Crunch, a mais recente, é de 2014 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali. Alternativas para gerar listas por padrão: `maskprocessor`, que também já vem no Kali, e as máscaras do [Hashcat](#81-hashcat).
 
-* **Descrição Acadêmica/Técnica:** O Crunch é um gerador de *wordlists* customizadas escrito em C, projetado para produzir combinações sistemáticas e exaustivas de caracteres de acordo com parâmetros rígidos definidos pelo operador (comprimento mínimo/máximo, conjunto de caracteres, padrões estruturais fixos). Diferente de *wordlists* estáticas pré-compiladas (como a rockyou.txt), que representam senhas reais previamente vazadas, o Crunch opera de forma puramente combinatória e determinística, iterando metodicamente por todo o espaço amostral definido pelos parâmetros de entrada. Sua funcionalidade de padrões (-t) é particularmente relevante para engenharia social direcionada, permitindo fixar segmentos conhecidos ou inferidos da senha (ex: o nome da empresa) e permutar apenas as posições variáveis remanescentes (ex: dígitos de ano ou caracteres especiais), reduzindo drasticamente o espaço de busca em relação a uma força bruta genérica e irrestrita.
+??? info "Como funciona"
+
+    O Crunch é um gerador de *wordlists* customizadas escrito em C, projetado para produzir combinações sistemáticas e exaustivas de caracteres de acordo com parâmetros rígidos definidos pelo operador (comprimento mínimo/máximo, conjunto de caracteres, padrões estruturais fixos). Diferente de *wordlists* estáticas pré-compiladas (como a rockyou.txt), que representam senhas reais previamente vazadas, o Crunch opera de forma puramente combinatória e determinística, iterando metodicamente por todo o espaço amostral definido pelos parâmetros de entrada.
+
+    Sua funcionalidade de padrões (-t) é particularmente relevante para engenharia social direcionada, permitindo fixar segmentos conhecidos ou inferidos da senha (ex: o nome da empresa) e permutar apenas as posições variáveis remanescentes (ex: dígitos de ano ou caracteres especiais), reduzindo drasticamente o espaço de busca em relação a uma força bruta genérica e irrestrita.
+
 * **Principais Funcionalidades:**
   * Geração combinatória e exaustiva de *wordlists* com controle granular de comprimento mínimo e máximo.
   * Definição de conjuntos de caracteres customizados (numérico, alfabético, especial ou combinações arbitrárias).

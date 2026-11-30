@@ -20,7 +20,16 @@ Diferente das fases anteriores, voltadas à infraestrutura e rede, esta seção 
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span>
 
-* **Descrição Acadêmica/Técnica:** Desenvolvido pela PortSwigger em Java, o Burp Suite é uma plataforma integrada para testes de segurança em aplicações web, arquitetada em torno de um *proxy* de interceptação *man-in-the-middle* (MITM) que se posiciona entre o navegador do analista e o servidor alvo. Em baixo nível, ele termina a sessão TLS do cliente e estabelece uma nova conexão criptografada com o destino, utilizando um certificado raiz próprio (CA *self-signed*) instalado no navegador para descriptografar e permitir a manipulação em tempo real de requisições e respostas HTTP/HTTPS antes da retransmissão. Sobre essa camada de interceptação, a suíte agrega múltiplos módulos especializados (Repeater, Intruder, Scanner, Sequencer, Decoder), permitindo desde a manipulação manual granular de parâmetros até a automação de ataques de força bruta e a varredura ativa/passiva de vulnerabilidades lógicas.
+**Para que serve:** Interceptar, inspecionar e modificar o tráfego de aplicações web durante testes.
+
+??? info "Como funciona"
+
+    Desenvolvido pela PortSwigger em Java, o Burp Suite é uma plataforma integrada para testes de segurança em aplicações web, arquitetada em torno de um *proxy* de interceptação *man-in-the-middle* (MITM) que se posiciona entre o navegador do analista e o servidor alvo.
+
+    Em baixo nível, ele termina a sessão TLS do cliente e estabelece uma nova conexão criptografada com o destino, utilizando um certificado raiz próprio (CA *self-signed*) instalado no navegador para descriptografar e permitir a manipulação em tempo real de requisições e respostas HTTP/HTTPS antes da retransmissão.
+
+    Sobre essa camada de interceptação, a suíte agrega múltiplos módulos especializados (Repeater, Intruder, Scanner, Sequencer, Decoder), permitindo desde a manipulação manual granular de parâmetros até a automação de ataques de força bruta e a varredura ativa/passiva de vulnerabilidades lógicas.
+
 * **Principais Funcionalidades:**
   * Interceptação, suspensão e edição manual de requisições/respostas HTTP em trânsito (módulo *Proxy*).
   * Reenvio manual e iterativo de requisições isoladas para análise de comportamento da aplicação (módulo *Repeater*).
@@ -48,6 +57,8 @@ java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-fil
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
+**Para que serve:** Testar aplicações web com *proxy* e *scanner* automático de código aberto.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -67,7 +78,12 @@ java -jar [caminho_burpsuite_pro.jar] --project-file=[projeto.burp] --config-fil
 
     Fonte: [kali.org/tools/zaproxy](https://www.kali.org/tools/zaproxy/).
 
-* **Descrição Acadêmica/Técnica:** O ZAP (antigo OWASP ZAP) é um *proxy* de interceptação e *scanner* de vulnerabilidades de código aberto, desenvolvido em Java. Nasceu como projeto da OWASP, deixou a fundação em 2023 e, desde 2024, é mantido pela equipe do ZAP com patrocínio da Checkmarx. Foi arquitetado como alternativa livre e totalmente automatizável ao Burp Suite. Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider*, baseado no motor de navegação Selenium/HtmlUnit, complementa o rastreamento tradicional ao renderizar e interagir com aplicações que dependem intensamente de JavaScript (*Single Page Applications*).
+??? info "Como funciona"
+
+    O ZAP (antigo OWASP ZAP) é um *proxy* de interceptação e *scanner* de vulnerabilidades de código aberto, desenvolvido em Java. Nasceu como projeto da OWASP, deixou a fundação em 2023 e, desde 2024, é mantido pela equipe do ZAP com patrocínio da Checkmarx. Foi arquitetado como alternativa livre e totalmente automatizável ao Burp Suite.
+
+    Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider*, baseado no motor de navegação Selenium/HtmlUnit, complementa o rastreamento tradicional ao renderizar e interagir com aplicações que dependem intensamente de JavaScript (*Single Page Applications*).
+
 * **Principais Funcionalidades:**
   * Rastreamento automatizado de aplicações web tradicionais (*Traditional Spider*) e SPAs renderizadas em JavaScript (*Ajax Spider*).
   * Motor de varredura passiva (análise não intrusiva de respostas) e ativa (envio de *payloads* de ataque) para detecção de falhas do *OWASP Top 10*.
@@ -106,7 +122,14 @@ zap.sh -cmd -quickurl https://staging.alvo.com -quickprogress -quickout relatori
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
-* **Descrição Acadêmica/Técnica:** O SQLmap é uma ferramenta de exploração automatizada de injeção SQL (SQLi), desenvolvida em Python, projetada para detectar e explorar falhas de sanitização de entrada em camadas de persistência de dados. Em baixo nível, o motor opera através de um extenso conjunto de técnicas de inferência: *Boolean-based blind*, *Error-based*, *UNION query-based*, *Stacked queries* e *Time-based blind*, testando sistematicamente a resposta da aplicação a payloads booleanos e temporizados quando não há retorno direto de dados na tela. Uma vez confirmado o vetor de injeção, a ferramenta é capaz de impressão digital do SGBD (*fingerprinting* via banners e comportamento de funções nativas), enumeração de metadados (bancos, tabelas, colunas) através de consultas SQL cegas reconstruídas byte a byte, e, dependendo dos privilégios do usuário do banco, escalonamento para execução de comandos no sistema operacional subjacente via funcionalidades nativas do SGBD (ex: xp_cmdshell no MSSQL).
+**Para que serve:** Detectar e confirmar falhas de injeção SQL em aplicações web.
+
+??? info "Como funciona"
+
+    O SQLmap é uma ferramenta de exploração automatizada de injeção SQL (SQLi), desenvolvida em Python, projetada para detectar e explorar falhas de sanitização de entrada em camadas de persistência de dados. Em baixo nível, o motor opera através de um extenso conjunto de técnicas de inferência: *Boolean-based blind*, *Error-based*, *UNION query-based*, *Stacked queries* e *Time-based blind*, testando sistematicamente a resposta da aplicação a payloads booleanos e temporizados quando não há retorno direto de dados na tela.
+
+    Uma vez confirmado o vetor de injeção, a ferramenta é capaz de impressão digital do SGBD (*fingerprinting* via banners e comportamento de funções nativas), enumeração de metadados (bancos, tabelas, colunas) através de consultas SQL cegas reconstruídas byte a byte, e, dependendo dos privilégios do usuário do banco, escalonamento para execução de comandos no sistema operacional subjacente via funcionalidades nativas do SGBD (ex: xp_cmdshell no MSSQL).
+
 * **Principais Funcionalidades:**
   * Detecção automatizada de múltiplos tipos de injeção SQL (*Boolean, Error, Union, Stacked, Time-based*) em parâmetros GET, POST, *headers* e *cookies*.
   * Suporte nativo a mais de uma dezena de Sistemas Gerenciadores de Banco de Dados (MySQL, PostgreSQL, MSSQL, Oracle, SQLite, entre outros).
@@ -147,7 +170,14 @@ sqlmap -u "http://alvo.com/noticia.php?id=15" -D portal_noticias -T usuarios_adm
 
 <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O ffuf é uma ferramenta de *fuzzing* web de alto desempenho, escrita em linguagem Go, projetada para a descoberta de conteúdo e a manipulação sistemática de qualquer ponto de uma requisição HTTP através da substituição de uma palavra-chave (FUZZ) por entradas provenientes de uma *wordlist*. Em baixo nível, sua arquitetura aproveita a concorrência nativa do Go (*goroutines*) para disparar um volume massivo de requisições HTTP simultâneas, avaliando as respostas com base em filtros granulares de código de status, tamanho de resposta, contagem de palavras/linhas ou tempo de resposta, permitindo isolar resultados relevantes mesmo em aplicações que retornam página 200 genérica para recursos inexistentes (*soft 404s*). Sua flexibilidade de posicionamento do marcador FUZZ permite aplicá-lo não apenas a diretórios de URL, mas também a parâmetros, *headers*, valores de *cookies* e sub-domínios (*virtual host fuzzing*).
+**Para que serve:** Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web.
+
+??? info "Como funciona"
+
+    O ffuf é uma ferramenta de *fuzzing* web de alto desempenho, escrita em linguagem Go, projetada para a descoberta de conteúdo e a manipulação sistemática de qualquer ponto de uma requisição HTTP através da substituição de uma palavra-chave (FUZZ) por entradas provenientes de uma *wordlist*.
+
+    Em baixo nível, sua arquitetura aproveita a concorrência nativa do Go (*goroutines*) para disparar um volume massivo de requisições HTTP simultâneas, avaliando as respostas com base em filtros granulares de código de status, tamanho de resposta, contagem de palavras/linhas ou tempo de resposta, permitindo isolar resultados relevantes mesmo em aplicações que retornam página 200 genérica para recursos inexistentes (*soft 404s*). Sua flexibilidade de posicionamento do marcador FUZZ permite aplicá-lo não apenas a diretórios de URL, mas também a parâmetros, *headers*, valores de *cookies* e sub-domínios (*virtual host fuzzing*).
+
 * **Principais Funcionalidades:**
   * Descoberta de diretórios, arquivos e *endpoints* de API ocultos através de substituição posicional do marcador FUZZ.
   * *Fuzzing* de sub-domínios (via manipulação do cabeçalho Host) e de parâmetros GET/POST para identificação de entradas ocultas.

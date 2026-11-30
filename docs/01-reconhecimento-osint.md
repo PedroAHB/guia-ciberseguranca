@@ -18,7 +18,13 @@ Como fase inicial do ciclo de vida de um engajamento de segurança ofensiva, est
 
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O theHarvester é um *script* desenvolvido em Python projetado para a automação da coleta de dados de inteligência em fontes abertas. Operando em nível de aplicação (Camada 7 do modelo OSI), ele realiza requisições iterativas a motores de busca públicos, servidores de chaves PGP e APIs de terceiros (como Shodan, Hunter.io, e DNSdumpster) para compilar metadados associados a um domínio alvo. A arquitetura da ferramenta minimiza o tráfego de rede direto contra a infraestrutura do alvo, caracterizando-se primariamente como uma técnica de reconhecimento passivo, mitigando a probabilidade de detecção por sistemas de prevenção de intrusão (IPS).
+**Para que serve:** Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas.
+
+??? info "Como funciona"
+
+    O theHarvester é um *script* desenvolvido em Python projetado para a automação da coleta de dados de inteligência em fontes abertas. Operando em nível de aplicação (Camada 7 do modelo OSI), ele realiza requisições iterativas a motores de busca públicos, servidores de chaves PGP e APIs de terceiros (como Shodan, Hunter.io, e DNSdumpster) para compilar metadados associados a um domínio alvo.
+
+    A arquitetura da ferramenta minimiza o tráfego de rede direto contra a infraestrutura do alvo, caracterizando-se primariamente como uma técnica de reconhecimento passivo, mitigando a probabilidade de detecção por sistemas de prevenção de intrusão (IPS).
 
 * **Principais Funcionalidades:**
   * Extração passiva de subdomínios, endereços IPv4/IPv6 e URLs associadas ao domínio.
@@ -51,10 +57,17 @@ theHarvester -d alvo.com -b all -l 500 -f recon_alvo_inicial
 
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
+**Para que serve:** Reunir e organizar pesquisas em fontes abertas, com módulos e banco de dados próprio.
+
 !!! warning "Projeto sem atualizações recentes"
     O código do Recon-ng não muda desde novembro de 2024 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali, mas módulos que dependem de APIs externas podem falhar. Alternativas em desenvolvimento ativo: [BBOT](https://github.com/blacklanternsecurity/bbot) e, para subdomínios, [Subfinder](https://github.com/projectdiscovery/subfinder).
 
-* **Descrição Acadêmica/Técnica:** O recon-ng é um framework de reconhecimento web completo, desenvolvido em Python, que adota uma arquitetura modular análoga ao Metasploit. Diferente de scripts isolados, ele utiliza uma base de dados SQLite estruturada para armazenar hosts, contatos, localizações e vulnerabilidades, permitindo a correlação de dados entre diferentes módulos. O sistema opera através de uma interface de linha de comando (CLI) que gerencia workspaces, garantindo a segregação de dados entre diferentes projetos de auditoria. Sua extensibilidade via APIs de terceiros permite a automação de consultas complexas e o processamento de grandes volumes de dados de inteligência sem interação direta com o alvo.
+??? info "Como funciona"
+
+    O recon-ng é um framework de reconhecimento web completo, desenvolvido em Python, que adota uma arquitetura modular análoga ao Metasploit. Diferente de scripts isolados, ele utiliza uma base de dados SQLite estruturada para armazenar hosts, contatos, localizações e vulnerabilidades, permitindo a correlação de dados entre diferentes módulos.
+
+    O sistema opera através de uma interface de linha de comando (CLI) que gerencia workspaces, garantindo a segregação de dados entre diferentes projetos de auditoria. Sua extensibilidade via APIs de terceiros permite a automação de consultas complexas e o processamento de grandes volumes de dados de inteligência sem interação direta com o alvo.
+
 * **Principais Funcionalidades:**
   * Arquitetura modular dividida em: *Discovery*, *Exploitation*, *Import*, *Recon* e *Reporting*.
   * Gestão de inventário técnico através de tabelas em banco de dados interno.
@@ -105,7 +118,14 @@ show hosts
 
 <span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
-* **Descrição Acadêmica/Técnica:** O OWASP Amass é uma ferramenta desenvolvida em linguagem Go, arquitetada para o mapeamento profundo da superfície de ataque e descoberta de ativos em redes externas. Diferente de *scripts* de enumeração simples, o Amass estrutura os dados coletados utilizando um banco de dados de grafos, o que permite a análise relacional entre domínios, endereços IP e provedores de hospedagem. Em baixo nível, a ferramenta implementa técnicas heurísticas, incluindo consultas a dezenas de APIs de *Threat Intelligence*, *scraping* de mecanismos de busca, análise de *Certificate Transparency* (CT Logs), resolução recursiva de DNS, detecção de *wildcards* e permutações de nomes para inferir a existência de infraestruturas não documentadas.
+**Para que serve:** Mapear subdomínios e outros ativos que uma organização expõe na internet.
+
+??? info "Como funciona"
+
+    O OWASP Amass é uma ferramenta desenvolvida em linguagem Go, arquitetada para o mapeamento profundo da superfície de ataque e descoberta de ativos em redes externas. Diferente de *scripts* de enumeração simples, o Amass estrutura os dados coletados utilizando um banco de dados de grafos, o que permite a análise relacional entre domínios, endereços IP e provedores de hospedagem.
+
+    Em baixo nível, a ferramenta implementa técnicas heurísticas, incluindo consultas a dezenas de APIs de *Threat Intelligence*, *scraping* de mecanismos de busca, análise de *Certificate Transparency* (CT Logs), resolução recursiva de DNS, detecção de *wildcards* e permutações de nomes para inferir a existência de infraestruturas não documentadas.
+
 * **Principais Funcionalidades:**
   * Mapeamento de organizações através de *Autonomous System Numbers* (ASN) e blocos CIDR.
   * Execução de enumeração ativa (resolução e força bruta DNS) e passiva (coleta de terceiros sem tocar no alvo).
@@ -144,6 +164,8 @@ amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span>
 
+**Para que serve:** Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades.
+
 !!! info "Instalação avulsa: não vem por padrão no Kali"
 
     1. Atualize a lista de pacotes e instale:
@@ -171,7 +193,13 @@ amass enum -active -d alvo.com -brute -ip -dir ./recon_amass_alvo
 
     Fontes: [kali.org/tools/maltego](https://www.kali.org/tools/maltego/) e [Maltego Transforms SDK](https://github.com/MaltegoTech/maltego-transforms).
 
-* **Descrição Acadêmica/Técnica:** O Maltego é uma plataforma de mineração de dados e análise de vínculos (*link analysis*), desenvolvida em Java, com arquitetura primariamente orientada a uma interface gráfica de grafos relacionais. Sua operação ocorre por meio de entidades (nós) que são submetidas a "transformações" (*transforms*). Em baixo nível, um *transform* é um código (frequentemente em Python) executado localmente ou em servidores de terceiros (TAS - *Transform Application Server*), encarregado de realizar consultas estruturadas via APIs a bases de dados públicas e privadas (ex: registros WHOIS, Shodan, redes sociais e inteligência de ameaças). O retorno de dados em formato XML é instantaneamente renderizado em um grafo direcionado, permitindo ao analista correlacionar dezenas de milhares de artefatos de infraestrutura de TI, e identificar interdependências ocultas durante a modelagem de ameaças.
+??? info "Como funciona"
+
+    O Maltego é uma plataforma de mineração de dados e análise de vínculos (*link analysis*), desenvolvida em Java, com arquitetura primariamente orientada a uma interface gráfica de grafos relacionais. Sua operação ocorre por meio de entidades (nós) que são submetidas a "transformações" (*transforms*).
+
+    Em baixo nível, um *transform* é um código (frequentemente em Python) executado localmente ou em servidores de terceiros (TAS - *Transform Application Server*), encarregado de realizar consultas estruturadas via APIs a bases de dados públicas e privadas (ex: registros WHOIS, Shodan, redes sociais e inteligência de ameaças).
+
+    O retorno de dados em formato XML é instantaneamente renderizado em um grafo direcionado, permitindo ao analista correlacionar dezenas de milhares de artefatos de infraestrutura de TI, e identificar interdependências ocultas durante a modelagem de ameaças.
 
 * **Principais Funcionalidades:**
   * Mapeamento visual e interativo de topologias de rede, domínios, *Autonomous Systems* (ASNs) e relações de confiança.
@@ -202,10 +230,17 @@ python3 project.py local [nome_do_transform] [valor_da_entidade]
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
+**Para que serve:** Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome.
+
 !!! warning "Projeto sem atualizações recentes"
     O SpiderFoot não recebe mudanças no repositório desde novembro de 2023, e a versão 4.0 é de 2022 (verificado em novembro de 2026). A ferramenta continua no conjunto padrão do Kali, mas módulos que dependem de APIs externas podem falhar. Alternativa em desenvolvimento ativo: [BBOT](https://github.com/blacklanternsecurity/bbot).
 
-* **Descrição Acadêmica/Técnica:** O SpiderFoot é uma ferramenta de automação de inteligência de fontes abertas (OSINT) desenvolvida em Python, projetada para integrar e correlacionar dados de mais de 200 fontes distintas. Sua arquitetura é orientada a eventos e baseada em módulos: cada dado coletado (ex: um endereço IP) é tratado como um evento que pode disparar automaticamente outros módulos (ex: geolocalização ou verificação de *reputation*). Em baixo nível, a ferramenta gerencia requisições assíncronas para APIs de terceiros e realiza *web scraping* para compilar um grafo de informações sobre domínios, sub-redes, e-mails e nomes de usuário, minimizando o esforço manual de correlação de dados brutos.
+??? info "Como funciona"
+
+    O SpiderFoot é uma ferramenta de automação de inteligência de fontes abertas (OSINT) desenvolvida em Python, projetada para integrar e correlacionar dados de mais de 200 fontes distintas. Sua arquitetura é orientada a eventos e baseada em módulos: cada dado coletado (ex: um endereço IP) é tratado como um evento que pode disparar automaticamente outros módulos (ex: geolocalização ou verificação de *reputation*).
+
+    Em baixo nível, a ferramenta gerencia requisições assíncronas para APIs de terceiros e realiza *web scraping* para compilar um grafo de informações sobre domínios, sub-redes, e-mails e nomes de usuário, minimizando o esforço manual de correlação de dados brutos.
+
 * **Principais Funcionalidades:**
   * Execução de varreduras recursivas que automatizam o fluxo de descoberta de ativos.
   * Integração nativa com APIs de *Threat Intelligence* (Shodan, Censys, VirusTotal, etc.).

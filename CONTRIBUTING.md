@@ -54,11 +54,12 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 
 1. Título `## N.M Nome — versão { #id-estável }`
 2. Etiquetas, de 2 a 4, com ao menos uma de assunto e uma de forma de uso: `<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>`
-3. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
-4. `Descrição Acadêmica/Técnica`
-5. `Principais Funcionalidades`
-6. `Sintaxe e Comandos Principais`
-7. `Exemplo Prático de Aplicação`
+3. `**Para que serve:**`, uma frase de até 20 palavras, começando por verbo, igual à do índice
+4. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
+5. Bloco recolhível `??? info "Como funciona"`, com a descrição técnica em 2 ou 3 parágrafos
+6. `Principais Funcionalidades`
+7. `Sintaxe e Comandos Principais`
+8. `Exemplo Prático de Aplicação`
 
 As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
 

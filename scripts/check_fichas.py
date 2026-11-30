@@ -6,6 +6,8 @@ Regras, por ferramenta (seções "## N.M Nome — versão { #NM-id }"):
   - título com versão e id estável, sem repetição na página;
   - logo abaixo do título, de 2 a 4 etiquetas do vocabulário, com ao menos uma de assunto e uma de
     forma de uso, iguais às do índice de A a Z;
+  - em seguida, "Para que serve" (até 25 palavras, igual ao índice), os quadros de instalação ou aviso,
+    quando houver, e o bloco recolhível "Como funciona", de 2 ou 3 parágrafos;
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
   - uma linha na tabela de abertura do capítulo, com a coluna "No Kali" preenchida;
   - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
@@ -23,7 +25,7 @@ import re
 import sys
 
 CAMPOS = [
-    "Descrição Acadêmica/Técnica:",
+    "Para que serve:",
     "Principais Funcionalidades:",
     "Sintaxe e Comandos Principais:",
     "Exemplo Prático de Aplicação:",
@@ -38,6 +40,7 @@ ETIQUETA = re.compile(r'<span class="tool-tag">([^<]+)</span>')
 # Seções numeradas que não são fichas de ferramenta.
 NAO_SAO_FICHAS = {"11.4"}
 QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
+DETALHE = '??? info "Como funciona"'
 JA_VEM = "Já vem instalada"
 AVULSA = re.compile(r"^\[Instalação avulsa\]\(#([^)]+)\)$")
 TITULO = re.compile(r"^(\d+)\.(\d+) (.+?) — (.+?) \{ #([a-z0-9-]+) \}$")
@@ -73,8 +76,9 @@ def ler_etiquetas(onde: str, linha: str) -> list[str]:
     return tags
 
 
-# {(arquivo, âncora): etiquetas} das fichas, para comparar com o índice.
+# {(arquivo, âncora): ...} das fichas, para comparar com o índice.
 etiquetas: dict[tuple[str, str], list[str]] = {}
+utilidades: dict[tuple[str, str], str] = {}
 
 
 def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int, dict[str, str]]:
@@ -130,6 +134,22 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         limpo = sem_codigo(corpo)
         primeira, _, resto = limpo.lstrip().partition("\n")
         etiquetas[(arquivo.name, ancora)] = ler_etiquetas(onde, primeira.strip())
+        linha_uso, _, resto = resto.lstrip().partition("\n")
+        uso = linha_uso.strip().removeprefix("**Para que serve:** ")
+        utilidades[(arquivo.name, ancora)] = uso
+        if uso == linha_uso.strip():
+            erro(onde, '"Para que serve" deve vir logo abaixo das etiquetas')
+        elif len(re.findall(r"[\w-]+", uso)) > 25:
+            erro(onde, '"Para que serve" com mais de 25 palavras')
+        detalhe = re.findall(r"(?m)^" + re.escape(DETALHE) + r"\n\n((?:    [^\n]+\n|\n)+)", corpo)
+        if len(detalhe) != 1:
+            erro(onde, f'bloco "Como funciona" aparece {len(detalhe)} vez(es); esperado 1')
+        else:
+            n = len([p for p in detalhe[0].split("\n\n") if p.strip()])
+            if n not in (2, 3):
+                erro(onde, f'"Como funciona" com {n} parágrafo(s); esperado 2 ou 3')
+            if not corpo.index(DETALHE) < corpo.find("**Principais Funcionalidades:**"):
+                erro(onde, '"Como funciona" deve vir antes de "Principais Funcionalidades"')
         posicoes = []
         for campo in CAMPOS:
             n = limpo.count(f"**{campo}**")
@@ -143,8 +163,8 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         if QUADRO in limpo:
             avulsas_fichas.add(ancora)
             if resto.lstrip().split("\n")[0].strip() != QUADRO:
-                erro(onde, "o quadro de instalação deve vir logo abaixo das etiquetas")
-            quadro = limpo.split(QUADRO, 1)[1].split("\n* **", 1)[0]
+                erro(onde, "o quadro de instalação deve vir logo abaixo de \"Para que serve\"")
+            quadro = limpo.split(QUADRO, 1)[1].split(DETALHE, 1)[0]
             if not re.search(r"(?m)^    1\. ", quadro):
                 erro(onde, "quadro de instalação sem passos numerados")
             if not re.search(r"Fontes?: .*\]\(https://", quadro):
@@ -202,6 +222,8 @@ def verificar_indice(indice: pathlib.Path, fichas: set[tuple[str, str]], avulsas
             erro(indice.name, f"linha fora do padrão: {l}")
             continue
         nome, arquivo, ancora, _, categoria, uso, tags = m.groups()
+        if uso != utilidades.get((arquivo, ancora)):
+            erro(indice.name, f'{nome}: "Para que serve" diferente do da ficha')
         if ETIQUETA.findall(tags) != etiquetas.get((arquivo, ancora)):
             erro(indice.name, f"{nome}: etiquetas diferentes das da ficha")
         if arquivo != categoria:
