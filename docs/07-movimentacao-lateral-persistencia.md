@@ -12,7 +12,7 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 | [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) | Terminal | Livre (LGPL-3.0) | Já vem instalada |
 
-## 7.1 Chisel — v1.11.8 { #71-chisel }
+## 7.1 Chisel — v1.12.0 { #71-chisel }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -22,7 +22,7 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 | --- | --- |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
-| Sistemas | Linux, Windows, macOS e FreeBSD |
+| Sistemas | Linux, Windows, macOS e OpenBSD |
 | No Kali | Instalação avulsa (pacote `chisel`) |
 | Site oficial | [github.com/jpillora/chisel](https://github.com/jpillora/chisel) |
 | Documentação | [README do projeto](https://github.com/jpillora/chisel#readme) |
@@ -48,11 +48,11 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 
 ??? info "Como funciona"
 
-    O Chisel é uma ferramenta de tunelamento TCP/UDP rápida, desenvolvida em Go e compilada como um binário estático único (sem dependências externas), projetada para estabelecer túneis criptografados sobre HTTP/WebSocket entre um cliente e um servidor.
+    O Chisel é uma ferramenta de tunelamento TCP/UDP desenvolvida em Go e compilada como um binário estático único (sem dependências externas), projetada para estabelecer túneis criptografados sobre HTTP/WebSocket entre um cliente e um servidor.
 
     Em baixo nível, a ferramenta opera em uma arquitetura cliente-servidor: uma instância atua como servidor (tipicamente na máquina do atacante, expondo uma porta de escuta), enquanto a outra atua como cliente (executada no *host* pivô comprometido), estabelecendo uma conexão *outbound* multiplexada sobre uma única sessão SSH encapsulada dentro de WebSocket.
 
-    Essa característica é criticamente relevante em ambientes corporativos, pois o tráfego de tunelamento se assemelha a tráfego HTTP/HTTPS legítimo, contornando *firewalls* de saída (*egress filtering*) que tipicamente bloqueiam apenas portas não convencionais, ao mesmo tempo em que multiplexa múltiplos túneis lógicos (*forward* e *reverse*) sobre essa única conexão física.
+    Como o transporte é HTTP, o túnel funciona em redes que só liberam a saída web, e vários túneis lógicos (*forward* e *reverse*) compartilham a mesma conexão.
 
 **Principais Funcionalidades:**
 
@@ -97,7 +97,7 @@ chisel client 203.0.113.50:8000 R:socks
 
 **O que observar:** O servidor registra a sessão aberta e passa a oferecer um *proxy* SOCKS5 local em `127.0.0.1:1080`.
 
-## 7.2 Proxychains — v4.17 (proxychains-ng) { #72-proxychains }
+## 7.2 Proxychains — v4.18 (proxychains-ng) { #72-proxychains }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -114,9 +114,9 @@ chisel client 203.0.113.50:8000 R:socks
 
 ??? info "Como funciona"
 
-    O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de qualquer aplicação para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa.
+    O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de programas ligados dinamicamente para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa.
 
-    Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, permitindo o uso irrestrito de ferramentas como Nmap ou NetExec através de túneis previamente estabelecidos (ex: via Chisel ou SSH).
+    Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, o que permite usar outras ferramentas por túneis já estabelecidos (ex: via Chisel ou SSH). UDP e ICMP não são redirecionados, e programas ligados estaticamente podem não funcionar.
 
 **Principais Funcionalidades:**
 
@@ -124,20 +124,20 @@ chisel client 203.0.113.50:8000 R:socks
 | --- | --- |
 | Redirecionamento transparente | Fazer programas sem suporte a *proxy* usarem um. |
 | Encadeamento | Passar por vários *proxies* em sequência. |
-| Três modos de cadeia | Escolher como tratar *proxies* fora do ar e a ordem de uso. |
+| Quatro modos de cadeia | Escolher como tratar *proxies* fora do ar e a ordem de uso. |
 | Integração com SOCKS5 | Usar túneis criados por outras ferramentas, como Chisel, SSH e Ligolo-ng. |
 
 **Escolha quando:** um programa não tiver suporte próprio a *proxy*.
 
 **Prefira outra quando:** precisar criar o túnel: use o [Chisel](#71-chisel).
 
-**Atenção:** Depende de um *proxy* já estabelecido, como um túnel SOCKS5.
+**Atenção:** Depende de um *proxy* já estabelecido, como um túnel SOCKS5, e só redireciona TCP.
 
 **Sintaxe e Comandos Principais:**
 
 ```bash
 # Edição do arquivo de configuração para adicionar o proxy SOCKS5 estabelecido (ex: via túnel Chisel/SSH)
-nano /etc/proxychains4.conf
+sudo nano /etc/proxychains4.conf
 
 # Adicionar ao final do arquivo: socks5 127.0.0.1 1080
 # Execução de qualquer comando/ferramenta roteando seu tráfego através da cadeia de proxies configurada
@@ -157,7 +157,7 @@ proxychains nmap -sT -Pn 192.168.20.10
 
 **O que observar:** Cada conexão aparece em uma linha com a cadeia de *proxies* usada, seguida do resultado normal do Nmap.
 
-## 7.3 Evil-WinRM — v3.9 { #73-evil-winrm }
+## 7.3 Evil-WinRM — v4.1 { #73-evil-winrm }
 
 <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -176,7 +176,7 @@ proxychains nmap -sT -Pn 192.168.20.10
 
     O Evil-WinRM é um cliente ofensivo em Ruby para o protocolo *Windows Remote Management* (WinRM), que implementa o padrão WS-Management sobre HTTP/HTTPS (portas 5985/5986) para estabelecer sessões de *shell* remota interativa e completa em sistemas Windows, análoga a uma sessão PowerShell legítima e nativa do sistema operacional alvo.
 
-    Em baixo nível, a ferramenta autentica-se via NTLM ou Kerberos (com suporte nativo a *hashes* NTLM para *Pass-the-Hash*, eliminando a necessidade de senha em texto claro) e, uma vez estabelecida a sessão, opera como um cliente WinRM completo, permitindo não apenas a execução de comandos remotos, mas também a carga dinâmica de *scripts* e módulos PowerShell diretamente na memória do processo remoto (*in-memory loading*), evitando a gravação de artefatos maliciosos em disco e a consequente detecção por soluções de *antivírus* baseadas em assinatura de arquivo.
+    Em baixo nível, a ferramenta autentica-se via NTLM ou Kerberos (com suporte nativo a *hashes* NTLM para *Pass-the-Hash*, eliminando a necessidade de senha em texto claro) e, uma vez estabelecida a sessão, opera como um cliente WinRM completo, permitindo não apenas a execução de comandos remotos, mas também a carga dinâmica de *scripts* e módulos PowerShell diretamente na memória do processo remoto (*in-memory loading*), sem gravá-los em disco.
 
 **Principais Funcionalidades:**
 
@@ -186,7 +186,7 @@ proxychains nmap -sT -Pn 192.168.20.10
 | Autenticação flexível | Conectar com senha, *hash* NTLM ou Kerberos. |
 | Carregamento de *scripts* | Usar *scripts* PowerShell na sessão remota sem copiá-los antes. |
 | Transferência de arquivos | Enviar e baixar arquivos pela própria sessão. |
-| Políticas de execução | Avaliar se as restrições a *scripts* PowerShell são efetivas. |
+| Registro da sessão | Guardar em arquivo o que foi feito durante o acesso. |
 
 **Escolha quando:** precisar de um terminal remoto em uma máquina Windows com WinRM.
 
@@ -208,7 +208,7 @@ evil-winrm -i [IP_do_alvo] -u [usuario] -p [senha] -s [diretorio_local_de_script
 ```
 
 ```text title="Console do evil-winrm"
-# Dentro da sessão: carregamento de um script PowerShell diretamente em memória
+# Dentro da sessão: lista as funções disponíveis
 menu
 ```
 
