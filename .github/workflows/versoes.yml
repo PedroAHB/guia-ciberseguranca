@@ -1,0 +1,52 @@
+name: Versões das ferramentas
+
+# Compara uma vez por semana a versão de cada ficha com a mais nova publicada.
+# Mantém uma única issue: abre, atualiza ou fecha. Nunca altera as fichas.
+on:
+  schedule:
+    - cron: "43 7 * * 1" # segundas, 07:43 UTC
+  workflow_dispatch: {}
+
+# Padrão restritivo: somente leitura. O job eleva apenas o necessário.
+permissions:
+  contents: read
+
+concurrency:
+  group: versoes
+  cancel-in-progress: false
+
+jobs:
+  versoes:
+    name: Conferir versões
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # abrir, atualizar e fechar a issue de versões
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+
+      - name: Abrir, atualizar ou fechar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python scripts/confere_versoes.py > corpo.md
+          cat corpo.md
+          gh label create versoes --description "Versões de ferramentas a atualizar no guia" --color 1a5fd6 --force
+          numero=$(gh issue list --label versoes --state open --json number --jq '.[0].number // empty')
+          if [ -s corpo.md ] && [ -n "$numero" ]; then
+            gh issue edit "$numero" --body-file corpo.md
+          elif [ -s corpo.md ]; then
+            gh issue create --title "Versões a atualizar no guia" --label versoes --body-file corpo.md
+          elif [ -n "$numero" ]; then
+            gh issue close "$numero" --comment "Todas as versões conferidas estão em dia."
+          fi
