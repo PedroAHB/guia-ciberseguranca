@@ -92,6 +92,7 @@ extra_css:
 
 extra_javascript:
   - assets/js/etiquetas.js
+  - assets/js/avisar-erro.js
 
 nav:
   - Início: index.md

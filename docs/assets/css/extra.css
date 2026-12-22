@@ -195,3 +195,8 @@
 .md-typeset .filtro [hidden] {
   display: none;
 }
+
+/* Link do fim da ficha, montado por assets/js/avisar-erro.js. */
+.md-typeset .avisar-erro {
+  font-size: 0.64rem;
+}
