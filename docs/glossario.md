@@ -13,7 +13,9 @@ Os termos técnicos usados no guia, em ordem alfabética e em poucas palavras. A
 | ARP | Protocolo que descobre qual placa de rede usa cada endereço IP na rede local. | [Netdiscover](02-enumeracao-mapeamento-rede.md#23-netdiscover) |
 | CI/CD | Integração e entrega contínuas: a cada mudança no código, os testes e a publicação rodam sozinhos. | [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) |
 | Cifra | Método que embaralha os dados para que só quem tem a chave consiga lê-los. | [SSLyze](03-analise-vulnerabilidades.md#35-sslyze) |
+| *Commit* | Registro de uma mudança no histórico de um projeto Git. | [Gitleaks](11-devsecops-automacao.md#114-gitleaks) |
 | Contêiner | Pacote com uma aplicação e tudo de que ela precisa para rodar, separado do resto do sistema. | [Trivy](11-devsecops-automacao.md#111-trivy) |
+| Cópia da memória | Arquivo com tudo o que estava na memória RAM de um computador em um momento. | [Volatility 3](10-engenharia-reversa-malware.md#106-volatility-3) |
 | CVE | Código público que identifica uma falha conhecida, como CVE-2021-44228. | [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) |
 | Depurador | Programa que executa outro passo a passo, para ver o que ele faz em cada momento. | [Radare2](10-engenharia-reversa-malware.md#102-radare2) |
 | Descompilador | Programa que transforma um executável em código legível, parecido com o que o originou. | [Ghidra](10-engenharia-reversa-malware.md#101-ghidra) |

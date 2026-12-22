@@ -1,10 +1,10 @@
 ---
-description: "Índice de A a Z das 48 ferramentas do guia, com a categoria e a utilidade de cada uma."
+description: "Índice de A a Z das 50 ferramentas do guia, com a categoria e a utilidade de cada uma."
 ---
 
 # Índice de Ferramentas
 
-As 48 ferramentas do guia em ordem alfabética, com a categoria e para que cada uma serve. Clique no nome para abrir a ficha. Se não souber o nome, veja [Qual ferramenta usar?](qual-ferramenta.md).
+As 50 ferramentas do guia em ordem alfabética, com a categoria e para que cada uma serve. Clique no nome para abrir a ficha. Se não souber o nome, veja [Qual ferramenta usar?](qual-ferramenta.md).
 
 \* Não vem por padrão no Kali: veja [Instalação das ferramentas](index.md#instalacao-das-ferramentas).
 
@@ -26,6 +26,7 @@ As 48 ferramentas do guia em ordem alfabética, com a categoria e para que cada 
 | [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) | [7. Movimentação Lateral e Persistência](07-movimentacao-lateral-persistencia.md) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span> |
 | [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) | [4. Segurança de Aplicações Web e APIs](04-seguranca-web-apis.md) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | <span class="tool-tag">web</span> <span class="tool-tag">terminal</span> |
 | [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* | [10. Engenharia Reversa e Análise de Malware](10-engenharia-reversa-malware.md) | Descompilar programas e analisar seu funcionamento em interface gráfica. | <span class="tool-tag">binários</span> <span class="tool-tag">interface-gráfica</span> |
+| [Gitleaks](11-devsecops-automacao.md#114-gitleaks)\* | [11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md) | Encontrar senhas, chaves e *tokens* esquecidos em repositórios Git e em arquivos. | <span class="tool-tag">código</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span> |
 | [Hashcat](08-criptoanalise-senhas.md#81-hashcat) | [8. Criptoanálise e Quebra de Senhas](08-criptoanalise-senhas.md) | Avaliar a força de senhas a partir de *hashes*, usando GPU. | <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span> |
 | [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) | [5. Validação de Falhas e Senhas em Serviços de Rede](05-exploracao-servicos-bancos-dados.md) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | <span class="tool-tag">senhas</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span> |
 | [Impacket](05-exploracao-servicos-bancos-dados.md#55-impacket) | [5. Validação de Falhas e Senhas em Serviços de Rede](05-exploracao-servicos-bancos-dados.md) | Usar e estudar protocolos de redes Windows, como SMB, LDAP e Kerberos, com *scripts* em Python. | <span class="tool-tag">active-directory</span> <span class="tool-tag">windows</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span> |
@@ -56,6 +57,7 @@ As 48 ferramentas do guia em ordem alfabética, com a categoria e para que cada 
 | [SSLyze](03-analise-vulnerabilidades.md#35-sslyze) | [3. Análise de Vulnerabilidades](03-analise-vulnerabilidades.md) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span> |
 | [theHarvester](01-reconhecimento-osint.md#11-theharvester) | [1. Reconhecimento Passivo e OSINT](01-reconhecimento-osint.md) | Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas. | <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span> |
 | [Trivy](11-devsecops-automacao.md#111-trivy)\* | [11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md) | Encontrar vulnerabilidades, segredos e erros de configuração em contêineres, código e infraestrutura. | <span class="tool-tag">contêineres</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span> |
+| [Volatility 3](10-engenharia-reversa-malware.md#106-volatility-3)\* | [10. Engenharia Reversa e Análise de Malware](10-engenharia-reversa-malware.md) | Examinar uma cópia da memória RAM para ver processos, conexões e comandos que estavam em uso. | <span class="tool-tag">binários</span> <span class="tool-tag">terminal</span> |
 | [Wifite](09-auditoria-redes-wireless.md#92-wifite) | [9. Auditoria de Redes Sem Fio (Wireless/RF)](09-auditoria-redes-wireless.md) | Automatizar a avaliação de redes Wi-Fi com outras ferramentas. | <span class="tool-tag">wi-fi</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span> |
 | [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) | [10. Engenharia Reversa e Análise de Malware](10-engenharia-reversa-malware.md) | Capturar e inspecionar o tráfego de rede em detalhes, com interface gráfica. | <span class="tool-tag">tráfego</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span> |
 | [WPScan](04-seguranca-web-apis.md#45-wpscan) | [4. Segurança de Aplicações Web e APIs](04-seguranca-web-apis.md) | Verificar a segurança de sites WordPress, com seus temas e extensões. | <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> |

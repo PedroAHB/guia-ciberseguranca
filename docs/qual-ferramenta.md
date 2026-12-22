@@ -66,6 +66,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Entender o que um programa faz | [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* · [Radare2](10-engenharia-reversa-malware.md#102-radare2) | Ghidra para descompilar em interface gráfica; Radare2 para trabalhar e depurar na linha de comando. |
 | Ver o que há dentro de um *firmware* | [Binwalk](10-engenharia-reversa-malware.md#104-binwalk) | Quiser identificar e extrair arquivos contidos em outro arquivo. |
+| Ver o que estava em execução em uma cópia da memória | [Volatility 3](10-engenharia-reversa-malware.md#106-volatility-3)\* | Precisar ver processos, conexões e comandos que estavam em uso. |
 | Examinar uma imagem de disco | [Autopsy](10-engenharia-reversa-malware.md#105-autopsy) | Precisar ver arquivos, itens apagados e linha do tempo. |
 | Ver o tráfego que passa na rede | [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) | Quiser capturar, filtrar e remontar conversas entre sistemas. |
 
@@ -75,7 +76,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Procurar vulnerabilidades em uma imagem de contêiner | [Trivy](11-devsecops-automacao.md#111-trivy)\* | Quiser analisar o sistema da imagem e as dependências, ou gerar um SBOM. |
 | Revisar Terraform, Kubernetes e outras definições de infraestrutura | [Checkov](11-devsecops-automacao.md#112-checkov)\* · [Trivy](11-devsecops-automacao.md#111-trivy)\* | Checkov para políticas personalizadas e referências como o CIS; Trivy para reunir essa e outras análises em uma ferramenta. |
-| Encontrar segredos expostos | [Trivy](11-devsecops-automacao.md#111-trivy)\* · [Checkov](11-devsecops-automacao.md#112-checkov)\* | Trivy para código e imagens; Checkov para arquivos de infraestrutura. |
+| Encontrar segredos expostos | [Gitleaks](11-devsecops-automacao.md#114-gitleaks)\* · [Trivy](11-devsecops-automacao.md#111-trivy)\* · [Checkov](11-devsecops-automacao.md#112-checkov)\* | Gitleaks para o histórico do Git; Trivy para código e imagens; Checkov para arquivos de infraestrutura. |
 | Encontrar falhas no código-fonte | [Semgrep](11-devsecops-automacao.md#113-semgrep)\* | Quiser regras prontas ou próprias para várias linguagens. |
 
 ## Windows e Active Directory

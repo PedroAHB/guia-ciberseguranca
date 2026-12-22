@@ -24,7 +24,7 @@ MARCADOR = re.compile(r"<[^<>\s]+>")
 # Comandos do sistema, usados só como apoio nas fichas.
 SISTEMA = {"apt", "curl", "dpkg", "java", "nano", "pip", "pipx", "python", "python3", "sh", "source", "systemctl"}
 PREFIXOS = {"sudo", "proxychains"}  # o comando de verdade vem depois
-SUBCOMANDOS = {"amass", "chisel", "nxc", "trivy"}
+SUBCOMANDOS = {"amass", "chisel", "gitleaks", "nxc", "trivy"}
 # Instalados fora do apt e do pipx, por passos que a conferência não repete.
 FORA_DO_KALI = {"maltego-transforms", "/opt/nessus/sbin/nessuscli"}
 # O comando `amass` do Kali é um script que baixa dados antes de responder; aqui não há rede.
@@ -36,6 +36,7 @@ SEM_AJUDA = {
     "amass enum": {"-d", "-active", "-brute", "-asn"},  # liga um serviço, que exige rede, antes da ajuda
     "masscan": {"--top-ports"},
     "nikto": {"-h"},  # abreviação de -host
+    "vol": {"--pid", "--dump"},  # opções do plugin windows.pslist, que tem ajuda própria
 }
 
 

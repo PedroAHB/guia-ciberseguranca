@@ -179,7 +179,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [Radare2](10-engenharia-reversa-malware.md#102-radare2) ·
     [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) ·
     [Binwalk](10-engenharia-reversa-malware.md#104-binwalk) ·
-    [Autopsy](10-engenharia-reversa-malware.md#105-autopsy)
+    [Autopsy](10-engenharia-reversa-malware.md#105-autopsy) ·
+    [Volatility 3](10-engenharia-reversa-malware.md#106-volatility-3)\*
 
     <!-- /gerado -->
 
@@ -193,7 +194,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     [Trivy](11-devsecops-automacao.md#111-trivy)\* ·
     [Checkov](11-devsecops-automacao.md#112-checkov)\* ·
-    [Semgrep](11-devsecops-automacao.md#113-semgrep)\*
+    [Semgrep](11-devsecops-automacao.md#113-semgrep)\* ·
+    [Gitleaks](11-devsecops-automacao.md#114-gitleaks)\*
 
     <!-- /gerado -->
 
@@ -222,7 +224,7 @@ Nos comandos, troque `<marcador>` pelo seu valor, sem os sinais `<` e `>`; o res
 
 ## Instalação das ferramentas
 
-Das 48 ferramentas do guia, 38 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
+Das 50 ferramentas do guia, 38 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 12 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
 
 <!-- gerado: instalação -->
 
@@ -235,9 +237,11 @@ Das 48 ferramentas do guia, 38 já vêm no conjunto padrão do Kali Linux ([`kal
 | [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound) | 6 | Repositório do Kali (`apt`) |
 | [Chisel](07-movimentacao-lateral-persistencia.md#71-chisel) | 7 | Repositório do Kali (`apt`) |
 | [Ghidra](10-engenharia-reversa-malware.md#101-ghidra) | 10 | Repositório do Kali (`apt`) |
+| [Volatility 3](10-engenharia-reversa-malware.md#106-volatility-3) | 10 | `pipx` |
 | [Trivy](11-devsecops-automacao.md#111-trivy) | 11 | Repositório do Kali (`apt`) |
 | [Checkov](11-devsecops-automacao.md#112-checkov) | 11 | `pipx` |
 | [Semgrep](11-devsecops-automacao.md#113-semgrep) | 11 | `pipx` |
+| [Gitleaks](11-devsecops-automacao.md#114-gitleaks) | 11 | Repositório do Kali (`apt`) |
 
 <!-- /gerado -->
 

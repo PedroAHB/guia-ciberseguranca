@@ -5,7 +5,7 @@ revisado: 2026-12-22
 
 # 11. DevSecOps e Automação de Segurança
 
-Reúne ferramentas que encontram problemas de segurança em código, contêineres e infraestrutura antes da publicação. São usadas por equipes de desenvolvimento e operação, no terminal ou em *pipelines* de CI/CD. Trivy analisa imagens, dependências e configurações, Checkov se concentra em infraestrutura como código e Semgrep analisa o código-fonte.
+Reúne ferramentas que encontram problemas de segurança em código, contêineres e infraestrutura antes da publicação. São usadas por equipes de desenvolvimento e operação, no terminal ou em *pipelines* de CI/CD. Trivy analisa imagens, dependências e configurações, Checkov se concentra em infraestrutura como código, Semgrep analisa o código-fonte e Gitleaks procura segredos no histórico do Git.
 
 !!! tip "Use códigos de saída como *quality gates*"
     Configure as ferramentas para retornar um código diferente de zero quando os critérios de risco forem violados. Dessa forma, o próprio sistema de CI bloqueia a promoção do artefato sem depender de análise manual.
@@ -17,6 +17,7 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 | [Trivy](#111-trivy) | Encontrar vulnerabilidades, segredos e erros de configuração em contêineres, código e infraestrutura. | Uma só ferramenta para imagens, dependências, segredos e configurações | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#111-trivy) |
 | [Checkov](#112-checkov) | Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes. | Infraestrutura como código, com políticas próprias e conformidade | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#112-checkov) |
 | [Semgrep](#113-semgrep) | Encontrar falhas e padrões inseguros em código-fonte. | Código da própria aplicação, com regras fáceis de ler e de criar | Terminal | Livre (LGPL-2.1, edição Community) | [Instalação avulsa](#113-semgrep) |
+| [Gitleaks](#114-gitleaks) | Encontrar senhas, chaves e *tokens* esquecidos em repositórios Git e em arquivos. | Segredos no histórico do Git, mesmo os já apagados dos arquivos | Terminal | Livre (MIT) | [Instalação avulsa](#114-gitleaks) |
 
 <!-- /gerado -->
 
@@ -261,12 +262,102 @@ semgrep --config p/python --config p/owasp-top-ten ./src
 
 **O que observar:** Cada achado traz a regra, o arquivo, a linha e a explicação do problema.
 
-**Veja também:** [Checkov](#112-checkov) (complemento: verifica infraestrutura como código) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (complemento: analisa a aplicação em execução)
+**Veja também:** [Checkov](#112-checkov) (complemento: verifica infraestrutura como código) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (complemento: analisa a aplicação em execução) · [Gitleaks](#114-gitleaks) (complemento: procura segredos no histórico do Git)
+
+## 11.4 Gitleaks <span class="tool-version">v8.30.1</span> { #114-gitleaks data-toc-label="11.4 Gitleaks" }
+
+<span class="tool-tag">código</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
+
+**Para que serve:** Encontrar senhas, chaves e *tokens* esquecidos em repositórios Git e em arquivos.
+
+| Ficha rápida | |
+| --- | --- |
+| Destaca-se em | Segredos no histórico do Git, mesmo os já apagados dos arquivos |
+| Interface | Terminal |
+| Licença | Livre (MIT) |
+| Sistemas | Linux, Windows e macOS |
+| No Kali | Instalação avulsa (pacote `gitleaks`) |
+| Site oficial | [github.com/gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
+| Documentação | [README do projeto](https://github.com/gitleaks/gitleaks#readme) |
+
+!!! info "Instalação avulsa: não vem por padrão no Kali"
+
+    1. Atualize a lista de pacotes e instale:
+
+        ```bash
+        sudo apt update
+        sudo apt install -y gitleaks
+        ```
+
+    2. Confira a instalação:
+
+        ```bash
+        gitleaks version
+        ```
+
+    Fontes: [kali.org/tools/gitleaks](https://www.kali.org/tools/gitleaks/) e [README do Gitleaks](https://github.com/gitleaks/gitleaks#installing).
+
+!!! warning "Projeto sem novos recursos"
+    O autor considera o Gitleaks completo e só publicará correções de segurança (verificado em dezembro de 2026). O trabalho dele continua no [Betterleaks](https://github.com/betterleaks/betterleaks), que ainda não está no Kali.
+
+??? info "Como funciona"
+
+    O Gitleaks, escrito em Go, compara o texto com regras para formatos conhecidos, como chaves de serviços de nuvem. Algumas regras também medem a entropia, para separar valores aleatórios de palavras comuns.
+
+    Em um repositório, ele lê cada mudança registrada no histórico. Por isso, acha também o que foi apagado depois. Ele aponta o que parece ser um segredo, mas não testa se a chave ainda funciona.
+
+**Principais Funcionalidades:**
+
+| Função | Para que é útil |
+| --- | --- |
+| Histórico do Git | Achar segredos em mudanças antigas. |
+| Pastas e arquivos | Verificar conteúdo fora de um repositório. |
+| Verificação antes do *commit* | Barrar um segredo antes que ele entre no histórico. |
+| Regras próprias | Procurar formatos de chave da sua organização. |
+| Lista de achados conhecidos | Mostrar só o que é novo desde a última verificação. |
+| Relatórios e códigos de saída | Integrar a *pipelines* e a outras ferramentas. |
+
+**Escolha quando:** quiser saber se há segredos em um repositório, inclusive no histórico.
+
+**Prefira outra quando:** quiser procurar também vulnerabilidades e erros de configuração: use o [Trivy](#111-trivy).
+
+**Atenção:** Troque todo segredo encontrado: apagar o arquivo não o remove do histórico.
+
+**Sintaxe e Comandos Principais:**
+
+```bash
+# Verificação de todo o histórico de um repositório
+gitleaks git -v <diretorio>
+
+# Verificação de uma pasta ou de um arquivo, sem histórico
+gitleaks dir -v <diretorio>
+
+# Só o que está pronto para o próximo commit
+gitleaks git --pre-commit --staged -v
+
+# Relatório em JSON, com os segredos ocultos
+gitleaks git --redact -f json -r <relatorio.json> <diretorio>
+
+# Só o que não estava no relatório anterior
+gitleaks git -v -b <relatorio.json> <diretorio>
+```
+
+**Exemplo de uso:**
+
+**Situação:** Verificar um repositório seu antes de torná-lo público.
+
+```bash
+gitleaks git -v --redact ./meu-projeto
+```
+
+**O que observar:** Cada achado traz a regra, o arquivo, a linha e o *commit*, com o valor oculto por causa do `--redact`. O código de saída 1 indica que algo foi encontrado.
+
+**Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Checkov](#112-checkov) (complemento: verifica infraestrutura como código)
 
 ---
 
 <details class="example" id="114-pipeline-integrado-no-github-actions" markdown>
-<summary>Exemplo: as três ferramentas juntas</summary>
+<summary>Exemplo: Semgrep, Checkov e Trivy juntos</summary>
 
 Este *workflow* do GitHub Actions usa Semgrep para o código, Checkov para IaC e Trivy para a imagem de contêiner. Cada verificação interrompe o *pipeline* quando encontra problemas.
 
