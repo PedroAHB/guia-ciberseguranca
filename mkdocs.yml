@@ -85,6 +85,10 @@ plugins:
       minify_js: true
       minify_css: true
 
+# Gera o guia em PDF no fim do build. Só roda se a variável PDF_CHROME indicar o Chrome.
+hooks:
+  - scripts/gera_pdf.py
+
 copyright: Conteúdo licenciado sob CC BY 4.0 — Pedro Augusto Hackner Bittencourt
 
 extra_css:

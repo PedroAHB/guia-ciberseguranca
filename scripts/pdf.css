@@ -1,0 +1,195 @@
+/* Aparência do PDF, montado por gera_pdf.py. Não depende dos estilos do tema. */
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm;
+
+  @bottom-left {
+    content: "Guia Cibersegurança Kali";
+    color: #555;
+    font: 8pt Arial, sans-serif;
+  }
+
+  @bottom-right {
+    content: counter(page) " de " counter(pages);
+    color: #555;
+    font: 8pt Arial, sans-serif;
+  }
+}
+
+body {
+  margin: 0;
+  color: #1c1e24;
+  font: 10pt/1.45 Arial, sans-serif;
+}
+
+section {
+  break-before: page;
+}
+
+.aviso + section {
+  break-before: auto;
+}
+
+.aviso,
+.revisado {
+  color: #555;
+  font-size: 8.5pt;
+}
+
+.revisado {
+  break-before: avoid;
+}
+
+h1 {
+  margin: 0 0 4mm;
+  font-size: 20pt;
+}
+
+h2 {
+  margin: 8mm 0 2mm;
+  padding-top: 2mm;
+  border-top: 1px solid #1a5fd6;
+  font-size: 14pt;
+}
+
+h3 {
+  font-size: 11.5pt;
+}
+
+h1,
+h2,
+h3,
+.admonition-title,
+summary,
+p:has(.tool-tag),
+p:has(> strong:only-child),
+p:has(+ table, + .highlight, + ul) {
+  break-after: avoid;
+}
+
+p,
+li {
+  orphans: 2;
+  widows: 2;
+}
+
+a {
+  color: #1a5fd6;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  margin: 3mm 0;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+}
+
+th,
+td {
+  padding: 1.2mm 2mm;
+  border: 1px solid #c9ccd3;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+th {
+  background: #eef2fb;
+}
+
+tr,
+.highlight,
+table:not(:has(tbody tr:nth-child(10))),
+pre,
+.grid li {
+  break-inside: avoid;
+}
+
+/* Os quadros trazem exemplos longos, que deixariam meia página vazia se não pudessem ser divididos. */
+details :is(.highlight, pre) {
+  break-inside: auto;
+}
+
+code {
+  padding: 0 0.8mm;
+  background: #f1f2f5;
+  font: 0.92em Consolas, "Liberation Mono", monospace;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 2mm 0;
+  padding: 2mm 3mm;
+  background: #f1f2f5;
+  white-space: pre-wrap;
+}
+
+pre code {
+  padding: 0;
+}
+
+.admonition,
+details {
+  margin: 3mm 0;
+  padding: 1mm 4mm;
+  border-left: 3px solid #1a5fd6;
+  background: #f6f8fd;
+}
+
+.danger,
+.warning {
+  border-color: #c4320a;
+  background: #fdf5f2;
+}
+
+.admonition-title,
+summary {
+  margin: 1mm 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.tool-tag,
+.tool-version {
+  padding: 0 1.5mm;
+  border: 1px solid #1a5fd6;
+  border-radius: 2mm;
+  font-size: 8pt;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.grid ul {
+  padding: 0;
+  list-style: none;
+}
+
+.grid li {
+  margin-bottom: 3mm;
+}
+
+.grid p {
+  margin: 0.8mm 0;
+}
+
+.grid hr {
+  display: none;
+}
+
+.twemoji svg {
+  width: 4.5mm;
+  height: 4.5mm;
+  fill: #1a5fd6;
+  vertical-align: middle;
+}
+
+/* O convite para baixar o PDF não faz sentido dentro dele. */
+p:has(> a[href$="/guia-ciberseguranca.pdf"]),
+.headerlink {
+  display: none;
+}

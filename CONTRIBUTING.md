@@ -86,6 +86,8 @@ python scripts/gera_paginas.py
 
 Outros programas podem usar o `catalogo.json`. Se renomear ou remover um campo dele, aumente o número em `formato`.
 
+O guia em PDF também é gerado, a cada publicação, por `scripts/gera_pdf.py`, com a aparência definida em `scripts/pdf.css`. Para gerá-lo no seu computador, indique o Chrome na variável `PDF_CHROME`: `PDF_CHROME=google-chrome mkdocs build`.
+
 À mão, só falta citar a ferramenta em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md), com um asterisco (`\*`) se for de instalação avulsa. Outros quadros de aviso são opcionais.
 
 Se a ficha usar um termo técnico que um iniciante não conheça, acrescente-o ao [Glossário](docs/glossario.md), em ordem alfabética.

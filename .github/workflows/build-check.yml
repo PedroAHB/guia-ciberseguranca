@@ -47,6 +47,8 @@ jobs:
         run: pip install --require-hashes -r requirements.txt
 
       - name: Build estrito
+        env:
+          PDF_CHROME: google-chrome # já vem no runner; gera o guia em PDF
         run: mkdocs build --strict --site-dir site
 
       - name: Conferir metatags e dados estruturados

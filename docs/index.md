@@ -16,6 +16,8 @@ Este guia reúne as principais ferramentas de cibersegurança para Kali Linux, d
 
 Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada uma tem sua própria ficha, com descrição, principais funcionalidades, comandos básicos e um exemplo. Consulte as categorias em qualquer ordem, conforme o que você precisa encontrar.
 
+Para ler sem internet ou imprimir, baixe o [guia em PDF](https://pedroahb.github.io/guia-ciberseguranca/guia-ciberseguranca.pdf).
+
 !!! danger "Uso exclusivamente ético e autorizado"
     Execute as técnicas somente em laboratórios próprios ou ambientes cobertos por autorização formal e regras de engajamento. O operador é responsável por respeitar a legislação, o escopo acordado e a disponibilidade dos sistemas avaliados.
 

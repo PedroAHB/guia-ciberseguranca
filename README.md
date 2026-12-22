@@ -29,6 +29,10 @@ O guia é dividido em 11 capítulos, cada um cobrindo uma categoria de ferrament
 10. Engenharia Reversa e Análise de Malware
 11. DevSecOps e Automação de Segurança
 
+## Guia em PDF
+
+O guia completo também está em [PDF](https://pedroahb.github.io/guia-ciberseguranca/guia-ciberseguranca.pdf), para ler sem internet ou imprimir. O arquivo é gerado de novo a cada publicação.
+
 ## Catálogo em JSON
 
 Os dados das fichas também estão em [`catalogo.json`](https://pedroahb.github.io/guia-ciberseguranca/catalogo.json), para uso em outros programas e sites. O arquivo acompanha o guia a cada publicação. Ao usá-lo, cite a fonte, como pede a [CC BY 4.0](LICENSE).
