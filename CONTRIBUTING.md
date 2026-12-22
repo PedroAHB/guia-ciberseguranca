@@ -86,6 +86,8 @@ python scripts/gera_paginas.py
 
 À mão, só falta citar a ferramenta em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md), com um asterisco (`\*`) se for de instalação avulsa. Outros quadros de aviso são opcionais.
 
+Se a ficha usar um termo técnico que um iniciante não conheça, acrescente-o ao [Glossário](docs/glossario.md), em ordem alfabética.
+
 O build check confere esse formato em cada PR. Para rodar localmente:
 
 ```bash

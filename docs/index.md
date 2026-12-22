@@ -205,6 +205,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
 ## Como ler as fichas
 
+Encontrou um termo que não conhece? Veja o [Glossário](glossario.md).
+
 Cada ficha traz, abaixo do nome, da versão e das etiquetas:
 
 - **Para que serve** e **Ficha rápida:** utilidade, interface, licença, sistemas e situação no Kali.
