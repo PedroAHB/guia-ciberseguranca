@@ -29,7 +29,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
-| Procurar vulnerabilidades em servidores e redes | [Nessus](03-analise-vulnerabilidades.md#32-nessus)\* · [OpenVAS](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management)\* · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | Nessus se aceitar um produto comercial; OpenVAS para uma plataforma aberta; Nuclei para verificações rápidas com modelos YAML. |
+| Procurar vulnerabilidades em servidores e redes | [Nessus](03-analise-vulnerabilidades.md#32-nessus)\* · [OpenVAS/GVM](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management)\* · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | Nessus se aceitar um produto comercial; OpenVAS para uma plataforma aberta; Nuclei para verificações rápidas com modelos YAML. |
 | Verificar configurações inseguras de um servidor web | [Nikto](03-analise-vulnerabilidades.md#34-nikto) · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | Nikto para cabeçalhos, diretórios e arquivos expostos; Nuclei para filtrar verificações por tema e severidade. |
 | Conferir a configuração TLS de um servidor | [SSLyze](03-analise-vulnerabilidades.md#35-sslyze) | Quiser ver certificado, protocolos, cifras e falhas conhecidas de TLS. |
 | Saber se existe *exploit* público para uma versão | [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) | Quiser consultar o Exploit-DB sem usar a internet. |
@@ -42,14 +42,14 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Ver e modificar requisições de uma aplicação | [Burp Suite](04-seguranca-web-apis.md#41-burp-suite) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* · [mitmproxy](04-seguranca-web-apis.md#46-mitmproxy) | Burp Suite para testes manuais com extensões; ZAP para uma opção de código aberto; mitmproxy para automatizar com *scripts* em Python. |
 | Automatizar a análise de uma aplicação em CI/CD | [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) | ZAP para percorrer e analisar a aplicação; Nuclei para verificações conhecidas com modelos. |
 | Descobrir páginas, arquivos e parâmetros | [ffuf](04-seguranca-web-apis.md#44-ffuf-fuzz-faster-u-fool) | Quiser testar listas de nomes e filtrar as respostas. |
-| Conferir se um parâmetro permite injeção de SQL | [sqlmap](04-seguranca-web-apis.md#43-sqlmap) | O foco for só injeção de SQL, em vários bancos de dados. |
+| Conferir se um parâmetro permite injeção de SQL | [SQLmap](04-seguranca-web-apis.md#43-sqlmap) | O foco for só injeção de SQL, em vários bancos de dados. |
 | Verificar um site WordPress | [WPScan](04-seguranca-web-apis.md#45-wpscan) | O site usar WordPress, com seus temas e extensões. |
 
 ## Avaliar senhas
 
 | Quero… | Ferramentas | Escolha quando… |
 | --- | --- | --- |
-| Avaliar a força de senhas a partir de *hashes* | [hashcat](08-criptoanalise-senhas.md#81-hashcat) · [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) | hashcat para grandes volumes com GPU; John the Ripper para identificar formatos e ler arquivos protegidos. |
+| Avaliar a força de senhas a partir de *hashes* | [Hashcat](08-criptoanalise-senhas.md#81-hashcat) · [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) | Hashcat para grandes volumes com GPU; John the Ripper para identificar formatos e ler arquivos protegidos. |
 | Encontrar senhas fracas em serviços de rede | [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra) · [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) | Hydra para muitos protocolos, como SSH e FTP; NetExec para redes Windows e *Active Directory*. |
 | Gerar listas de palavras | [Crunch](08-criptoanalise-senhas.md#83-crunch) · [CeWL](08-criptoanalise-senhas.md#84-cewl) | Crunch quando souber o tamanho ou o padrão; CeWL para usar o vocabulário de um site. |
 
@@ -86,7 +86,7 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | Conferir credenciais e permissões em muitas máquinas | [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) | Precisar verificar várias máquinas por SMB, WinRM, LDAP, MSSQL ou SSH. |
 | Consultar protocolos de redes Windows com *scripts* | [Impacket](05-exploracao-servicos-bancos-dados.md#55-impacket) | Precisar de um cliente SMB, LDAP ou MSSQL no terminal ou de uma biblioteca em Python. |
 | Listar configurações inseguras de uma máquina | [PEASS-ng](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) | Quiser um relatório priorizado, no Windows (WinPEAS) ou no Linux (LinPEAS). |
-| Demonstrar o risco de credenciais na memória | [mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz) | O objetivo for mostrar o que fica exposto no processo LSASS. |
+| Demonstrar o risco de credenciais na memória | [Mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz) | O objetivo for mostrar o que fica exposto no processo LSASS. |
 | Acessar uma máquina Windows pelo terminal | [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) | O WinRM estiver habilitado e você tiver credenciais válidas. |
 
 ## Usar túneis e *proxies*
@@ -95,4 +95,4 @@ Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a trê
 | --- | --- | --- |
 | Criar um túnel entre duas máquinas | [Chisel](07-movimentacao-lateral-persistencia.md#71-chisel)\* | Precisar transportar TCP ou UDP sobre HTTP. |
 | Redirecionar uma porta para outra máquina | [socat](07-movimentacao-lateral-persistencia.md#74-socat) | Quiser ligar dois pontos, como porta, arquivo, programa ou TLS. |
-| Fazer um programa usar um *proxy* | [ProxyChains-NG](07-movimentacao-lateral-persistencia.md#72-proxychains) | O programa não tiver suporte próprio a *proxy*. |
+| Fazer um programa usar um *proxy* | [Proxychains-ng](07-movimentacao-lateral-persistencia.md#72-proxychains) | O programa não tiver suporte próprio a *proxy*. |

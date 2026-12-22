@@ -7,6 +7,8 @@ revisado: 2026-11-30
 
 Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem serviços de rede. São usadas em auditorias autorizadas e em laboratórios de estudo. SearchSploit pesquisa *exploits* públicos, Metasploit valida vulnerabilidades, Hydra avalia senhas em muitos protocolos, NetExec se concentra em redes Windows e *Active Directory* e Impacket reúne *scripts* para os protocolos dessas redes.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Metasploit Framework](#51-metasploit-framework) | Verificar e validar vulnerabilidades conhecidas com uma grande biblioteca de módulos. | Validar vulnerabilidades conhecidas de forma controlada; escopo: exploração modular e pós-exploração | Terminal | Livre (BSD-3-Clause) | Já vem instalada |
@@ -14,6 +16,8 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 | [Hydra](#53-hydra) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede | Terminal (gráfica com o xHydra) | Livre (AGPL-3.0) | Já vem instalada |
 | [NetExec](#54-netexec-nxc) | Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*. | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Terminal | Livre (BSD-2-Clause) | Já vem instalada |
 | [Impacket](#55-impacket) | Usar e estudar protocolos de redes Windows, como SMB, LDAP e Kerberos, com *scripts* em Python. | Trabalhar diretamente com protocolos de rede; escopo: biblioteca em Python e *scripts* para SMB, MSRPC, LDAP, Kerberos e MSSQL | Terminal | Livre (Apache-1.1 modificada) | Já vem instalada |
+
+<!-- /gerado -->
 
 **Também úteis nesta categoria:** [SQLmap](04-seguranca-web-apis.md#43-sqlmap), para avaliar falhas de injeção que expõem bancos de dados.
 
@@ -25,6 +29,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Validar vulnerabilidades conhecidas de forma controlada; escopo: exploração modular e pós-exploração |
 | Interface | Terminal |
 | Licença | Livre (BSD-3-Clause) |
 | Sistemas | Linux, Windows e macOS |
@@ -101,6 +106,7 @@ show options
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Verificar se há *exploit* público para uma versão; escopo: consulta *offline* ao Exploit-DB |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0 ou posterior) |
 | Sistemas | Linux, Windows e macOS |
@@ -165,6 +171,7 @@ searchsploit proftpd 1.3.5
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede |
 | Interface | Terminal (gráfica com o xHydra) |
 | Licença | Livre (AGPL-3.0) |
 | Sistemas | Linux, macOS, BSD, Solaris e Windows (Cygwin) |
@@ -221,7 +228,7 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 
 **Veja também:** [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) (alternativa: avalia senhas a partir de *hashes*) · [CeWL](08-criptoanalise-senhas.md#84-cewl) (complemento: cria listas com palavras de um site) · [Crunch](08-criptoanalise-senhas.md#83-crunch) (complemento: gera listas por tamanho e padrão)
 
-## 5.4 NetExec (NXC) <span class="tool-version">v1.5.1</span> { #54-netexec-nxc data-toc-label="5.4 NetExec (NXC)" }
+## 5.4 NetExec (NXC) <span class="tool-version">v1.5.1</span> { #54-netexec-nxc data-toc-label="5.4 NetExec" }
 
 <span class="tool-tag">active-directory</span> <span class="tool-tag">rede</span> <span class="tool-tag">senhas</span> <span class="tool-tag">terminal</span>
 
@@ -229,6 +236,7 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH |
 | Interface | Terminal |
 | Licença | Livre (BSD-2-Clause) |
 | Sistemas | Linux, Windows e macOS |
@@ -296,6 +304,7 @@ nxc smb 192.168.56.0/24 -u aluno -p 'SenhaDeTeste' --continue-on-success
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Trabalhar diretamente com protocolos de rede; escopo: biblioteca em Python e *scripts* para SMB, MSRPC, LDAP, Kerberos e MSSQL |
 | Interface | Terminal |
 | Licença | Livre (Apache-1.1 modificada) |
 | Sistemas | Linux (outros: não confirmado) |

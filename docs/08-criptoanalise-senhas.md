@@ -10,12 +10,16 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 !!! warning "Respeite o escopo e proteja credenciais"
     Trabalhe apenas com hashes e capturas obtidos de forma autorizada. Trate senhas recuperadas como dados sensíveis, limite sua exposição e elimine os artefatos conforme as regras do engajamento.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Hashcat](#81-hashcat) | Avaliar a força de senhas a partir de *hashes*, usando GPU. | Grandes volumes e algoritmos bem identificados; processamento: GPU; ponto forte: desempenho, máscaras e regras | Terminal | Livre (MIT) | Já vem instalada |
 | [John the Ripper](#82-john-the-ripper) | Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos. | Formatos variados e arquivos protegidos; processamento: CPU e OpenCL na edição Jumbo; ponto forte: detecção de formato e conversores `*2john` | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
 | [Crunch](#83-crunch) | Gerar listas de palavras com tamanho e caracteres definidos. | Padrões previsíveis e *wordlists* direcionadas; processamento: CPU/geração de arquivo; ponto forte: controle exato de comprimento e caracteres | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [CeWL](#84-cewl) | Criar listas de palavras a partir do texto de um site. | Listas ligadas ao vocabulário de uma organização; processamento: leitura de páginas; ponto forte: palavras reais do próprio site | Terminal | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) | Já vem instalada |
+
+<!-- /gerado -->
 
 **Também úteis nesta categoria:** [Hydra](05-exploracao-servicos-bancos-dados.md#53-hydra), para avaliar senhas diretamente em serviços de rede.
 
@@ -27,6 +31,7 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Grandes volumes e algoritmos bem identificados; processamento: GPU; ponto forte: desempenho, máscaras e regras |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |
@@ -90,6 +95,7 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Formatos variados e arquivos protegidos; processamento: CPU e OpenCL na edição Jumbo; ponto forte: detecção de formato e conversores `*2john` |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0 ou posterior) |
 | Sistemas | Linux, outros Unix, macOS e Windows |
@@ -117,7 +123,7 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 **Escolha quando:** tiver formatos variados ou arquivos protegidos por senha.
 
-**Prefira outra quando:** tiver grandes volumes de *hashes* e uma GPU: use o [hashcat](#81-hashcat).
+**Prefira outra quando:** tiver grandes volumes de *hashes* e uma GPU: use o [Hashcat](#81-hashcat).
 
 **Sintaxe e Comandos Principais:**
 
@@ -159,6 +165,7 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Padrões previsíveis e *wordlists* direcionadas; processamento: CPU/geração de arquivo; ponto forte: controle exato de comprimento e caracteres |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -187,7 +194,7 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 **Escolha quando:** souber o tamanho, os caracteres ou o padrão da lista.
 
-**Prefira outra quando:** quiser variar palavras de uma lista existente: use o [hashcat](#81-hashcat).
+**Prefira outra quando:** quiser variar palavras de uma lista existente: use o [Hashcat](#81-hashcat).
 
 **Sintaxe e Comandos Principais:**
 
@@ -225,6 +232,7 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Listas ligadas ao vocabulário de uma organização; processamento: leitura de páginas; ponto forte: palavras reais do próprio site |
 | Interface | Terminal |
 | Licença | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) |
 | Sistemas | Linux (outros: não confirmado) |

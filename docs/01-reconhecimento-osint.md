@@ -7,6 +7,8 @@ revisado: 2026-11-30
 
 Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre domínios, e-mails e organizações. Administradores as usam para conhecer a própria exposição, e também servem a auditorias e estudo. theHarvester faz coletas rápidas, Amass aprofunda subdomínios, Recon-ng e SpiderFoot automatizam pesquisas, Maltego mostra relações em grafo e DNSRecon confere registros DNS. Algumas opções, indicadas nas fichas, fazem consultas ativas.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [theHarvester](#11-theharvester) | Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas. | Coleta inicial de e-mails, subdomínios e IPs de um domínio; escopo: camada 7, fontes públicas e APIs | Terminal | Livre (GPL-2.0) | Já vem instalada |
@@ -16,7 +18,9 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 | [SpiderFoot](#15-spiderfoot) | Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome. | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos | Web e terminal | Livre (MIT) | Já vem instalada |
 | [DNSRecon](#16-dnsrecon) | Consultar e conferir os registros DNS de um domínio. | Consulta detalhada de registros DNS; escopo: servidores de nomes, registros e transferência de zona | Terminal | Livre (GPL-2.0) | Já vem instalada |
 
-## 1.1 TheHarvester <span class="tool-version">v4.11.1</span> { #11-theharvester data-toc-label="1.1 TheHarvester" }
+<!-- /gerado -->
+
+## 1.1 theHarvester <span class="tool-version">v4.11.1</span> { #11-theharvester data-toc-label="1.1 theHarvester" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">terminal</span>
 
@@ -24,6 +28,7 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Coleta inicial de e-mails, subdomínios e IPs de um domínio; escopo: camada 7, fontes públicas e APIs |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -82,6 +87,7 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Centralizar e correlacionar descobertas por *workspace*; escopo: *Framework* modular com banco SQLite |
 | Interface | Terminal |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -155,7 +161,7 @@ show hosts
 
 **Veja também:** [theHarvester](#11-theharvester) (alternativa: coleta rápida de e-mails e subdomínios) · [Amass](#13-owasp-amass) (alternativa: inventário mais profundo de subdomínios) · [Maltego](#14-maltego) (complemento: mostra as relações em grafo)
 
-## 1.3 OWASP Amass <span class="tool-version">v5.1.3</span> { #13-owasp-amass data-toc-label="1.3 OWASP Amass" }
+## 1.3 OWASP Amass <span class="tool-version">v5.1.3</span> { #13-owasp-amass data-toc-label="1.3 Amass" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -163,6 +169,7 @@ show hosts
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Inventário profundo de subdomínios e ativos; escopo: superfície externa: DNS, ASN e *CT logs* |
 | Interface | Terminal |
 | Licença | Livre (Apache-2.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -232,6 +239,7 @@ amass subs -names -d site.example
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Correlacionar entidades e visualizar relações; escopo: análise de vínculos em grafo |
 | Interface | Gráfica |
 | Licença | Comercial (proprietária; plano Basic gratuito) |
 | Sistemas | Linux, Windows e macOS |
@@ -322,6 +330,7 @@ maltego
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos |
 | Interface | Web e terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -386,6 +395,7 @@ spiderfoot -l 127.0.0.1:5001
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Consulta detalhada de registros DNS; escopo: servidores de nomes, registros e transferência de zona |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux (outros: não confirmado) |

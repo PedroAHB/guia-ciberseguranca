@@ -34,6 +34,8 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para reunir informações públicas sobre domínios, e-mails e organizações a partir de fontes abertas.
 
+    <!-- gerado: cartão 01 -->
+
     [theHarvester](01-reconhecimento-osint.md#11-theharvester) ·
     [Recon-ng](01-reconhecimento-osint.md#12-recon-ng) ·
     [Amass](01-reconhecimento-osint.md#13-owasp-amass) ·
@@ -41,16 +43,22 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [SpiderFoot](01-reconhecimento-osint.md#15-spiderfoot) ·
     [DNSRecon](01-reconhecimento-osint.md#16-dnsrecon)
 
+    <!-- /gerado -->
+
 -   :material-lan:{ .lg .middle } **[2. Enumeração Ativa e Mapeamento de Rede](02-enumeracao-mapeamento-rede.md)**
 
     ---
 
     Para descobrir dispositivos, portas e serviços em uma rede.
 
+    <!-- gerado: cartão 02 -->
+
     [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) ·
     [Masscan](02-enumeracao-mapeamento-rede.md#22-masscan) ·
     [Netdiscover](02-enumeracao-mapeamento-rede.md#23-netdiscover) ·
     [Legion](02-enumeracao-mapeamento-rede.md#24-legion)
+
+    <!-- /gerado -->
 
 -   :material-shield-search:{ .lg .middle } **[3. Análise de Vulnerabilidades](03-analise-vulnerabilidades.md)**
 
@@ -58,17 +66,23 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para encontrar falhas conhecidas e configurações inseguras em sistemas e servidores.
 
+    <!-- gerado: cartão 03 -->
+
     [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) ·
     [Nessus](03-analise-vulnerabilidades.md#32-nessus)\* ·
     [OpenVAS/GVM](03-analise-vulnerabilidades.md#33-openvas-greenbone-vulnerability-management)\* ·
     [Nikto](03-analise-vulnerabilidades.md#34-nikto) ·
     [SSLyze](03-analise-vulnerabilidades.md#35-sslyze)
 
+    <!-- /gerado -->
+
 -   :material-web:{ .lg .middle } **[4. Segurança de Aplicações Web e APIs](04-seguranca-web-apis.md)**
 
     ---
 
     Para analisar a segurança de sites, aplicações web e APIs.
+
+    <!-- gerado: cartão 04 -->
 
     [Burp Suite](04-seguranca-web-apis.md#41-burp-suite) ·
     [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy)\* ·
@@ -77,11 +91,15 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [WPScan](04-seguranca-web-apis.md#45-wpscan) ·
     [mitmproxy](04-seguranca-web-apis.md#46-mitmproxy)
 
+    <!-- /gerado -->
+
 -   :material-server-security:{ .lg .middle } **[5. Validação de Falhas e Senhas em Serviços de Rede](05-exploracao-servicos-bancos-dados.md)**
 
     ---
 
     Para validar falhas em serviços de rede, pesquisar *exploits* e testar credenciais.
+
+    <!-- gerado: cartão 05 -->
 
     [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) ·
     [SearchSploit](05-exploracao-servicos-bancos-dados.md#52-searchsploit) ·
@@ -89,15 +107,21 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
     [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc) ·
     [Impacket](05-exploracao-servicos-bancos-dados.md#55-impacket)
 
+    <!-- /gerado -->
+
 -   :material-account-arrow-up:{ .lg .middle } **[6. Pós-Exploração e Escalonamento de Privilégios](06-pos-exploracao-escalonamento.md)**
 
     ---
 
     Para verificar permissões, credenciais e caminhos de privilégio em Linux, Windows e *Active Directory*.
 
-    [PEAS Suite](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) ·
+    <!-- gerado: cartão 06 -->
+
+    [PEASS-ng](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) ·
     [Mimikatz](06-pos-exploracao-escalonamento.md#62-mimikatz) ·
     [BloodHound](06-pos-exploracao-escalonamento.md#63-bloodhound)\*
+
+    <!-- /gerado -->
 
 -   :material-transit-connection-variant:{ .lg .middle } **[7. Movimentação Lateral e Persistência](07-movimentacao-lateral-persistencia.md)**
 
@@ -105,10 +129,14 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para criar túneis, usar *proxies* e acessar remotamente sistemas em redes internas.
 
+    <!-- gerado: cartão 07 -->
+
     [Chisel](07-movimentacao-lateral-persistencia.md#71-chisel)\* ·
     [Proxychains-ng](07-movimentacao-lateral-persistencia.md#72-proxychains) ·
     [Evil-WinRM](07-movimentacao-lateral-persistencia.md#73-evil-winrm) ·
     [socat](07-movimentacao-lateral-persistencia.md#74-socat)
+
+    <!-- /gerado -->
 
 -   :material-key-variant:{ .lg .middle } **[8. Criptoanálise e Quebra de Senhas](08-criptoanalise-senhas.md)**
 
@@ -116,10 +144,14 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para avaliar a força de senhas a partir de *hashes* e gerar listas de palavras.
 
+    <!-- gerado: cartão 08 -->
+
     [Hashcat](08-criptoanalise-senhas.md#81-hashcat) ·
     [John the Ripper](08-criptoanalise-senhas.md#82-john-the-ripper) ·
     [Crunch](08-criptoanalise-senhas.md#83-crunch) ·
     [CeWL](08-criptoanalise-senhas.md#84-cewl)
+
+    <!-- /gerado -->
 
 -   :material-wifi:{ .lg .middle } **[9. Auditoria de Redes Sem Fio (Wireless/RF)](09-auditoria-redes-wireless.md)**
 
@@ -127,9 +159,13 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para avaliar a segurança de redes Wi-Fi e identificar dispositivos sem fio.
 
+    <!-- gerado: cartão 09 -->
+
     [Aircrack-ng](09-auditoria-redes-wireless.md#91-aircrack-ng) ·
     [Wifite](09-auditoria-redes-wireless.md#92-wifite) ·
     [Kismet](09-auditoria-redes-wireless.md#93-kismet)
+
+    <!-- /gerado -->
 
 -   :material-bug:{ .lg .middle } **[10. Engenharia Reversa e Análise de Malware](10-engenharia-reversa-malware.md)**
 
@@ -137,11 +173,15 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para entender o funcionamento de programas e arquivos suspeitos e analisar tráfego de rede.
 
+    <!-- gerado: cartão 10 -->
+
     [Ghidra](10-engenharia-reversa-malware.md#101-ghidra)\* ·
     [Radare2](10-engenharia-reversa-malware.md#102-radare2) ·
     [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) ·
     [Binwalk](10-engenharia-reversa-malware.md#104-binwalk) ·
     [Autopsy](10-engenharia-reversa-malware.md#105-autopsy)
+
+    <!-- /gerado -->
 
 -   :material-source-branch-check:{ .lg .middle } **[11. DevSecOps e Automação de Segurança](11-devsecops-automacao.md)**
 
@@ -149,9 +189,13 @@ Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferra
 
     Para encontrar vulnerabilidades em código, contêineres e infraestrutura como código.
 
+    <!-- gerado: cartão 11 -->
+
     [Trivy](11-devsecops-automacao.md#111-trivy)\* ·
     [Checkov](11-devsecops-automacao.md#112-checkov)\* ·
     [Semgrep](11-devsecops-automacao.md#113-semgrep)\*
+
+    <!-- /gerado -->
 
 </div>
 
@@ -178,6 +222,8 @@ Nos comandos, troque `<marcador>` pelo seu valor, sem os sinais `<` e `>`; o res
 
 Das 48 ferramentas do guia, 38 já vêm no conjunto padrão do Kali Linux ([`kali-linux-default`](https://www.kali.org/docs/general-use/metapackages/)), conferido em 30 de novembro de 2026. As outras 10 precisam ser instaladas à parte. Cada ficha traz o passo a passo, e a coluna "No Kali" das tabelas indica a situação de cada ferramenta.
 
+<!-- gerado: instalação -->
+
 | Instalação avulsa | Capítulo | Como é instalada |
 | --- | --- | --- |
 | [Maltego](01-reconhecimento-osint.md#14-maltego) | 1 | Repositório do Kali (`apt`) |
@@ -190,6 +236,8 @@ Das 48 ferramentas do guia, 38 já vêm no conjunto padrão do Kali Linux ([`kal
 | [Trivy](11-devsecops-automacao.md#111-trivy) | 11 | Repositório do Kali (`apt`) |
 | [Checkov](11-devsecops-automacao.md#112-checkov) | 11 | `pipx` |
 | [Semgrep](11-devsecops-automacao.md#113-semgrep) | 11 | `pipx` |
+
+<!-- /gerado -->
 
 Se o seu Kali foi instalado sem o conjunto padrão (por exemplo, em uma imagem mínima, contêiner ou WSL), instale-o com:
 

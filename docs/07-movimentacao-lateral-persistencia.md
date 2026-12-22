@@ -7,12 +7,16 @@ revisado: 2026-11-30
 
 Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sistemas em redes internas. São usadas em administração, auditorias e laboratórios. Chisel cria o túnel, Proxychains faz outros programas usarem um *proxy*, Evil-WinRM abre um terminal em máquinas Windows e socat liga e redireciona conexões.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Chisel](#71-chisel) | Criar túneis TCP e UDP sobre HTTP entre duas máquinas. | Alcançar segmentos internos a partir de um host pivô; escopo: tunelamento TCP/UDP sobre HTTP/WebSocket | Terminal | Livre (MIT) | [Instalação avulsa](#71-chisel) |
 | [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) | Terminal | Livre (LGPL-3.0) | Já vem instalada |
 | [socat](#74-socat) | Ligar dois pontos de comunicação, como portas, arquivos, programas e conexões TLS. | Redirecionar e converter conexões; escopo: TCP, UDP, TLS, soquetes Unix, arquivos e programas | Terminal | Livre (GPL-2.0) | Já vem instalada |
+
+<!-- /gerado -->
 
 ## 7.1 Chisel <span class="tool-version">v1.12.0</span> { #71-chisel data-toc-label="7.1 Chisel" }
 
@@ -22,6 +26,7 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Alcançar segmentos internos a partir de um host pivô; escopo: tunelamento TCP/UDP sobre HTTP/WebSocket |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows, macOS e OpenBSD |
@@ -68,7 +73,7 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 
 **Escolha quando:** precisar criar um túnel entre duas máquinas.
 
-**Prefira outra quando:** já tiver um *proxy* e só precisar que um programa o use: use o [ProxyChains-NG](#72-proxychains).
+**Prefira outra quando:** já tiver um *proxy* e só precisar que um programa o use: use o [Proxychains-ng](#72-proxychains).
 
 **Atenção:** Contorna *firewalls* de saída; mantenha apenas durante o teste autorizado.
 
@@ -101,7 +106,7 @@ chisel client 203.0.113.50:8000 R:socks
 
 **Veja também:** [socat](#74-socat) (alternativa: redireciona portas sem cliente próprio) · [Evil-WinRM](#73-evil-winrm) (complemento: acesso remoto a máquinas Windows) · [Wireshark](10-engenharia-reversa-malware.md#103-wireshark) (complemento: mostra o tráfego do túnel)
 
-## 7.2 Proxychains <span class="tool-version">v4.18 (proxychains-ng)</span> { #72-proxychains data-toc-label="7.2 Proxychains" }
+## 7.2 Proxychains-ng <span class="tool-version">v4.18</span> { #72-proxychains data-toc-label="7.2 Proxychains-ng" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 
@@ -109,6 +114,7 @@ chisel client 203.0.113.50:8000 R:socks
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux, BSD, macOS e Haiku |
@@ -171,6 +177,7 @@ proxychains nmap -sT -Pn 192.168.20.10
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) |
 | Interface | Terminal |
 | Licença | Livre (LGPL-3.0) |
 | Sistemas | Linux e Windows |
@@ -228,7 +235,7 @@ evil-winrm -i 192.168.56.20 -u aluno -p 'SenhaDeTeste'
 
 **O que observar:** O *prompt* passa a mostrar `*Evil-WinRM* PS` e o diretório do usuário, indicando que os comandos são executados na máquina remota.
 
-**Veja também:** [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) (alternativa: módulos para vários sistemas) · [Chisel](#71-chisel) (complemento: cria túneis até redes internas) · [PEAS Suite](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) (complemento: revisa a configuração da máquina)
+**Veja também:** [Metasploit Framework](05-exploracao-servicos-bancos-dados.md#51-metasploit-framework) (alternativa: módulos para vários sistemas) · [Chisel](#71-chisel) (complemento: cria túneis até redes internas) · [PEASS-ng](06-pos-exploracao-escalonamento.md#61-peas-suite-linpeas-winpeas) (complemento: revisa a configuração da máquina)
 
 ## 7.4 socat <span class="tool-version">v1.8.1.3</span> { #74-socat data-toc-label="7.4 socat" }
 
@@ -238,6 +245,7 @@ evil-winrm -i 192.168.56.20 -u aluno -p 'SenhaDeTeste'
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Redirecionar e converter conexões; escopo: TCP, UDP, TLS, soquetes Unix, arquivos e programas |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux, BSD, macOS, Solaris e Windows (Cygwin) |

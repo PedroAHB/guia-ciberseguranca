@@ -7,6 +7,8 @@ revisado: 2026-11-30
 
 Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações inseguras em sistemas, redes e servidores web. São usadas em auditorias, conformidade e rotinas de correção. Nessus e OpenVAS gerenciam varreduras completas, um comercial e outro aberto; Nuclei faz verificações rápidas com modelos; Nikto se concentra em servidores web; e SSLyze confere a configuração TLS.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Nuclei](#31-nuclei) | Procurar vulnerabilidades e configurações inseguras conhecidas com modelos prontos ou personalizados. | Verificações rápidas e automatizadas em esteiras CI/CD; escopo: camada 7 e protocolos de rede, via *templates* YAML | Terminal | Livre (MIT) | Já vem instalada |
@@ -14,6 +16,8 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 | [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) | Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web. | Gestão de vulnerabilidades *open source* com varreduras autenticadas; escopo: arquitetura de serviços com feed comunitário | Web | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
 | [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
 | [SSLyze](#35-sslyze) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas | Terminal | Livre (AGPL-3.0) | Já vem instalada |
+
+<!-- /gerado -->
 
 ## 3.1 Nuclei <span class="tool-version">v3.11.1</span> { #31-nuclei data-toc-label="3.1 Nuclei" }
 
@@ -23,6 +27,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Verificações rápidas e automatizadas em esteiras CI/CD; escopo: camada 7 e protocolos de rede, via *templates* YAML |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |
@@ -87,6 +92,7 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Conformidade (CIS, PCI-DSS) e varreduras com credenciais; escopo: rede e auditoria autenticada do sistema |
 | Interface | Web |
 | Licença | Comercial (proprietária; edição Essentials gratuita) |
 | Sistemas | Linux, Windows e macOS |
@@ -133,7 +139,7 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 **Escolha quando:** precisar de conformidade e relatórios em um produto comercial.
 
-**Prefira outra quando:** quiser uma plataforma de código aberto: use o [OpenVAS](#33-openvas-greenbone-vulnerability-management).
+**Prefira outra quando:** quiser uma plataforma de código aberto: use o [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management).
 
 **Atenção:** Solução proprietária; varreduras autenticadas exigem credenciais dedicadas.
 
@@ -165,7 +171,7 @@ sudo systemctl start nessusd
 
 **Veja também:** [Nuclei](#31-nuclei) (alternativa: verificações rápidas com modelos) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços da rede)
 
-## 3.3 OpenVAS (Greenbone Vulnerability Management) <span class="tool-version">GVM v26.43</span> { #33-openvas-greenbone-vulnerability-management data-toc-label="3.3 OpenVAS (Greenbone Vulnerability Management)" }
+## 3.3 OpenVAS (Greenbone Vulnerability Management) <span class="tool-version">GVM v26.43</span> { #33-openvas-greenbone-vulnerability-management data-toc-label="3.3 OpenVAS/GVM" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -173,6 +179,7 @@ sudo systemctl start nessusd
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Gestão de vulnerabilidades *open source* com varreduras autenticadas; escopo: arquitetura de serviços com feed comunitário |
 | Interface | Web |
 | Licença | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) |
 | Sistemas | Linux |
@@ -265,6 +272,7 @@ sudo gvm-start
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS |
 | Interface | Terminal |
 | Licença | Livre no código (GPL-3.0); base de dados com termos próprios |
 | Sistemas | Linux, outros Unix e Windows |
@@ -331,6 +339,7 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas |
 | Interface | Terminal |
 | Licença | Livre (AGPL-3.0) |
 | Sistemas | Linux, Windows e macOS |

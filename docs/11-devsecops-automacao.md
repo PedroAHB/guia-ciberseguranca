@@ -10,11 +10,15 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 !!! tip "Use códigos de saída como *quality gates*"
     Configure as ferramentas para retornar um código diferente de zero quando os critérios de risco forem violados. Dessa forma, o próprio sistema de CI bloqueia a promoção do artefato sem depender de análise manual.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Trivy](#111-trivy) | Encontrar vulnerabilidades, segredos e erros de configuração em contêineres, código e infraestrutura. | Imagens, dependências, segredos e configurações; categoria: SCA, contêineres e IaC; saída em CI: SARIF, JSON, SBOM e código de saída | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#111-trivy) |
 | [Checkov](#112-checkov) | Verificar erros de segurança em infraestrutura como código, como Terraform e Kubernetes. | Terraform, Kubernetes, CloudFormation e outros; categoria: IaC; saída em CI: CLI, JSON, JUnit XML e SARIF | Terminal | Livre (Apache-2.0) | [Instalação avulsa](#112-checkov) |
 | [Semgrep](#113-semgrep) | Encontrar falhas e padrões inseguros em código-fonte. | Código-fonte por padrões e análise semântica; categoria: SAST; saída em CI: SARIF, JSON e resultados incrementais | Terminal | Livre (LGPL-2.1, edição Community) | [Instalação avulsa](#113-semgrep) |
+
+<!-- /gerado -->
 
 ## 11.1 Trivy <span class="tool-version">v0.76.2</span> { #111-trivy data-toc-label="11.1 Trivy" }
 
@@ -24,6 +28,7 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Imagens, dependências, segredos e configurações; categoria: SCA, contêineres e IaC; saída em CI: SARIF, JSON, SBOM e código de saída |
 | Interface | Terminal |
 | Licença | Livre (Apache-2.0) |
 | Sistemas | Linux, Windows, macOS e FreeBSD |
@@ -104,6 +109,7 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Terraform, Kubernetes, CloudFormation e outros; categoria: IaC; saída em CI: CLI, JSON, JUnit XML e SARIF |
 | Interface | Terminal |
 | Licença | Livre (Apache-2.0) |
 | Sistemas | Linux e macOS (Windows: não confirmado) |
@@ -184,6 +190,7 @@ checkov -d ./infraestrutura_terraform --compact
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Código-fonte por padrões e análise semântica; categoria: SAST; saída em CI: SARIF, JSON e resultados incrementais |
 | Interface | Terminal |
 | Licença | Livre (LGPL-2.1, edição Community) |
 | Sistemas | Linux, Windows e macOS |

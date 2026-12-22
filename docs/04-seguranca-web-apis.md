@@ -10,6 +10,8 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 !!! warning "Proteja dados e ambientes produtivos"
     Testes ativos podem alterar dados, disparar transações e degradar aplicações. Prefira ambientes de homologação, use contas dedicadas e registre limites claros para ataques automatizados.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Burp Suite](#41-burp-suite) | Interceptar, inspecionar e modificar o tráfego de aplicações web durante testes. | Validação lógica e manipulação fina de requisições; abordagem: proxy e testes manuais/assistidos; automação: parcial; recursos avançados dependem da edição | Gráfica | Comercial (proprietária; edição Community gratuita) | Já vem instalada |
@@ -19,6 +21,8 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 | [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
 | [mitmproxy](#46-mitmproxy) | Interceptar, inspecionar e modificar o tráfego HTTP com um *proxy* programável em Python. | Inspeção e automação de tráfego HTTP; abordagem: *proxy* interativo e *scripts* em Python; automação: alta, com o mitmdump | Terminal e web | Livre (MIT) | Já vem instalada |
 
+<!-- /gerado -->
+
 ## 4.1 Burp Suite <span class="tool-version">v2026.11.3</span> { #41-burp-suite data-toc-label="4.1 Burp Suite" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span>
@@ -27,6 +31,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Validação lógica e manipulação fina de requisições; abordagem: proxy e testes manuais/assistidos; automação: parcial; recursos avançados dependem da edição |
 | Interface | Gráfica |
 | Licença | Comercial (proprietária; edição Community gratuita) |
 | Sistemas | Linux, Windows e macOS |
@@ -78,7 +83,7 @@ burpsuite
 
 **Veja também:** [mitmproxy](#46-mitmproxy) (alternativa: *proxy* programável em Python) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: avalia injeção de SQL)
 
-## 4.2 ZAP (Zed Attack Proxy) <span class="tool-version">v2.17.1</span> { #42-zap-zed-attack-proxy data-toc-label="4.2 ZAP (Zed Attack Proxy)" }
+## 4.2 ZAP (Zed Attack Proxy) <span class="tool-version">v2.17.1</span> { #42-zap-zed-attack-proxy data-toc-label="4.2 ZAP" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span> <span class="tool-tag">automação</span>
 
@@ -86,6 +91,7 @@ burpsuite
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Varredura automatizada em esteiras CI/CD; abordagem: proxy e DAST aberto; automação: alta, com CLI, API e Automation Framework |
 | Interface | Gráfica e terminal |
 | Licença | Livre (Apache-2.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -168,6 +174,7 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Confirmação e enumeração controlada de injeções SQL; abordagem: exploração especializada de SQLi; automação: alta, orientada a parâmetros/requisições |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) |
 | Sistemas | Qualquer sistema com Python |
@@ -224,7 +231,7 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 **Veja também:** [Burp Suite](#41-burp-suite) (alternativa: testes manuais em cada requisição) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre parâmetros da aplicação)
 
-## 4.4 ffuf (Fuzz Faster U Fool) <span class="tool-version">v2.3.0</span> { #44-ffuf-fuzz-faster-u-fool data-toc-label="4.4 ffuf (Fuzz Faster U Fool)" }
+## 4.4 ffuf (Fuzz Faster U Fool) <span class="tool-version">v2.3.0</span> { #44-ffuf-fuzz-faster-u-fool data-toc-label="4.4 ffuf" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">terminal</span>
 
@@ -232,6 +239,7 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |
@@ -295,6 +303,7 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON |
 | Interface | Terminal |
 | Licença | Própria (WPScan Public Source License): gratuita, exceto para uso comercial |
 | Sistemas | Linux e macOS (Windows: não confirmado) |
@@ -359,6 +368,7 @@ wpscan --url http://192.168.56.45 --enumerate vp,vt --format cli
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Inspeção e automação de tráfego HTTP; abordagem: *proxy* interativo e *scripts* em Python; automação: alta, com o mitmdump |
 | Interface | Terminal e web |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |

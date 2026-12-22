@@ -7,11 +7,15 @@ revisado: 2026-11-30
 
 Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem fio. Administradores as usam para conferir a segurança da própria rede e encontrar equipamentos desconhecidos, e também servem a auditorias e estudo. Aircrack-ng dá controle sobre cada parte da avaliação, Wifite automatiza o trabalho e Kismet monitora de forma passiva.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Aircrack-ng](#91-aircrack-ng) | Monitorar redes Wi-Fi e avaliar a segurança de WEP, WPA e WPA2. | Auditar a robustez de redes WEP/WPA/WPA2; escopo: camadas 1–2, Wi-Fi 802.11 | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Wifite](#92-wifite) | Automatizar a avaliação de redes Wi-Fi com outras ferramentas. | Automatizar auditorias de redes sem fio; escopo: orquestração de ferramentas *wireless* | Terminal | Livre (GPL-2.0) | Já vem instalada |
 | [Kismet](#93-kismet) | Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio. | Inventário e detecção de redes e dispositivos sem fio; escopo: *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Web | Livre (GPL-2.0) | Já vem instalada |
+
+<!-- /gerado -->
 
 ## 9.1 Aircrack-ng <span class="tool-version">v1.7</span> { #91-aircrack-ng data-toc-label="9.1 Aircrack-ng" }
 
@@ -21,6 +25,7 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Auditar a robustez de redes WEP/WPA/WPA2; escopo: camadas 1–2, Wi-Fi 802.11 |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -91,6 +96,7 @@ sudo airodump-ng wlan0mon
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Automatizar auditorias de redes sem fio; escopo: orquestração de ferramentas *wireless* |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux e Android (NetHunter) |
@@ -156,6 +162,7 @@ sudo wifite -b AA:BB:CC:DD:EE:FF
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Inventário e detecção de redes e dispositivos sem fio; escopo: *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) |
 | Interface | Web |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux e macOS |

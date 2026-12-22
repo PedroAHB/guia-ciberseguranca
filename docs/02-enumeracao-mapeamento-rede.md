@@ -10,6 +10,8 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 !!! warning "Exija autorização e controle a intensidade"
     Varreduras ativas geram tráfego diretamente contra o ambiente avaliado. Confirme o escopo por escrito, defina limites de taxa e acompanhe a disponibilidade dos serviços críticos durante a execução.
 
+<!-- gerado: tabela -->
+
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Nmap](#21-nmap-network-mapper) | Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede. | Descoberta detalhada, versões, SO e NSE; escopo: camadas 3–7 | Terminal (gráfica com o Zenmap) | Livre, com licença própria (NPSL) | Já vem instalada |
@@ -17,9 +19,11 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 | [Netdiscover](#23-netdiscover) | Encontrar dispositivos ativos na rede local por meio do protocolo ARP. | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local | Terminal | Livre (GPL-3.0) | Já vem instalada |
 | [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Centralizar enumeração e evidências; escopo: orquestração no navegador | Web (gráfica até a versão 0.7) | Livre (GPL-3.0) | Já vem instalada |
 
+<!-- /gerado -->
+
 **Também úteis nesta categoria:** [Wireshark](10-engenharia-reversa-malware.md#103-wireshark), para capturar e analisar em detalhes o tráfego da rede.
 
-## 2.1 Nmap (Network Mapper) <span class="tool-version">v7.993</span> { #21-nmap-network-mapper data-toc-label="2.1 Nmap (Network Mapper)" }
+## 2.1 Nmap (Network Mapper) <span class="tool-version">v7.993</span> { #21-nmap-network-mapper data-toc-label="2.1 Nmap" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span>
 
@@ -27,6 +31,7 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Descoberta detalhada, versões, SO e NSE; escopo: camadas 3–7 |
 | Interface | Terminal (gráfica com o Zenmap) |
 | Licença | Livre, com licença própria (NPSL) |
 | Sistemas | Linux, Windows e macOS |
@@ -92,6 +97,7 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Varredura de portas em alta velocidade; escopo: camadas 3–4, grande escala |
 | Interface | Terminal |
 | Licença | Livre (AGPL-3.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -151,6 +157,7 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local |
 | Interface | Terminal |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -210,6 +217,7 @@ sudo netdiscover -p -i eth0
 
 | Ficha rápida | |
 | --- | --- |
+| Destaca-se em | Centralizar enumeração e evidências; escopo: orquestração no navegador |
 | Interface | Web (gráfica até a versão 0.7) |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |
