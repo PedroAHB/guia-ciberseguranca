@@ -112,7 +112,7 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 | Destaca-se em | Infraestrutura como código, com políticas próprias e conformidade |
 | Interface | Terminal |
 | Licença | Livre (Apache-2.0) |
-| Sistemas | Linux e macOS (Windows: não confirmado) |
+| Sistemas | Linux, Windows e macOS |
 | No Kali | Instalação avulsa (`pipx install checkov`) |
 | Site oficial | [checkov.io](https://www.checkov.io/) |
 | Documentação | [checkov.io/1.Welcome](https://www.checkov.io/1.Welcome/What%20is%20Checkov.html) |

@@ -166,7 +166,7 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 | Destaca-se em | Controle exato do tamanho e dos caracteres de cada palavra |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Linux, macOS e FreeBSD (Windows: não confirmado) |
 | No Kali | Já vem instalada (pacote `crunch`) |
 | Site oficial | [sourceforge.net/projects/crunch-wordlist](https://sourceforge.net/projects/crunch-wordlist/) |
 | Documentação | [kali.org/tools/crunch](https://www.kali.org/tools/crunch/) |

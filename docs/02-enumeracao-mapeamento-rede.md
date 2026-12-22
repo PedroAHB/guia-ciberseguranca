@@ -160,7 +160,7 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 | Destaca-se em | Lista rápida da rede local, inclusive no modo que só escuta o tráfego |
 | Interface | Terminal |
 | Licença | Livre (GPL-3.0) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Linux, OpenBSD e outros Unix |
 | No Kali | Já vem instalada (pacote `netdiscover`) |
 | Site oficial | [github.com/netdiscover-scanner/netdiscover](https://github.com/netdiscover-scanner/netdiscover) |
 | Documentação | [kali.org/tools/netdiscover](https://www.kali.org/tools/netdiscover/) |
@@ -220,7 +220,7 @@ sudo netdiscover -p -i eth0
 | Destaca-se em | Várias ferramentas e seus resultados reunidos em uma tela |
 | Interface | Web (gráfica até a versão 0.7) |
 | Licença | Livre (GPL-3.0) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Linux (Kali e Ubuntu) |
 | No Kali | Já vem instalada (pacote `legion`) |
 | Site oficial | [github.com/Hackman238/legion](https://github.com/Hackman238/legion) |
 | Documentação | [README do projeto](https://github.com/Hackman238/legion#readme) |

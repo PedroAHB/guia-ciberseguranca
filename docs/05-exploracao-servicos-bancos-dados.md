@@ -305,7 +305,7 @@ nxc smb 192.168.56.0/24 -u aluno -p 'SenhaDeTeste' --continue-on-success
 | Destaca-se em | Estudo de protocolos Windows e criação de ferramentas próprias em Python |
 | Interface | Terminal |
 | Licença | Livre (Apache-1.1 modificada) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Linux, outros Unix e Windows |
 | No Kali | Já vem instalada (pacote `impacket-scripts`) |
 | Site oficial | [github.com/fortra/impacket](https://github.com/fortra/impacket) |
 | Documentação | [README do projeto](https://github.com/fortra/impacket#readme) |

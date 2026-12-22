@@ -31,7 +31,7 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 | Destaca-se em | Primeira coleta rápida, com várias fontes em um só comando |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Qualquer sistema com Python |
 | No Kali | Já vem instalada (pacote `theharvester`) |
 | Site oficial | [github.com/laramies/theHarvester](https://github.com/laramies/theHarvester) |
 | Documentação | [Wiki do projeto](https://github.com/laramies/theHarvester/wiki) |
@@ -90,7 +90,7 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 | Destaca-se em | Pesquisas longas, guardadas por projeto e com módulos escolhidos um a um |
 | Interface | Terminal |
 | Licença | Livre (GPL-3.0) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Linux (Windows: só com Docker; macOS: não confirmado) |
 | No Kali | Já vem instalada (pacote `recon-ng`) |
 | Site oficial | [github.com/lanmaster53/recon-ng](https://github.com/lanmaster53/recon-ng) |
 | Documentação | [Wiki do projeto](https://github.com/lanmaster53/recon-ng/wiki) |
@@ -331,7 +331,7 @@ maltego
 | Destaca-se em | Coleta automática em muitas fontes, com resultados no navegador |
 | Interface | Web e terminal |
 | Licença | Livre (MIT) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Linux e macOS (Windows: não confirmado) |
 | No Kali | Já vem instalada (pacote `spiderfoot`) |
 | Site oficial | [github.com/smicallef/spiderfoot](https://github.com/smicallef/spiderfoot) |
 | Documentação | [README do projeto](https://github.com/smicallef/spiderfoot#readme) |
@@ -396,7 +396,7 @@ spiderfoot -l 127.0.0.1:5001
 | Destaca-se em | Detalhes do DNS, como servidores de nomes e transferência de zona |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
-| Sistemas | Linux (outros: não confirmado) |
+| Sistemas | Qualquer sistema com Python |
 | No Kali | Já vem instalada (pacote `dnsrecon`) |
 | Site oficial | [github.com/darkoperator/dnsrecon](https://github.com/darkoperator/dnsrecon) |
 | Documentação | [Wiki do projeto](https://github.com/darkoperator/dnsrecon/wiki) |
