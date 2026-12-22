@@ -2,7 +2,7 @@ name: Build check
 
 # Valida o site em cada PR antes do merge: formato das fichas de ferramentas, build
 # estrito do MkDocs (incluindo os cards sociais, que exigem cairo) e presença das
-# metatags de compartilhamento.
+# metatags de compartilhamento e dos dados estruturados.
 on:
   pull_request:
     branches: [main]
@@ -49,10 +49,10 @@ jobs:
       - name: Build estrito
         run: mkdocs build --strict --site-dir site
 
-      - name: Conferir metatags Open Graph e Twitter Card
+      - name: Conferir metatags e dados estruturados
         shell: python
         run: |
-          import pathlib, re, sys
+          import json, pathlib, re, sys
           from urllib.parse import urlparse
 
           site = pathlib.Path("site")
@@ -70,6 +70,11 @@ jobs:
                   local = site / path[len(base):] if path.startswith(base) else None
                   if not local or not local.is_file():
                       problem = f" imagem ausente: {path}"
+              if page.parent != site:  # a home não tem dados estruturados
+                  dados = re.search(r'<script type="?application/ld\+json"?>(.*?)</script>', html, re.S)
+                  tipos = [d["@type"] for d in json.loads(dados.group(1))["@graph"]] if dados else []
+                  if "BreadcrumbList" not in tipos or ('class="revisado"' in html or "class=revisado" in html) != ("TechArticle" in tipos):
+                      problem += f" dados estruturados: {tipos}"
               if missing or problem or not image:
                   failures += 1
                   print(f"FALHA {page.relative_to(site)}: faltando {missing}{problem}")

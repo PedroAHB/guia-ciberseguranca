@@ -1,5 +1,47 @@
 {% extends "base.html" %}
 
+{# Dados estruturados (schema.org) para buscadores. Descrevem só o que a página mostra.
+   Sem WebSite, que o Google não aceita em subpasta, nem SoftwareApplication, que exige preço ou avaliações. #}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and not page.is_homepage %}
+    {% set autor = {"@type": "Person", "name": config.site_author, "url": config.repo_url.rsplit("/", 1)[0]} %}
+    {% set licenca = "https://creativecommons.org/licenses/by/4.0/" %}
+    {% set dados = [{
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": config.site_name, "item": config.site_url},
+        {"@type": "ListItem", "position": 2, "name": page.title, "item": page.canonical_url},
+      ],
+    }] %}
+    {% if page.meta.revisado %}
+      {% set dados = dados + [{
+        "@type": "TechArticle",
+        "headline": page.title,
+        "description": page.meta.description,
+        "url": page.canonical_url,
+        "inLanguage": config.theme.language,
+        "dateModified": page.meta.revisado.isoformat(),
+        "author": autor,
+        "license": licenca,
+      }] %}
+    {% elif page.file.src_uri == "indice-ferramentas.md" %}
+      {% set dados = dados + [{
+        "@type": "Dataset",
+        "name": "Catálogo de ferramentas de cibersegurança para Kali Linux",
+        "description": page.meta.description,
+        "url": page.canonical_url,
+        "inLanguage": config.theme.language,
+        "creator": autor,
+        "license": licenca,
+        "isAccessibleForFree": true,
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": config.site_url ~ "catalogo.json"}],
+      }] %}
+    {% endif %}
+    <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": dados} | tojson }}</script>
+  {% endif %}
+{% endblock %}
+
 {% block content %}
   {{ super() }}
   {% if page and page.meta and page.meta.revisado %}
