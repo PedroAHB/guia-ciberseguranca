@@ -78,11 +78,13 @@ Para mudar o vocabulário, atualize esta tabela e as constantes `ASSUNTO` e `FOR
 
 ### Páginas geradas
 
-As tabelas de abertura dos capítulos, o [índice](docs/indice-ferramentas.md), os cartões, os totais e a lista de instalação da home saem das fichas. **Não edite o que está entre `<!-- gerado: … -->` e `<!-- /gerado -->`.** Depois de criar ou mudar uma ficha, rode:
+As tabelas de abertura dos capítulos, o [índice](docs/indice-ferramentas.md), os cartões, os totais, a lista de instalação da home e o `docs/catalogo.json` saem das fichas. **Não edite o que está entre `<!-- gerado: … -->` e `<!-- /gerado -->`.** Depois de criar ou mudar uma ficha, rode:
 
 ```bash
 python scripts/gera_paginas.py
 ```
+
+Outros programas podem usar o `catalogo.json`. Se renomear ou remover um campo dele, aumente o número em `formato`.
 
 À mão, só falta citar a ferramenta em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md), com um asterisco (`\*`) se for de instalação avulsa. Outros quadros de aviso são opcionais.
 

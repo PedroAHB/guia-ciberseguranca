@@ -29,6 +29,10 @@ O guia é dividido em 11 capítulos, cada um cobrindo uma categoria de ferrament
 10. Engenharia Reversa e Análise de Malware
 11. DevSecOps e Automação de Segurança
 
+## Catálogo em JSON
+
+Os dados das fichas também estão em [`catalogo.json`](https://pedroahb.github.io/guia-ciberseguranca/catalogo.json), para uso em outros programas e sites. O arquivo acompanha o guia a cada publicação. Ao usá-lo, cite a fonte, como pede a [CC BY 4.0](LICENSE).
+
 ## Rodando o site localmente
 
 Pré-requisitos: Python 3.11.5+ (exigido pelo `pymdown-extensions` 14.x).

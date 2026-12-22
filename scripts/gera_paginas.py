@@ -1,15 +1,19 @@
-"""Gera, a partir das fichas, as tabelas dos capítulos, o índice de A a Z e as listas da home.
+"""Gera, a partir das fichas, as tabelas dos capítulos, o índice de A a Z, as listas da home e o catalogo.json.
 
 Uso: python scripts/gera_paginas.py [--check] [pasta_docs]
 
 Reescreve só o que está entre "<!-- gerado: NOME -->" e "<!-- /gerado -->", além dos totais de ferramentas.
+O catalogo.json é gerado por inteiro.
 Com --check, não grava: falha se algum arquivo estiver diferente do que as fichas geram.
 """
+import json
 import pathlib
 import re
 import sys
 
 from check_fichas import COLUNAS, ETIQUETA, FICHA_RAPIDA, JA_VEM, QUADRO, TITULO, celulas
+
+SITE = "https://pedroahb.github.io/guia-ciberseguranca/"
 
 
 def ler_fichas(docs: pathlib.Path) -> list[dict]:
@@ -17,6 +21,7 @@ def ler_fichas(docs: pathlib.Path) -> list[dict]:
     for arquivo in sorted(docs.glob("[0-9][0-9]-*.md")):
         texto = arquivo.read_text(encoding="utf-8")
         categoria = re.search(r"(?m)^# (.+?)(?: \{.*\})?$", texto).group(1)
+        revisado = re.search(r"(?m)^revisado: (\S+)", texto).group(1)
         for secao in re.split(r"(?m)^## ", texto)[1:]:
             titulo = secao.partition("\n")[0].strip()
             m = TITULO.match(titulo)
@@ -27,7 +32,7 @@ def ler_fichas(docs: pathlib.Path) -> list[dict]:
             fichas.append({
                 "arquivo": arquivo.name, "capitulo": arquivo.name[:2], "categoria": categoria, "id": m.group(5),
                 "nome": m.group(6).partition(" ")[2], "versao": m.group(4), "uso": uso.group(1), "rapida": rapida,
-                "etiquetas": " ".join(e.group(0) for e in ETIQUETA.finditer(secao)), "avulsa": QUADRO in secao, "texto": secao,
+                "etiquetas": " ".join(e.group(0) for e in ETIQUETA.finditer(secao)), "avulsa": QUADRO in secao, "revisado": revisado, "texto": secao,
             })
     return fichas
 
@@ -56,6 +61,42 @@ def trocar(nome: str, texto: str, padrao: str, novo, vezes: int = 1) -> str:
 def marcado(nome: str, texto: str, marca: str, conteudo: str) -> str:
     padrao = rf"(?s)( *<!-- gerado: {re.escape(marca)} -->\n\n)(?:(?!<!-- ).)*?(\n *<!-- /gerado -->)"
     return trocar(nome, texto, padrao, lambda m: m.group(1) + conteudo + m.group(2))
+
+
+def catalogo(fichas: list[dict]) -> str:
+    """Os dados das fichas para outros programas, sem a marcação de Markdown."""
+    def puro(texto: str) -> str:
+        return re.sub(r"[*`\\]", "", texto)
+
+    def endereco(texto: str) -> str:
+        return re.search(r"\]\((\S+)\)", texto).group(1)
+
+    ferramentas = [{
+        "id": f["id"],
+        "nome": f["nome"],
+        "pagina": f"{SITE}{f['arquivo'].removesuffix('.md')}/#{f['id']}",
+        "capitulo": int(f["capitulo"]),
+        "categoria": puro(f["categoria"].partition(" ")[2]),
+        "para_que_serve": puro(f["uso"]),
+        "destaca_se_em": puro(f["rapida"]["Destaca-se em"]),
+        "versao": f["versao"],
+        "interface": puro(f["rapida"]["Interface"]),
+        "licenca": puro(f["rapida"]["Licença"]),
+        "sistemas": puro(f["rapida"]["Sistemas"]),
+        "vem_no_kali": not f["avulsa"],
+        "instalacao_no_kali": puro(f["rapida"]["No Kali"]),
+        "site_oficial": endereco(f["rapida"]["Site oficial"]),
+        "documentacao": endereco(f["rapida"]["Documentação"]),
+        "etiquetas": re.findall(r">([^<\s]+)<", f["etiquetas"]),
+        "revisado": f["revisado"],
+    } for f in fichas]
+    return json.dumps({
+        "formato": 1,
+        "fonte": SITE,
+        "licenca_dos_dados": "CC BY 4.0",
+        "total": len(ferramentas),
+        "ferramentas": ferramentas,
+    }, ensure_ascii=False, indent=2) + "\n"
 
 
 def gerar(docs: pathlib.Path) -> dict[pathlib.Path, str]:
@@ -87,6 +128,7 @@ def gerar(docs: pathlib.Path) -> dict[pathlib.Path, str]:
         [[link(f), f"[{f['categoria']}]({f['arquivo']})", f["uso"], f["etiquetas"]] for f in sorted(fichas, key=lambda f: f["nome"].lower())],
     ))
     saida[indice] = trocar(indice.name, saida[indice], r"\b([Dd]?[Aa]s) \d+ ferramentas do guia", rf"\1 {total} ferramentas do guia", 2)
+    saida[docs / "catalogo.json"] = catalogo(fichas)
     return saida
 
 
@@ -98,7 +140,7 @@ def main(argv: list[str]) -> int:
     except ValueError as e:
         print(f"FALHA {e}")
         return 1
-    mudou = [a for a, texto in saida.items() if a.read_text(encoding="utf-8") != texto]
+    mudou = [a for a, texto in saida.items() if not a.exists() or a.read_text(encoding="utf-8") != texto]
     for arquivo in mudou:
         if not conferir:
             arquivo.write_text(saida[arquivo], encoding="utf-8")
@@ -106,7 +148,7 @@ def main(argv: list[str]) -> int:
     if conferir and mudou:
         print("Rode: python scripts/gera_paginas.py")
         return 1
-    print(f"{len(saida)} páginas conferidas, {len(mudou)} com mudança")
+    print(f"{len(saida)} arquivos conferidos, {len(mudou)} com mudança")
     return 0
 
 

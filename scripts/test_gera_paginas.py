@@ -1,7 +1,9 @@
 """Testes de gera_paginas.py sobre uma cópia do conteúdo real. Uso: python -m unittest discover scripts"""
 import contextlib
 import io
+import json
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -76,6 +78,20 @@ class GeraPaginas(unittest.TestCase):
         codigo, saida = self.rodar()
         self.assertEqual(codigo, 1)
         self.assertIn("8.1 Hashcat", saida)
+
+    def test_catalogo_acompanha_as_fichas_sem_markdown(self):
+        self.assertEqual(self.rodar()[0], 0)
+        dados = json.loads(self.ler("catalogo.json"))
+        self.assertEqual(dados["total"], len(dados["ferramentas"]))
+        self.assertEqual(len({f["id"] for f in dados["ferramentas"]}), dados["total"])
+        self.assertFalse([v for f in dados["ferramentas"] for v in f.values() if isinstance(v, str) and re.search(r"[*`\\<]|\]\(", v)])
+        crunch = next(f for f in dados["ferramentas"] if f["nome"] == "Crunch")
+        self.assertTrue(crunch["pagina"].endswith("/08-criptoanalise-senhas/#83-crunch"))
+        self.assertEqual((crunch["capitulo"], crunch["vem_no_kali"]), (8, True))
+        self.assertEqual(crunch["instalacao_no_kali"], "Já vem instalada (pacote crunch)")
+        self.assertEqual(crunch["etiquetas"], ["senhas", "terminal"])
+        self.editar(CAP, "**Para que serve:** Gerar listas", "**Para que serve:** Criar listas")
+        self.assertIn("desatualizado: catalogo.json", self.rodar("--check")[1])
 
 
 if __name__ == "__main__":

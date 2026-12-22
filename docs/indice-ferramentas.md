@@ -8,6 +8,8 @@ As 50 ferramentas do guia em ordem alfabética, com a categoria e para que cada 
 
 \* Não vem por padrão no Kali: veja [Instalação das ferramentas](index.md#instalacao-das-ferramentas).
 
+Para usar estes dados em outro programa ou site, veja o [catálogo em JSON](catalogo.json). Ele traz os campos da ficha rápida, as etiquetas e o endereço de cada ferramenta.
+
 <!-- gerado: índice -->
 
 | Ferramenta | Categoria | Para que serve | Etiquetas |
