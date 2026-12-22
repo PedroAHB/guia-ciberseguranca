@@ -136,3 +136,15 @@
   color: var(--md-default-fg-color);
   font-size: 0.64rem;
 }
+
+/* Links no meio do texto: sublinhados, porque só a cor não os distingue do texto ao redor. */
+.md-typeset :is(p, li, td) a:not(.md-button, pre a) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Cores de código do tema escuro que ficavam abaixo de 4,5:1 sobre o fundo dos blocos. */
+[data-md-color-scheme="slate"] {
+  --md-code-hl-number-color: #f08a7e;
+  --md-code-hl-constant-color: #a99bee;
+}
