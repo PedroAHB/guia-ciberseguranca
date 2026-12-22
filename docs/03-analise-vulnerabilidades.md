@@ -11,11 +11,11 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [Nuclei](#31-nuclei) | Procurar vulnerabilidades e configurações inseguras conhecidas com modelos prontos ou personalizados. | Verificações rápidas e automatizadas em esteiras CI/CD; escopo: camada 7 e protocolos de rede, via *templates* YAML | Terminal | Livre (MIT) | Já vem instalada |
-| [Nessus](#32-nessus) | Analisar vulnerabilidades e conformidade em sistemas, com produto comercial e interface web. | Conformidade (CIS, PCI-DSS) e varreduras com credenciais; escopo: rede e auditoria autenticada do sistema | Web | Comercial (proprietária; edição Essentials gratuita) | [Instalação avulsa](#32-nessus) |
-| [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) | Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web. | Gestão de vulnerabilidades *open source* com varreduras autenticadas; escopo: arquitetura de serviços com feed comunitário | Web | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
-| [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
-| [SSLyze](#35-sslyze) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas | Terminal | Livre (AGPL-3.0) | Já vem instalada |
+| [Nuclei](#31-nuclei) | Procurar vulnerabilidades e configurações inseguras conhecidas com modelos prontos ou personalizados. | Verificações rápidas e fáceis de automatizar, escolhidas por tema e severidade | Terminal | Livre (MIT) | Já vem instalada |
+| [Nessus](#32-nessus) | Analisar vulnerabilidades e conformidade em sistemas, com produto comercial e interface web. | Relatórios de conformidade (CIS, PCI DSS) e análise com acesso ao sistema | Web | Comercial (proprietária; edição Essentials gratuita) | [Instalação avulsa](#32-nessus) |
+| [OpenVAS/GVM](#33-openvas-greenbone-vulnerability-management) | Gerenciar varreduras de vulnerabilidades com plataforma de código aberto e interface web. | Gestão completa de vulnerabilidades sem licença comercial | Web | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) | [Instalação avulsa](#33-openvas-greenbone-vulnerability-management) |
+| [Nikto](#34-nikto) | Verificar falhas de configuração e arquivos inseguros em servidores web. | Conferência rápida da configuração de um servidor web com um só comando | Terminal | Livre no código (GPL-3.0); base de dados com termos próprios | Já vem instalada |
+| [SSLyze](#35-sslyze) | Verificar a configuração TLS de servidores, como certificado, protocolos e cifras. | Foco em TLS: certificado, protocolos, cifras e falhas conhecidas | Terminal | Livre (AGPL-3.0) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -27,7 +27,7 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Verificações rápidas e automatizadas em esteiras CI/CD; escopo: camada 7 e protocolos de rede, via *templates* YAML |
+| Destaca-se em | Verificações rápidas e fáceis de automatizar, escolhidas por tema e severidade |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |
@@ -92,7 +92,7 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Conformidade (CIS, PCI-DSS) e varreduras com credenciais; escopo: rede e auditoria autenticada do sistema |
+| Destaca-se em | Relatórios de conformidade (CIS, PCI DSS) e análise com acesso ao sistema |
 | Interface | Web |
 | Licença | Comercial (proprietária; edição Essentials gratuita) |
 | Sistemas | Linux, Windows e macOS |
@@ -179,7 +179,7 @@ sudo systemctl start nessusd
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Gestão de vulnerabilidades *open source* com varreduras autenticadas; escopo: arquitetura de serviços com feed comunitário |
+| Destaca-se em | Gestão completa de vulnerabilidades sem licença comercial |
 | Interface | Web |
 | Licença | Livre (GPL-2.0 no *scanner*; AGPL-3.0 no gvmd e no gsad) |
 | Sistemas | Linux |
@@ -272,7 +272,7 @@ sudo gvm-start
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Encontrar falhas de configuração triviais em servidores web; escopo: servidores HTTP/HTTPS |
+| Destaca-se em | Conferência rápida da configuração de um servidor web com um só comando |
 | Interface | Terminal |
 | Licença | Livre no código (GPL-3.0); base de dados com termos próprios |
 | Sistemas | Linux, outros Unix e Windows |
@@ -339,7 +339,7 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Verificação rápida de TLS; escopo: certificado, protocolos, cifras e falhas conhecidas |
+| Destaca-se em | Foco em TLS: certificado, protocolos, cifras e falhas conhecidas |
 | Interface | Terminal |
 | Licença | Livre (AGPL-3.0) |
 | Sistemas | Linux, Windows e macOS |

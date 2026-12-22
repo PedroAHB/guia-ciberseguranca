@@ -14,10 +14,10 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [Hashcat](#81-hashcat) | Avaliar a força de senhas a partir de *hashes*, usando GPU. | Grandes volumes e algoritmos bem identificados; processamento: GPU; ponto forte: desempenho, máscaras e regras | Terminal | Livre (MIT) | Já vem instalada |
-| [John the Ripper](#82-john-the-ripper) | Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos. | Formatos variados e arquivos protegidos; processamento: CPU e OpenCL na edição Jumbo; ponto forte: detecção de formato e conversores `*2john` | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
-| [Crunch](#83-crunch) | Gerar listas de palavras com tamanho e caracteres definidos. | Padrões previsíveis e *wordlists* direcionadas; processamento: CPU/geração de arquivo; ponto forte: controle exato de comprimento e caracteres | Terminal | Livre (GPL-2.0) | Já vem instalada |
-| [CeWL](#84-cewl) | Criar listas de palavras a partir do texto de um site. | Listas ligadas ao vocabulário de uma organização; processamento: leitura de páginas; ponto forte: palavras reais do próprio site | Terminal | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) | Já vem instalada |
+| [Hashcat](#81-hashcat) | Avaliar a força de senhas a partir de *hashes*, usando GPU. | Grandes volumes em menos tempo, usando a placa de vídeo | Terminal | Livre (MIT) | Já vem instalada |
+| [John the Ripper](#82-john-the-ripper) | Avaliar a força de senhas a partir de *hashes* e arquivos protegidos de muitos formatos. | Muitos formatos, com detecção automática e leitura de arquivos protegidos | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
+| [Crunch](#83-crunch) | Gerar listas de palavras com tamanho e caracteres definidos. | Controle exato do tamanho e dos caracteres de cada palavra | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [CeWL](#84-cewl) | Criar listas de palavras a partir do texto de um site. | Palavras reais do site, próximas do vocabulário da organização | Terminal | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -31,7 +31,7 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Grandes volumes e algoritmos bem identificados; processamento: GPU; ponto forte: desempenho, máscaras e regras |
+| Destaca-se em | Grandes volumes em menos tempo, usando a placa de vídeo |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |
@@ -95,7 +95,7 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Formatos variados e arquivos protegidos; processamento: CPU e OpenCL na edição Jumbo; ponto forte: detecção de formato e conversores `*2john` |
+| Destaca-se em | Muitos formatos, com detecção automática e leitura de arquivos protegidos |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0 ou posterior) |
 | Sistemas | Linux, outros Unix, macOS e Windows |
@@ -165,7 +165,7 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Padrões previsíveis e *wordlists* direcionadas; processamento: CPU/geração de arquivo; ponto forte: controle exato de comprimento e caracteres |
+| Destaca-se em | Controle exato do tamanho e dos caracteres de cada palavra |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -232,7 +232,7 @@ crunch 10 10 -t Exemplo%%% -o lista_teste.txt
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Listas ligadas ao vocabulário de uma organização; processamento: leitura de páginas; ponto forte: palavras reais do próprio site |
+| Destaca-se em | Palavras reais do site, próximas do vocabulário da organização |
 | Interface | Terminal |
 | Licença | Livre (CC BY-SA 2.0 ou GPL-3.0 ou posterior) |
 | Sistemas | Linux (outros: não confirmado) |

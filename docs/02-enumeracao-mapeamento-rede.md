@@ -14,10 +14,10 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [Nmap](#21-nmap-network-mapper) | Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede. | Descoberta detalhada, versões, SO e NSE; escopo: camadas 3–7 | Terminal (gráfica com o Zenmap) | Livre, com licença própria (NPSL) | Já vem instalada |
-| [Masscan](#22-masscan) | Varrer portas em faixas de rede muito grandes com alta velocidade. | Varredura de portas em alta velocidade; escopo: camadas 3–4, grande escala | Terminal | Livre (AGPL-3.0) | Já vem instalada |
-| [Netdiscover](#23-netdiscover) | Encontrar dispositivos ativos na rede local por meio do protocolo ARP. | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local | Terminal | Livre (GPL-3.0) | Já vem instalada |
-| [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Centralizar enumeração e evidências; escopo: orquestração no navegador | Web (gráfica até a versão 0.7) | Livre (GPL-3.0) | Já vem instalada |
+| [Nmap](#21-nmap-network-mapper) | Descobrir dispositivos, portas abertas, serviços e sistemas operacionais em uma rede. | Detalhe: versões de serviços, sistema operacional e verificações por *scripts* | Terminal (gráfica com o Zenmap) | Livre, com licença própria (NPSL) | Já vem instalada |
+| [Masscan](#22-masscan) | Varrer portas em faixas de rede muito grandes com alta velocidade. | Velocidade em faixas enormes, com menos detalhes que o Nmap | Terminal | Livre (AGPL-3.0) | Já vem instalada |
+| [Netdiscover](#23-netdiscover) | Encontrar dispositivos ativos na rede local por meio do protocolo ARP. | Lista rápida da rede local, inclusive no modo que só escuta o tráfego | Terminal | Livre (GPL-3.0) | Já vem instalada |
+| [Legion](#24-legion) | Reunir várias ferramentas de varredura de rede em uma interface gráfica. | Várias ferramentas e seus resultados reunidos em uma tela | Web (gráfica até a versão 0.7) | Livre (GPL-3.0) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -31,7 +31,7 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Descoberta detalhada, versões, SO e NSE; escopo: camadas 3–7 |
+| Destaca-se em | Detalhe: versões de serviços, sistema operacional e verificações por *scripts* |
 | Interface | Terminal (gráfica com o Zenmap) |
 | Licença | Livre, com licença própria (NPSL) |
 | Sistemas | Linux, Windows e macOS |
@@ -97,7 +97,7 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Varredura de portas em alta velocidade; escopo: camadas 3–4, grande escala |
+| Destaca-se em | Velocidade em faixas enormes, com menos detalhes que o Nmap |
 | Interface | Terminal |
 | Licença | Livre (AGPL-3.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -157,7 +157,7 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Descoberta ARP ativa ou passiva; escopo: camada 2, rede local |
+| Destaca-se em | Lista rápida da rede local, inclusive no modo que só escuta o tráfego |
 | Interface | Terminal |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -217,7 +217,7 @@ sudo netdiscover -p -i eth0
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Centralizar enumeração e evidências; escopo: orquestração no navegador |
+| Destaca-se em | Várias ferramentas e seus resultados reunidos em uma tela |
 | Interface | Web (gráfica até a versão 0.7) |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |

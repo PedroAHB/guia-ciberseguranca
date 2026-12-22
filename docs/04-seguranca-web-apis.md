@@ -14,12 +14,12 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [Burp Suite](#41-burp-suite) | Interceptar, inspecionar e modificar o tráfego de aplicações web durante testes. | Validação lógica e manipulação fina de requisições; abordagem: proxy e testes manuais/assistidos; automação: parcial; recursos avançados dependem da edição | Gráfica | Comercial (proprietária; edição Community gratuita) | Já vem instalada |
-| [ZAP](#42-zap-zed-attack-proxy) | Testar aplicações web com *proxy* e *scanner* automático de código aberto. | Varredura automatizada em esteiras CI/CD; abordagem: proxy e DAST aberto; automação: alta, com CLI, API e Automation Framework | Gráfica e terminal | Livre (Apache-2.0) | [Instalação avulsa](#42-zap-zed-attack-proxy) |
-| [SQLmap](#43-sqlmap) | Detectar e confirmar falhas de injeção SQL em aplicações web. | Confirmação e enumeração controlada de injeções SQL; abordagem: exploração especializada de SQLi; automação: alta, orientada a parâmetros/requisições | Terminal | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) | Já vem instalada |
-| [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada | Terminal | Livre (MIT) | Já vem instalada |
-| [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
-| [mitmproxy](#46-mitmproxy) | Interceptar, inspecionar e modificar o tráfego HTTP com um *proxy* programável em Python. | Inspeção e automação de tráfego HTTP; abordagem: *proxy* interativo e *scripts* em Python; automação: alta, com o mitmdump | Terminal e web | Livre (MIT) | Já vem instalada |
+| [Burp Suite](#41-burp-suite) | Interceptar, inspecionar e modificar o tráfego de aplicações web durante testes. | Testes manuais detalhados, com muitas extensões; parte dos recursos é paga | Gráfica | Comercial (proprietária; edição Community gratuita) | Já vem instalada |
+| [ZAP](#42-zap-zed-attack-proxy) | Testar aplicações web com *proxy* e *scanner* automático de código aberto. | Análise automática e gratuita, fácil de incluir na integração contínua | Gráfica e terminal | Livre (Apache-2.0) | [Instalação avulsa](#42-zap-zed-attack-proxy) |
+| [SQLmap](#43-sqlmap) | Detectar e confirmar falhas de injeção SQL em aplicações web. | Foco em injeção de SQL: confirma a falha e mede o impacto | Terminal | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) | Já vem instalada |
+| [ffuf](#44-ffuf-fuzz-faster-u-fool) | Descobrir diretórios, arquivos, parâmetros e *virtual hosts* em servidores web. | Busca rápida de conteúdo sem link no site, a partir de listas de nomes | Terminal | Livre (MIT) | Já vem instalada |
+| [WPScan](#45-wpscan) | Verificar a segurança de sites WordPress, com seus temas e extensões. | Foco em WordPress: versão, temas e extensões com falhas conhecidas | Terminal | Própria (WPScan Public Source License): gratuita, exceto para uso comercial | Já vem instalada |
+| [mitmproxy](#46-mitmproxy) | Interceptar, inspecionar e modificar o tráfego HTTP com um *proxy* programável em Python. | Tráfego HTTP automatizado com *scripts* em Python, em código aberto | Terminal e web | Livre (MIT) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -31,7 +31,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Validação lógica e manipulação fina de requisições; abordagem: proxy e testes manuais/assistidos; automação: parcial; recursos avançados dependem da edição |
+| Destaca-se em | Testes manuais detalhados, com muitas extensões; parte dos recursos é paga |
 | Interface | Gráfica |
 | Licença | Comercial (proprietária; edição Community gratuita) |
 | Sistemas | Linux, Windows e macOS |
@@ -91,7 +91,7 @@ burpsuite
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Varredura automatizada em esteiras CI/CD; abordagem: proxy e DAST aberto; automação: alta, com CLI, API e Automation Framework |
+| Destaca-se em | Análise automática e gratuita, fácil de incluir na integração contínua |
 | Interface | Gráfica e terminal |
 | Licença | Livre (Apache-2.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -174,7 +174,7 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Confirmação e enumeração controlada de injeções SQL; abordagem: exploração especializada de SQLi; automação: alta, orientada a parâmetros/requisições |
+| Destaca-se em | Foco em injeção de SQL: confirma a falha e mede o impacto |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0 ou posterior, com ressalvas do projeto) |
 | Sistemas | Qualquer sistema com Python |
@@ -239,7 +239,7 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Descoberta de conteúdo, parâmetros e *virtual hosts*; abordagem: *Fuzzing* HTTP; automação: alta, com filtros e saída estruturada |
+| Destaca-se em | Busca rápida de conteúdo sem link no site, a partir de listas de nomes |
 | Interface | Terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |
@@ -303,7 +303,7 @@ ffuf -w /usr/share/wordlists/dirb/common.txt -u http://192.168.56.40/FUZZ -e .ph
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Análise dedicada a WordPress; abordagem: identificação de versão, temas e extensões; automação: alta, com saída em JSON |
+| Destaca-se em | Foco em WordPress: versão, temas e extensões com falhas conhecidas |
 | Interface | Terminal |
 | Licença | Própria (WPScan Public Source License): gratuita, exceto para uso comercial |
 | Sistemas | Linux e macOS (Windows: não confirmado) |
@@ -368,7 +368,7 @@ wpscan --url http://192.168.56.45 --enumerate vp,vt --format cli
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Inspeção e automação de tráfego HTTP; abordagem: *proxy* interativo e *scripts* em Python; automação: alta, com o mitmdump |
+| Destaca-se em | Tráfego HTTP automatizado com *scripts* em Python, em código aberto |
 | Interface | Terminal e web |
 | Licença | Livre (MIT) |
 | Sistemas | Linux, Windows e macOS |

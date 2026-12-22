@@ -55,7 +55,7 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 1. Título `## N.M Nome <span class="tool-version">versão</span> { #id-estável data-toc-label="N.M Nome curto" }`. O nome curto aparece no sumário e em todos os links para a ficha
 2. Etiquetas, de 2 a 4, com ao menos uma de assunto e uma de forma de uso: `<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>`
 3. `**Para que serve:**`, uma frase de até 20 palavras, começando por verbo
-4. Tabela `Ficha rápida`, com Destaca-se em, Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
+4. Tabela `Ficha rápida`, com Destaca-se em, Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Em "Destaca-se em", diga em poucas palavras, sem jargão, por que escolher esta ferramenta e não outra da categoria, sem repetir "Para que serve". Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
 5. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
 6. Bloco recolhível `??? info "Como funciona"`, com a descrição técnica em 2 ou 3 parágrafos
 7. `Principais Funcionalidades`, em tabela `Função` / `Para que é útil`, sem detalhar como executar

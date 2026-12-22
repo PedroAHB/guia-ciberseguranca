@@ -12,9 +12,9 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
 | [Chisel](#71-chisel) | Criar túneis TCP e UDP sobre HTTP entre duas máquinas. | Alcançar segmentos internos a partir de um host pivô; escopo: tunelamento TCP/UDP sobre HTTP/WebSocket | Terminal | Livre (MIT) | [Instalação avulsa](#71-chisel) |
-| [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* | Terminal | Livre (GPL-2.0) | Já vem instalada |
-| [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) | Terminal | Livre (LGPL-3.0) | Já vem instalada |
-| [socat](#74-socat) | Ligar dois pontos de comunicação, como portas, arquivos, programas e conexões TLS. | Redirecionar e converter conexões; escopo: TCP, UDP, TLS, soquetes Unix, arquivos e programas | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Proxychains-ng](#72-proxychains) | Fazer programas sem suporte a *proxy* usarem um ou mais *proxies*. | Uso imediato: basta escrever `proxychains` antes do comando | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Evil-WinRM](#73-evil-winrm) | Acessar e administrar remotamente máquinas Windows pelo protocolo WinRM. | Terminal remoto completo em uma máquina Windows, com envio de arquivos | Terminal | Livre (LGPL-3.0) | Já vem instalada |
+| [socat](#74-socat) | Ligar dois pontos de comunicação, como portas, arquivos, programas e conexões TLS. | Flexibilidade: combina tipos de conexão muito diferentes em um só comando | Terminal | Livre (GPL-2.0) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -114,7 +114,7 @@ chisel client 203.0.113.50:8000 R:socks
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Rotear ferramentas sem suporte nativo a *proxy*; escopo: redirecionamento de conexões por cadeia de *proxies* |
+| Destaca-se em | Uso imediato: basta escrever `proxychains` antes do comando |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux, BSD, macOS e Haiku |
@@ -177,7 +177,7 @@ proxychains nmap -sT -Pn 192.168.20.10
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Acesso interativo a hosts Windows; escopo: *Shell* remota via WinRM (portas 5985/5986) |
+| Destaca-se em | Terminal remoto completo em uma máquina Windows, com envio de arquivos |
 | Interface | Terminal |
 | Licença | Livre (LGPL-3.0) |
 | Sistemas | Linux e Windows |
@@ -245,7 +245,7 @@ evil-winrm -i 192.168.56.20 -u aluno -p 'SenhaDeTeste'
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Redirecionar e converter conexões; escopo: TCP, UDP, TLS, soquetes Unix, arquivos e programas |
+| Destaca-se em | Flexibilidade: combina tipos de conexão muito diferentes em um só comando |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux, BSD, macOS, Solaris e Windows (Cygwin) |

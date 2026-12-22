@@ -11,12 +11,12 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [theHarvester](#11-theharvester) | Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas. | Coleta inicial de e-mails, subdomínios e IPs de um domínio; escopo: camada 7, fontes públicas e APIs | Terminal | Livre (GPL-2.0) | Já vem instalada |
-| [Recon-ng](#12-recon-ng) | Reunir e organizar pesquisas em fontes abertas, com módulos e banco de dados próprio. | Centralizar e correlacionar descobertas por *workspace*; escopo: *Framework* modular com banco SQLite | Terminal | Livre (GPL-3.0) | Já vem instalada |
-| [Amass](#13-owasp-amass) | Mapear subdomínios e outros ativos que uma organização expõe na internet. | Inventário profundo de subdomínios e ativos; escopo: superfície externa: DNS, ASN e *CT logs* | Terminal | Livre (Apache-2.0) | Já vem instalada |
-| [Maltego](#14-maltego) | Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades. | Correlacionar entidades e visualizar relações; escopo: análise de vínculos em grafo | Gráfica | Comercial (proprietária; plano Basic gratuito) | [Instalação avulsa](#14-maltego) |
-| [SpiderFoot](#15-spiderfoot) | Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome. | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos | Web e terminal | Livre (MIT) | Já vem instalada |
-| [DNSRecon](#16-dnsrecon) | Consultar e conferir os registros DNS de um domínio. | Consulta detalhada de registros DNS; escopo: servidores de nomes, registros e transferência de zona | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [theHarvester](#11-theharvester) | Coletar e-mails, subdomínios e endereços IP de um domínio em fontes públicas. | Primeira coleta rápida, com várias fontes em um só comando | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Recon-ng](#12-recon-ng) | Reunir e organizar pesquisas em fontes abertas, com módulos e banco de dados próprio. | Pesquisas longas, guardadas por projeto e com módulos escolhidos um a um | Terminal | Livre (GPL-3.0) | Já vem instalada |
+| [Amass](#13-owasp-amass) | Mapear subdomínios e outros ativos que uma organização expõe na internet. | Inventário profundo de subdomínios, com acompanhamento de mudanças | Terminal | Livre (Apache-2.0) | Já vem instalada |
+| [Maltego](#14-maltego) | Visualizar em grafos as relações entre pessoas, domínios, endereços e outras entidades. | Exploração visual de ligações difíceis de perceber em uma lista | Gráfica | Comercial (proprietária; plano Basic gratuito) | [Instalação avulsa](#14-maltego) |
+| [SpiderFoot](#15-spiderfoot) | Automatizar pesquisas em muitas fontes abertas a partir de um domínio, IP, e-mail ou nome. | Coleta automática em muitas fontes, com resultados no navegador | Web e terminal | Livre (MIT) | Já vem instalada |
+| [DNSRecon](#16-dnsrecon) | Consultar e conferir os registros DNS de um domínio. | Detalhes do DNS, como servidores de nomes e transferência de zona | Terminal | Livre (GPL-2.0) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -28,7 +28,7 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Coleta inicial de e-mails, subdomínios e IPs de um domínio; escopo: camada 7, fontes públicas e APIs |
+| Destaca-se em | Primeira coleta rápida, com várias fontes em um só comando |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -87,7 +87,7 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Centralizar e correlacionar descobertas por *workspace*; escopo: *Framework* modular com banco SQLite |
+| Destaca-se em | Pesquisas longas, guardadas por projeto e com módulos escolhidos um a um |
 | Interface | Terminal |
 | Licença | Livre (GPL-3.0) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -169,7 +169,7 @@ show hosts
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Inventário profundo de subdomínios e ativos; escopo: superfície externa: DNS, ASN e *CT logs* |
+| Destaca-se em | Inventário profundo de subdomínios, com acompanhamento de mudanças |
 | Interface | Terminal |
 | Licença | Livre (Apache-2.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -239,7 +239,7 @@ amass subs -names -d site.example
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Correlacionar entidades e visualizar relações; escopo: análise de vínculos em grafo |
+| Destaca-se em | Exploração visual de ligações difíceis de perceber em uma lista |
 | Interface | Gráfica |
 | Licença | Comercial (proprietária; plano Basic gratuito) |
 | Sistemas | Linux, Windows e macOS |
@@ -330,7 +330,7 @@ maltego
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Varreduras recursivas e monitoramento contínuo; escopo: automação OSINT orientada a eventos |
+| Destaca-se em | Coleta automática em muitas fontes, com resultados no navegador |
 | Interface | Web e terminal |
 | Licença | Livre (MIT) |
 | Sistemas | Linux (outros: não confirmado) |
@@ -395,7 +395,7 @@ spiderfoot -l 127.0.0.1:5001
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Consulta detalhada de registros DNS; escopo: servidores de nomes, registros e transferência de zona |
+| Destaca-se em | Detalhes do DNS, como servidores de nomes e transferência de zona |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux (outros: não confirmado) |

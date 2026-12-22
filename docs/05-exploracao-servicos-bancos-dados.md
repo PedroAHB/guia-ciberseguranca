@@ -11,11 +11,11 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [Metasploit Framework](#51-metasploit-framework) | Verificar e validar vulnerabilidades conhecidas com uma grande biblioteca de módulos. | Validar vulnerabilidades conhecidas de forma controlada; escopo: exploração modular e pós-exploração | Terminal | Livre (BSD-3-Clause) | Já vem instalada |
-| [SearchSploit](#52-searchsploit) | Pesquisar, sem internet, *exploits* e provas de conceito publicados no Exploit-DB. | Verificar se há *exploit* público para uma versão; escopo: consulta *offline* ao Exploit-DB | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
-| [Hydra](#53-hydra) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede | Terminal (gráfica com o xHydra) | Livre (AGPL-3.0) | Já vem instalada |
-| [NetExec](#54-netexec-nxc) | Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*. | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH | Terminal | Livre (BSD-2-Clause) | Já vem instalada |
-| [Impacket](#55-impacket) | Usar e estudar protocolos de redes Windows, como SMB, LDAP e Kerberos, com *scripts* em Python. | Trabalhar diretamente com protocolos de rede; escopo: biblioteca em Python e *scripts* para SMB, MSRPC, LDAP, Kerberos e MSSQL | Terminal | Livre (Apache-1.1 modificada) | Já vem instalada |
+| [Metasploit Framework](#51-metasploit-framework) | Verificar e validar vulnerabilidades conhecidas com uma grande biblioteca de módulos. | Validação em laboratório, com módulos prontos para muitas falhas conhecidas | Terminal | Livre (BSD-3-Clause) | Já vem instalada |
+| [SearchSploit](#52-searchsploit) | Pesquisar, sem internet, *exploits* e provas de conceito publicados no Exploit-DB. | Consulta rápida e sem internet, sem testar nada no sistema avaliado | Terminal | Livre (GPL-2.0 ou posterior) | Já vem instalada |
+| [Hydra](#53-hydra) | Testar a força de senhas em serviços de rede com autenticação, como SSH e FTP. | Variedade de serviços aceitos, como SSH, FTP e formulários web | Terminal (gráfica com o xHydra) | Livre (AGPL-3.0) | Já vem instalada |
+| [NetExec](#54-netexec-nxc) | Avaliar credenciais, permissões e configurações em redes Windows e *Active Directory*. | Avaliação de muitas máquinas Windows de uma só vez | Terminal | Livre (BSD-2-Clause) | Já vem instalada |
+| [Impacket](#55-impacket) | Usar e estudar protocolos de redes Windows, como SMB, LDAP e Kerberos, com *scripts* em Python. | Estudo de protocolos Windows e criação de ferramentas próprias em Python | Terminal | Livre (Apache-1.1 modificada) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -29,7 +29,7 @@ Reúne ferramentas que verificam se falhas conhecidas e senhas fracas expõem se
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Validar vulnerabilidades conhecidas de forma controlada; escopo: exploração modular e pós-exploração |
+| Destaca-se em | Validação em laboratório, com módulos prontos para muitas falhas conhecidas |
 | Interface | Terminal |
 | Licença | Livre (BSD-3-Clause) |
 | Sistemas | Linux, Windows e macOS |
@@ -106,7 +106,7 @@ show options
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Verificar se há *exploit* público para uma versão; escopo: consulta *offline* ao Exploit-DB |
+| Destaca-se em | Consulta rápida e sem internet, sem testar nada no sistema avaliado |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0 ou posterior) |
 | Sistemas | Linux, Windows e macOS |
@@ -171,7 +171,7 @@ searchsploit proftpd 1.3.5
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Testar senhas fracas em serviços expostos; escopo: autenticação *online* em serviços de rede |
+| Destaca-se em | Variedade de serviços aceitos, como SSH, FTP e formulários web |
 | Interface | Terminal (gráfica com o xHydra) |
 | Licença | Livre (AGPL-3.0) |
 | Sistemas | Linux, macOS, BSD, Solaris e Windows (Cygwin) |
@@ -236,7 +236,7 @@ hydra -l aluno -P senhas_teste.txt -t 4 -f 192.168.56.30 ssh
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Validar credenciais e privilégios em escala; escopo: *Active Directory* via SMB, WinRM, LDAP, MSSQL e SSH |
+| Destaca-se em | Avaliação de muitas máquinas Windows de uma só vez |
 | Interface | Terminal |
 | Licença | Livre (BSD-2-Clause) |
 | Sistemas | Linux, Windows e macOS |
@@ -304,7 +304,7 @@ nxc smb 192.168.56.0/24 -u aluno -p 'SenhaDeTeste' --continue-on-success
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Trabalhar diretamente com protocolos de rede; escopo: biblioteca em Python e *scripts* para SMB, MSRPC, LDAP, Kerberos e MSSQL |
+| Destaca-se em | Estudo de protocolos Windows e criação de ferramentas próprias em Python |
 | Interface | Terminal |
 | Licença | Livre (Apache-1.1 modificada) |
 | Sistemas | Linux (outros: não confirmado) |

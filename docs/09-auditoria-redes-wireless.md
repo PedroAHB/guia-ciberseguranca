@@ -11,9 +11,9 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 
 | Ferramenta | Para que serve | Destaca-se em | Interface | Licença | No Kali |
 | --- | --- | --- | --- | --- | --- |
-| [Aircrack-ng](#91-aircrack-ng) | Monitorar redes Wi-Fi e avaliar a segurança de WEP, WPA e WPA2. | Auditar a robustez de redes WEP/WPA/WPA2; escopo: camadas 1–2, Wi-Fi 802.11 | Terminal | Livre (GPL-2.0) | Já vem instalada |
-| [Wifite](#92-wifite) | Automatizar a avaliação de redes Wi-Fi com outras ferramentas. | Automatizar auditorias de redes sem fio; escopo: orquestração de ferramentas *wireless* | Terminal | Livre (GPL-2.0) | Já vem instalada |
-| [Kismet](#93-kismet) | Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio. | Inventário e detecção de redes e dispositivos sem fio; escopo: *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) | Web | Livre (GPL-2.0) | Já vem instalada |
+| [Aircrack-ng](#91-aircrack-ng) | Monitorar redes Wi-Fi e avaliar a segurança de WEP, WPA e WPA2. | Controle de cada etapa, com um programa para cada parte | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Wifite](#92-wifite) | Automatizar a avaliação de redes Wi-Fi com outras ferramentas. | Avaliação automática, com pouca coisa para configurar | Terminal | Livre (GPL-2.0) | Já vem instalada |
+| [Kismet](#93-kismet) | Detectar e monitorar, de forma passiva, redes Wi-Fi, Bluetooth e outros dispositivos sem fio. | Monitoramento passivo de vários tipos de rede, como Wi-Fi, Bluetooth e Zigbee | Web | Livre (GPL-2.0) | Já vem instalada |
 
 <!-- /gerado -->
 
@@ -25,7 +25,7 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Auditar a robustez de redes WEP/WPA/WPA2; escopo: camadas 1–2, Wi-Fi 802.11 |
+| Destaca-se em | Controle de cada etapa, com um programa para cada parte |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux, Windows e macOS |
@@ -96,7 +96,7 @@ sudo airodump-ng wlan0mon
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Automatizar auditorias de redes sem fio; escopo: orquestração de ferramentas *wireless* |
+| Destaca-se em | Avaliação automática, com pouca coisa para configurar |
 | Interface | Terminal |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux e Android (NetHunter) |
@@ -162,7 +162,7 @@ sudo wifite -b AA:BB:CC:DD:EE:FF
 
 | Ficha rápida | |
 | --- | --- |
-| Destaca-se em | Inventário e detecção de redes e dispositivos sem fio; escopo: *Sniffer* passivo multiprotocolo (Wi-Fi, Bluetooth, Zigbee, SDR) |
+| Destaca-se em | Monitoramento passivo de vários tipos de rede, como Wi-Fi, Bluetooth e Zigbee |
 | Interface | Web |
 | Licença | Livre (GPL-2.0) |
 | Sistemas | Linux e macOS |
