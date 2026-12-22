@@ -31,6 +31,12 @@ jobs:
         with:
           python-version: "3.x"
 
+      # O build check só roda em PRs; aqui a conferência cobre os pushes diretos na main.
+      - name: Conferir as fichas e as páginas geradas
+        run: |
+          python scripts/check_fichas.py
+          python scripts/gera_paginas.py --check
+
       - name: Instalar bibliotecas de sistema (cairo para os cards sociais)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcairo2
 
