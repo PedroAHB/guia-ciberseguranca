@@ -37,9 +37,9 @@ Reúne ferramentas que mostram como permissões, configurações e credenciais p
 
 ??? info "Como funciona"
 
-    O PEASS-ng (*Privilege Escalation Awesome Scripts Suite*) reúne duas ferramentas de enumeração — LinPEAS (*shell script*, para sistemas Unix-like) e WinPEAS (C#/.NET, com versões em PowerShell e em lote, para Windows) — que procuram, no sistema em que são executadas, configurações que permitem escalonar privilégios.
+    O PEASS-ng reúne o LinPEAS, para Linux e outros sistemas Unix, e o WinPEAS, para Windows. Eles rodam na própria máquina e fazem centenas de verificações, como permissões de arquivos, tarefas agendadas e senhas deixadas em arquivos de configuração.
 
-    Em baixo nível, os *scripts* não exploram vulnerabilidades diretamente; em vez disso, executam centenas de verificações determinísticas e heurísticas (leitura de permissões de arquivos SUID/SGID, análise de tarefas *cron*/*Scheduled Tasks*, enumeração de capacidades do *kernel*, busca por credenciais em arquivos de configuração e histórico de *shell*, verificação de *binários* com permissões de execução elevadas) e correlacionam os achados com bancos de dados conhecidos de técnicas de escalonamento (como o GTFOBins), destacando os resultados por cores (vermelho sobre amarelo para os achados mais prováveis e vermelho para configurações suspeitas).
+    Os *scripts* só apontam os problemas, sem explorá-los. As cores indicam a prioridade: vermelho sobre amarelo para os achados mais prováveis e vermelho para configurações suspeitas.
 
 **Principais Funcionalidades:**
 

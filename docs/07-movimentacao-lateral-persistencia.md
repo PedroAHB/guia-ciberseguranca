@@ -124,9 +124,9 @@ chisel client 203.0.113.50:8000 R:socks
 
 ??? info "Como funciona"
 
-    O Proxychains é um utilitário que força o redirecionamento (*hijacking*) das chamadas de rede de programas ligados dinamicamente para uma cadeia de *proxies* configurados (SOCKS4, SOCKS5 ou HTTP), sem exigir que a aplicação alvo possua suporte nativo a *proxy*. Em baixo nível, a ferramenta opera através da técnica de *interceptação dinâmica de biblioteca* (*LD_PRELOAD* em sistemas Linux), injetando sua própria biblioteca compartilhada (libproxychains) antes da execução do programa.
+    O Proxychains-ng carrega uma biblioteca própria junto com o programa (`LD_PRELOAD`). Ela desvia as conexões TCP para os *proxies* definidos no arquivo de configuração, do tipo SOCKS4, SOCKS5 ou HTTP.
 
-    Essa biblioteca sobrescreve (*hook*) as chamadas de sistema padrão de rede (como connect()), redirecionando de forma transparente todo o tráfego TCP originalmente destinado a um socket direto através da cadeia de *proxies* definida no arquivo de configuração, o que permite usar outras ferramentas por túneis já estabelecidos (ex: via Chisel ou SSH). UDP e ICMP não são redirecionados, e programas ligados estaticamente podem não funcionar.
+    UDP e ICMP não passam pelo *proxy*, e programas ligados estaticamente podem não funcionar.
 
 **Principais Funcionalidades:**
 

@@ -41,9 +41,9 @@ Reúne ferramentas que descobrem dispositivos, portas e serviços em uma rede. A
 
 ??? info "Como funciona"
 
-    Nmap é um utilitário de código aberto para exploração de rede e auditoria de segurança. Em baixo nível, opera manipulando *sockets* brutos (*Raw Sockets*) para forjar pacotes customizados nas camadas 3 (Rede) e 4 (Transporte) do modelo OSI.
+    O Nmap envia pacotes montados por ele mesmo e observa as respostas. Pelo tipo de resposta, deduz o estado de cada porta; por detalhes da comunicação TCP/IP, estima o sistema operacional.
 
-    Através da análise determinística e probabilística dos pacotes de resposta (como *flags* TCP SYN/ACK/RST, mensagens ICMP e peculiaridades do *Initial Sequence Number* - ISN), a ferramenta infere o estado das portas e a identidade do *stack* TCP/IP do alvo. Além do mapeamento, o Nmap integra um motor de execução (NSE - *Nmap Scripting Engine*) baseado na linguagem Lua, expandindo sua capacidade para auditoria automatizada e detecção de vulnerabilidades (*CVEs*).
+    O motor de *scripts* (NSE), em linguagem Lua, acrescenta verificações prontas, inclusive de vulnerabilidades conhecidas.
 
 **Principais Funcionalidades:**
 
@@ -107,9 +107,9 @@ sudo nmap -sS -p- -sV 192.168.56.0/24 -oA inventario_lab
 
 ??? info "Como funciona"
 
-    O Masscan é um *scanner* de portas TCP/UDP assíncrono arquitetado para varreduras de escopo global (ex: mapeamento de todo o espaço de endereçamento IPv4). Diferente do Nmap, que interage com a pilha TCP/IP do *kernel* do sistema operacional e aloca recursos para gerenciar o estado de cada conexão, o Masscan implementa sua própria micro-pilha TCP/IP em espaço de usuário (*user-space*).
+    O Masscan usa uma implementação própria de TCP/IP, em vez da que vem no sistema operacional. O envio de pacotes e a leitura das respostas correm separados, sem esperar por cada conexão.
 
-    Operando de forma estritamente assíncrona via *raw sockets* (e suportando *drivers* de captura otimizados como o PF_RING), ele separa as *threads* de transmissão e recepção. Isso permite o envio ininterrupto de pacotes SYN e o processamento reativo de respostas SYN/ACK de forma independente, atingindo taxas teóricas de até 10 milhões de pacotes por segundo.
+    Por isso ele chega, em teoria, a 10 milhões de pacotes por segundo. Em troca, informa bem menos que o Nmap sobre cada serviço.
 
 **Principais Funcionalidades:**
 
@@ -167,9 +167,9 @@ sudo masscan -p22,3389 192.168.56.0/24 --rate=1000 -oG portas_lab.grep
 
 ??? info "Como funciona"
 
-    Operando exclusivamente na Camada 2 (Enlace de Dados) do modelo OSI, o Netdiscover é uma ferramenta projetada para a identificação de *hosts* vivos em redes locais (LANs) utilizando o protocolo ARP (*Address Resolution Protocol*). Diferente de varredores tradicionais que operam nas camadas 3 e 4 via ICMP ou TCP/UDP, o Netdiscover não depende de roteamento.
+    O Netdiscover usa o ARP, o protocolo que liga endereços IP a placas de rede dentro da rede local. Ele pode perguntar quem está na rede (modo ativo) ou só escutar as mensagens que já circulam (modo passivo).
 
-    Ele identifica ativos injetando requisições ARP no domínio de *broadcast* (modo ativo) ou interceptando tráfego ARP preexistente (modo passivo). Como o tráfego ARP é fundamental para a comunicação em rede local e raramente filtrado por *firewalls* de *host* (como o Windows Defender Firewall), o Netdiscover encontra também dispositivos que não respondem a ICMP ou TCP.
+    Como o ARP raramente é bloqueado por *firewalls*, aparecem também dispositivos que não respondem ao *ping*. O alcance é só a rede local, porque o ARP não passa por roteadores.
 
 **Principais Funcionalidades:**
 
@@ -227,11 +227,9 @@ sudo netdiscover -p -i eth0
 
 ??? info "Como funciona"
 
-    O Legion é uma plataforma em Python que aciona outras ferramentas de varredura (como Nmap, Nuclei, ffuf, WhatWeb, enum4linux-ng, SMBMap e WPScan) e reúne os resultados em um projeto. Desde a versão 0.8, a interface principal é um painel no navegador; até a 0.7, que é a do Kali, há também a interface gráfica em Qt.
+    O Legion, escrito em Python, aciona ferramentas como Nmap, Nuclei, ffuf e WPScan e guarda os resultados do projeto em um banco SQLite. Ao encontrar um serviço, como HTTP na porta 80, ele sugere e executa as verificações próprias daquele serviço.
 
-    Sua arquitetura baseia-se em execução sensível ao contexto (*context-aware automation*): ao identificar um serviço específico em uma porta (ex: HTTP na porta 80), o *framework* dinamicamente sugere e automatiza a execução de *scripts* e varreduras direcionadas exclusivamente àquele protocolo.
-
-    Em baixo nível, ele abstrai a sintaxe complexa de múltiplos utilitários de linha de comando, estruturando os retornos padrão (*stdout/stderr*) em um banco de dados relacional local (SQLite) para centralização de evidências e gerenciamento de estado do projeto.
+    Desde a versão 0.8, a interface principal é um painel no navegador; até a 0.7, que é a do Kali, há também a interface gráfica em Qt.
 
 **Principais Funcionalidades:**
 

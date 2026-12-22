@@ -38,9 +38,9 @@ Reúne ferramentas que buscam e organizam informações públicas (OSINT) sobre 
 
 ??? info "Como funciona"
 
-    O theHarvester é um *script* desenvolvido em Python projetado para a automação da coleta de dados de inteligência em fontes abertas. Operando em nível de aplicação (Camada 7 do modelo OSI), ele realiza requisições iterativas a motores de busca públicos, servidores de chaves PGP e APIs de terceiros (como Shodan, Hunter.io, e DNSdumpster) para compilar metadados associados a um domínio alvo.
+    O theHarvester, escrito em Python, consulta buscadores, servidores de chaves PGP e serviços como Shodan, Hunter.io e DNSdumpster, e reúne o que cada um sabe sobre o domínio.
 
-    A arquitetura da ferramenta minimiza o tráfego de rede direto contra a infraestrutura do alvo, caracterizando-se primariamente como uma técnica de reconhecimento passivo, mitigando a probabilidade de detecção por sistemas de prevenção de intrusão (IPS).
+    Como as perguntas vão para essas fontes, e não para o domínio pesquisado, a coleta é quase toda passiva.
 
 **Principais Funcionalidades:**
 
@@ -100,9 +100,9 @@ theHarvester -d site.example -b all -l 500 -f resultado_inicial
 
 ??? info "Como funciona"
 
-    O recon-ng é um framework de reconhecimento web completo, desenvolvido em Python, que adota uma arquitetura modular análoga ao Metasploit. Diferente de scripts isolados, ele utiliza uma base de dados SQLite estruturada para armazenar hosts, contatos, localizações e vulnerabilidades, permitindo a correlação de dados entre diferentes módulos.
+    O Recon-ng, escrito em Python, funciona por módulos, como o Metasploit. Cada módulo faz uma consulta e grava o que encontrou em um banco SQLite, onde os outros módulos podem usar o resultado.
 
-    O sistema opera através de uma interface de linha de comando (CLI) que gerencia workspaces, garantindo a segregação de dados entre diferentes projetos de auditoria. Sua extensibilidade via APIs de terceiros permite a automação de consultas complexas e o processamento de grandes volumes de dados de inteligência sem interação direta com o alvo.
+    Cada projeto fica em um *workspace* separado, para não misturar dados. Parte dos módulos depende de APIs de terceiros.
 
 **Principais Funcionalidades:**
 
@@ -179,9 +179,9 @@ show hosts
 
 ??? info "Como funciona"
 
-    O OWASP Amass é uma ferramenta desenvolvida em linguagem Go, arquitetada para o mapeamento profundo da superfície de ataque e descoberta de ativos em redes externas. Diferente de *scripts* de enumeração simples, o Amass estrutura os dados coletados utilizando um banco de dados de grafos, o que permite a análise relacional entre domínios, endereços IP e provedores de hospedagem.
+    O Amass, escrito em Go, combina muitas técnicas: consultas a dezenas de APIs, buscadores, certificados publicados (*Certificate Transparency*), resolução de DNS e variações de nomes já conhecidos.
 
-    Em baixo nível, a ferramenta implementa técnicas heurísticas, incluindo consultas a dezenas de APIs de *Threat Intelligence*, *scraping* de mecanismos de busca, análise de *Certificate Transparency* (CT Logs), resolução recursiva de DNS, detecção de *wildcards* e permutações de nomes para inferir a existência de infraestruturas não documentadas.
+    Os resultados vão para um banco em grafo, que liga domínios, endereços IP e provedores de hospedagem. Isso permite ver como os ativos se relacionam.
 
 **Principais Funcionalidades:**
 
@@ -276,11 +276,9 @@ amass subs -names -d site.example
 
 ??? info "Como funciona"
 
-    O Maltego é uma plataforma de mineração de dados e análise de vínculos (*link analysis*), desenvolvida em Java, com arquitetura primariamente orientada a uma interface gráfica de grafos relacionais. Sua operação ocorre por meio de entidades (nós) que são submetidas a "transformações" (*transforms*).
+    No Maltego, cada pessoa, domínio ou endereço é uma entidade do grafo. Ao aplicar uma *transform* a uma entidade, o programa consulta uma fonte, como WHOIS ou Shodan, e acrescenta ao grafo o que encontrou.
 
-    Em baixo nível, um *transform* é um código (frequentemente em Python) executado localmente ou em servidores de terceiros (TAS - *Transform Application Server*), encarregado de realizar consultas estruturadas via APIs a bases de dados públicas e privadas (ex: registros WHOIS, Shodan, redes sociais e inteligência de ameaças).
-
-    O retorno aparece em um grafo direcionado, no qual o analista relaciona artefatos de infraestrutura de TI e identifica interdependências.
+    As *transforms* são pequenos programas, muitas vezes em Python, que rodam no próprio computador ou em servidores de terceiros.
 
 **Principais Funcionalidades:**
 
@@ -343,9 +341,9 @@ maltego
 
 ??? info "Como funciona"
 
-    O SpiderFoot é uma ferramenta de automação de inteligência de fontes abertas (OSINT) desenvolvida em Python, projetada para integrar e correlacionar dados de mais de 200 fontes distintas. Sua arquitetura é orientada a eventos e baseada em módulos: cada dado coletado (ex: um endereço IP) é tratado como um evento que pode disparar automaticamente outros módulos (ex: geolocalização ou verificação de *reputation*).
+    O SpiderFoot, escrito em Python, consulta mais de 200 fontes por meio de módulos. Cada dado encontrado pode acionar outros módulos: um endereço IP, por exemplo, leva à consulta de sua localização e reputação.
 
-    Em baixo nível, a ferramenta gerencia requisições assíncronas para APIs de terceiros e realiza *web scraping* para compilar um grafo de informações sobre domínios, sub-redes, e-mails e nomes de usuário, minimizando o esforço manual de correlação de dados brutos.
+    Assim, a pesquisa avança sozinha a partir do dado inicial, e os resultados ficam ligados entre si.
 
 **Principais Funcionalidades:**
 

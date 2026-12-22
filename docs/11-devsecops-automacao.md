@@ -55,9 +55,9 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 
 ??? info "Como funciona"
 
-    O Trivy, desenvolvido em Go pela Aqua Security, é um *scanner* de segurança que analisa, com a mesma ferramenta, imagens de contêiner, sistemas de arquivos, repositórios Git, *clusters* Kubernetes e definições IaC.
+    O Trivy, da Aqua Security, é escrito em Go. Em uma imagem de contêiner, ele abre cada camada e lista os pacotes do sistema e as dependências da aplicação, como as de `package.json`, `requirements.txt` e `go.mod`.
 
-    Em baixo nível, ao analisar uma imagem de contêiner, o Trivy realiza a extração e a inspeção das camadas (*layers*) do sistema de arquivos, identificando o gerenciador de pacotes do sistema operacional base (apt, apk, yum) e as dependências de linguagens de aplicação (package.json, requirements.txt, go.mod), correlacionando cada versão identificada contra múltiplos bancos de dados de vulnerabilidades (NVD, GitHub Security Advisories, distribuições Linux) baixados e atualizados automaticamente e mantidos em cache local.
+    Depois, compara cada versão com bases de vulnerabilidades, como NVD e GitHub Security Advisories, que ele baixa e atualiza sozinho. Também analisa repositórios Git, *clusters* Kubernetes e infraestrutura como código.
 
 **Principais Funcionalidades:**
 
@@ -136,9 +136,9 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 ??? info "Como funciona"
 
-    O Checkov, desenvolvido em Python pela Bridgecrew (Palo Alto Networks), é uma ferramenta de análise estática voltada a Infraestrutura como Código (IaC), que também procura segredos e analisa dependências. Em baixo nível, a ferramenta realiza o *parsing* sintático completo de arquivos de definição de infraestrutura (Terraform, CloudFormation, Kubernetes YAML, ARM Templates, Dockerfile), convertendo-os em uma representação de grafo abstrato de recursos e suas propriedades.
+    O Checkov, da Palo Alto Networks, é escrito em Python. Ele lê arquivos de Terraform, CloudFormation, Kubernetes, ARM e Dockerfile e monta um mapa dos recursos e de suas propriedades.
 
-    Sobre essa representação estruturada, a ferramenta aplica mais de mil políticas de segurança predefinidas (*policy-as-code*), verificando programaticamente violações de práticas recomendadas — como *buckets* de armazenamento configurados com acesso público, grupos de segurança de rede permitindo tráfego irrestrito (0.0.0.0/0) ou bancos de dados provisionados sem criptografia em repouso — antes que a infraestrutura seja de fato provisionada no ambiente de nuvem.
+    Sobre esse mapa, aplica mais de mil políticas prontas, que apontam, por exemplo, armazenamento público, rede aberta a qualquer origem ou banco sem criptografia. Assim, o erro aparece antes de a infraestrutura existir. Ele também procura segredos e analisa dependências.
 
 **Principais Funcionalidades:**
 
@@ -217,11 +217,9 @@ checkov -d ./infraestrutura_terraform --compact
 
 ??? info "Como funciona"
 
-    O Semgrep, desenvolvido em OCaml/Python pela Semgrep Inc. (anteriormente r2c), é uma ferramenta de análise estática de código-fonte (SAST) *multi-linguagem*, arquitetada para detectar padrões de vulnerabilidade e má prática de programação sem a necessidade de compilar o código analisado.
+    O Semgrep faz análise estática de código (SAST) em várias linguagens, sem precisar compilar. Ele transforma o código em uma árvore que representa sua estrutura e procura nela os padrões descritos nas regras.
 
-    Em baixo nível, a ferramenta realiza o *parsing* do código-fonte em uma Árvore de Sintaxe Abstrata (AST) genérica e independente de linguagem, sobre a qual aplica regras de correspondência de padrões (*pattern matching*) escritas em uma sintaxe declarativa YAML que se assemelha intencionalmente ao próprio código-fonte alvo, mas com suporte a metavariáveis (ex: $VAR) que capturam expressões arbitrárias.
-
-    Isso permite escrever regras próprias (ex: identificar chamadas a funções de execução de comando concatenadas com entrada de usuário não sanitizada). Na edição Community, a análise se limita a uma função ou a um arquivo por vez.
+    As regras são escritas em YAML e se parecem com o próprio código, com variáveis como `$VAR` para as partes que mudam. Na edição Community, a análise se limita a uma função ou a um arquivo por vez.
 
 **Principais Funcionalidades:**
 

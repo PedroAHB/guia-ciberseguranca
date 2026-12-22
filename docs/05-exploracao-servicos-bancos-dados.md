@@ -116,9 +116,9 @@ show options
 
 ??? info "Como funciona"
 
-    O SearchSploit é a ferramenta de linha de comando oficial para consulta *offline* ao *Exploit Database* (Exploit-DB), escrita em Bash e mantida pela Offensive Security. Em baixo nível, ela opera sobre uma cópia local espelhada (via Git) de todo o repositório de *exploits*, *shellcodes* e artigos técnicos do Exploit-DB, eliminando a dependência de conectividade com a internet durante engajamentos em redes segmentadas ou *air-gapped*.
+    O SearchSploit, escrito em Bash e mantido pela Offensive Security, consulta uma cópia local do Exploit-DB. A busca usa um índice em CSV, por título, plataforma, tipo ou CVE.
 
-    As consultas são processadas através de um índice de metadados estruturado em CSV (files_exploits.csv), permitindo buscas rápidas por título, plataforma, tipo de vulnerabilidade ou identificador CVE, retornando o caminho exato do código-fonte do *exploit* correspondente no sistema de arquivos local para inspeção ou execução imediata.
+    O resultado mostra onde está cada arquivo, para leitura. Como tudo fica no computador, a consulta funciona sem internet.
 
 **Principais Funcionalidades:**
 
@@ -181,11 +181,9 @@ searchsploit proftpd 1.3.5
 
 ??? info "Como funciona"
 
-    O Hydra (THC-Hydra) é uma ferramenta de ataque de força bruta e dicionário *online*, escrita em C, projetada para testar credenciais de autenticação em dezenas de protocolos e serviços de rede.
+    O Hydra, escrito em C, tem um módulo para cada protocolo. O módulo envia as combinações de usuário e senha da lista e lê a resposta do serviço para saber se foram aceitas.
 
-    Em baixo nível, sua arquitetura é fundamentada em *módulos de protocolo* independentes e em processos paralelos (criados com fork), que estabelecem múltiplas conexões TCP/UDP simultâneas com o serviço, enviam combinações de usuário/senha e analisam o código de retorno ou a mensagem de resposta do *daemon* (ex: "530 Login incorrect" via FTP, ou o código de status HTTP de um formulário web) para inferir o sucesso ou falha da tentativa.
-
-    Diferente de ataques *offline* contra hashes, o Hydra interage diretamente com o serviço em produção, tornando-o suscetível a mecanismos de defesa como *rate limiting*, *account lockout* e detecção por IDS/IPS.
+    Os testes acontecem no serviço em funcionamento. Por isso, podem bloquear contas, esbarrar em limites de tentativas e gerar alertas.
 
 **Principais Funcionalidades:**
 

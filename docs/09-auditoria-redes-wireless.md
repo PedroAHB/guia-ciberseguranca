@@ -35,9 +35,9 @@ Reúne ferramentas que observam e avaliam redes Wi-Fi e outros dispositivos sem 
 
 ??? info "Como funciona"
 
-    O Aircrack-ng é um conjunto de utilitários, a maior parte em C, para a auditoria de segurança de redes Wi-Fi (802.11), cuja operação fundamental depende da capacidade da placa de rede sem fio de operar em *modo monitor* — um estado de baixo nível no qual a interface captura todos os quadros (*frames*) 802.11 no ar dentro do seu alcance de rádio, incluindo aqueles não destinados ao próprio dispositivo, ao contrário do *modo managed* convencional.
+    O Aircrack-ng tem um programa para cada etapa: `airmon-ng` prepara a placa, `airodump-ng` captura o tráfego, `aireplay-ng` envia pacotes e `aircrack-ng` avalia a chave. A placa precisa aceitar o modo monitor, que recebe todo o tráfego Wi-Fi ao alcance.
 
-    Composta por ferramentas especializadas e encadeadas (airmon-ng para gerência de interfaces, airodump-ng para captura e despejo de pacotes, aireplay-ng para injeção de pacotes forjados, e aircrack-ng propriamente, o motor de quebra criptográfica), a suíte implementa ataques estatísticos contra a cifra RC4 do WEP e a captura determinística do *4-way handshake* do WPA/WPA2, cuja quebra subsequente depende da derivação criptográfica PBKDF2 contra uma *wordlist*.
+    No WEP, a fraqueza está na própria cifra. No WPA e no WPA2, a avaliação compara a troca de mensagens da conexão (*handshake*) com uma lista de palavras; por isso, o resultado depende da força da senha.
 
 **Principais Funcionalidades:**
 
@@ -106,9 +106,9 @@ sudo airodump-ng wlan0mon
 
 ??? info "Como funciona"
 
-    O Wifite é uma ferramenta de automação escrita em Python, que aciona outras ferramentas de redes sem fio (Aircrack-ng, Reaver, Hashcat, entre outras) a partir de uma única linha de comando.
+    O Wifite, escrito em Python, aciona outras ferramentas, como Aircrack-ng, Reaver e Hashcat. Ele ativa o modo monitor, lista as redes por força de sinal, escolhe os testes que servem para cada uma e envia o material capturado ao programa que avalia a senha.
 
-    Em baixo nível, a ferramenta automatiza o que seria manual no Aircrack-ng: ativação do modo monitor, listagem das redes próximas por força de sinal, escolha dos testes aplicáveis a cada rede (como WPS, captura de *handshake* WPA ou WPA3 e WEP), desautenticação e envio do material capturado ao programa que avalia a senha.
+    Os testes abrangem WEP, WPS, WPA e WPA3. Parte deles desconecta aparelhos da rede.
 
 **Principais Funcionalidades:**
 
@@ -172,9 +172,9 @@ sudo wifite -b AA:BB:CC:DD:EE:FF
 
 ??? info "Como funciona"
 
-    O Kismet é um *framework* de detecção, coleta e análise de redes sem fio, desenvolvido em C++, que opera como um *sniffer* passivo multiplataforma e multiprotocolo (802.11 Wi-Fi, Bluetooth Classic/BLE, Zigbee e sensores captados por Rádio Definido por Software - SDR).
+    O Kismet, escrito em C++, só escuta, sem se conectar às redes. Um único processo recebe dados de várias fontes, como placas Wi-Fi, adaptadores Bluetooth e receptores de rádio (SDR).
 
-    Diferente do Aircrack-ng, voltado à avaliação de chaves, o Kismet faz monitoramento contínuo e passivo: um único processo (`kismet`) gerencia várias fontes de captura (placas Wi-Fi, adaptadores Bluetooth, receptores SDR), grava os dados em um arquivo kismetdb (SQLite) e serve a interface web, que exibe os dados em tempo real e os alertas, como *rogue access points*, ataques de desautenticação em andamento e dispositivos realizando *fingerprinting* via *probe requests*.
+    Os dados ficam em um arquivo SQLite e aparecem em tempo real na interface web, com alertas como pontos de acesso falsos e tentativas de desconectar aparelhos.
 
 **Principais Funcionalidades:**
 

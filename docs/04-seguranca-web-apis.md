@@ -41,11 +41,9 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 
 ??? info "Como funciona"
 
-    Desenvolvido pela PortSwigger em Java, o Burp Suite é uma plataforma integrada para testes de segurança em aplicações web, arquitetada em torno de um *proxy* de interceptação *man-in-the-middle* (MITM) que se posiciona entre o navegador do analista e o servidor alvo.
+    O Burp Suite, da PortSwigger, é escrito em Java e fica entre o navegador e o servidor. Para mostrar o conteúdo de conexões HTTPS, ele usa um certificado próprio, que o navegador de testes precisa aceitar.
 
-    Em baixo nível, ele termina a sessão TLS do cliente e estabelece uma nova conexão criptografada com o destino, utilizando um certificado raiz próprio (CA *self-signed*) instalado no navegador para descriptografar e permitir a manipulação em tempo real de requisições e respostas HTTP/HTTPS antes da retransmissão.
-
-    Sobre essa camada de interceptação, a suíte agrega múltiplos módulos especializados (Repeater, Intruder, Scanner, Sequencer, Decoder), permitindo desde a manipulação manual granular de parâmetros até a automação de ataques de força bruta e a varredura ativa/passiva de vulnerabilidades lógicas.
+    Cada módulo cuida de uma tarefa sobre o tráfego capturado: o Repeater reenvia requisições alteradas, o Intruder automatiza variações e o Scanner, só na versão paga, procura falhas.
 
 **Principais Funcionalidades:**
 
@@ -120,9 +118,11 @@ burpsuite
 
 ??? info "Como funciona"
 
-    O ZAP (antigo OWASP ZAP) é um *proxy* de interceptação e *scanner* de vulnerabilidades de código aberto, desenvolvido em Java. Nasceu como projeto da OWASP, deixou a fundação em 2023 e, desde 2024, é mantido pela equipe do ZAP com patrocínio da Checkmarx. É uma alternativa livre ao Burp Suite, com foco em automação.
+    O ZAP, escrito em Java, também fica entre o navegador e o servidor, com certificado próprio. Ele percorre a aplicação sozinho e procura falhas. Em páginas que dependem de JavaScript, o *Ajax Spider* controla um navegador, por padrão o Firefox.
 
-    Em baixo nível, sua operação central também se baseia em um *proxy* MITM com certificado raiz próprio, porém sua arquitetura é fundamentalmente orientada à automação: o ZAP expõe uma API REST completa e um motor de *scripting* (Zest, Python, JavaScript) que permite orquestrar rastreamentos (*spidering*), varreduras ativas e passivas inteiramente via linha de comando ou *pipelines* de CI/CD, sem dependência estrita da interface gráfica. O *Ajax Spider* complementa o rastreamento tradicional ao controlar um navegador externo por meio do Selenium (por padrão, o Firefox sem interface), o que alcança aplicações que dependem de JavaScript (*Single Page Applications*).
+    Tudo pode ser comandado por API, *scripts* ou linha de comando, sem abrir a interface gráfica, o que facilita o uso em CI/CD.
+
+    Nasceu na OWASP, deixou a fundação em 2023 e, desde 2024, é mantido por sua equipe com patrocínio da Checkmarx.
 
 **Principais Funcionalidades:**
 
@@ -184,9 +184,9 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 ??? info "Como funciona"
 
-    O SQLmap é uma ferramenta de exploração automatizada de injeção SQL (SQLi), desenvolvida em Python, projetada para detectar e explorar falhas de sanitização de entrada em camadas de persistência de dados. Em baixo nível, o motor opera através de um extenso conjunto de técnicas de inferência: *Boolean-based blind*, *Error-based*, *UNION query-based*, *Stacked queries* e *Time-based blind*, testando sistematicamente a resposta da aplicação a payloads booleanos e temporizados quando não há retorno direto de dados na tela.
+    O SQLmap, escrito em Python, altera os parâmetros de uma requisição e compara as respostas. Quando a página não mostra erro nem dados, ele usa diferenças de conteúdo ou de tempo de resposta para saber se a falha existe.
 
-    Uma vez confirmado o vetor de injeção, a ferramenta é capaz de impressão digital do SGBD (*fingerprinting* via banners e comportamento de funções nativas), enumeração de metadados (bancos, tabelas, colunas) através de consultas SQL cegas reconstruídas byte a byte, e, dependendo dos privilégios do usuário do banco, escalonamento para execução de comandos no sistema operacional subjacente via funcionalidades nativas do SGBD (ex: xp_cmdshell no MSSQL).
+    Confirmada a falha, ele identifica o banco de dados e lista o que ficaria exposto, como tabelas e colunas. O impacto depende das permissões do usuário que a aplicação usa no banco.
 
 **Principais Funcionalidades:**
 
@@ -249,9 +249,9 @@ sqlmap -u "http://192.168.56.40/noticia.php?id=15" --batch --dbs
 
 ??? info "Como funciona"
 
-    O ffuf é uma ferramenta de *fuzzing* web escrita em linguagem Go, projetada para a descoberta de conteúdo e a manipulação sistemática de qualquer ponto de uma requisição HTTP através da substituição de uma palavra-chave (FUZZ) por entradas provenientes de uma *wordlist*.
+    O ffuf, escrito em Go, troca a palavra `FUZZ` por cada item de uma lista e envia muitas requisições ao mesmo tempo. A palavra pode ficar no endereço, em um parâmetro, em um cabeçalho ou em um *cookie*.
 
-    Em baixo nível, sua arquitetura aproveita a concorrência nativa do Go (*goroutines*) para enviar requisições HTTP simultâneas, avaliando as respostas com base em filtros granulares de código de status, tamanho de resposta, contagem de palavras/linhas ou tempo de resposta, permitindo isolar resultados relevantes mesmo em aplicações que retornam página 200 genérica para recursos inexistentes (*soft 404s*). Sua flexibilidade de posicionamento do marcador FUZZ permite aplicá-lo não apenas a diretórios de URL, mas também a parâmetros, *headers*, valores de *cookies* e sub-domínios (*virtual host fuzzing*).
+    Filtros por código, tamanho, quantidade de palavras ou tempo de resposta separam o que interessa, mesmo em sites que respondem 200 para páginas que não existem.
 
 **Principais Funcionalidades:**
 

@@ -37,9 +37,9 @@ Reúne ferramentas que procuram vulnerabilidades conhecidas e configurações in
 
 ??? info "Como funciona"
 
-    Desenvolvido em linguagem Go pela ProjectDiscovery, o Nuclei é um motor de varredura de vulnerabilidades arquitetado sobre um modelo de execução declarativo baseado em *templates* YAML. Diferente de *scanners* tradicionais que operam primariamente via *banner grabbing* ou heurísticas fechadas, o Nuclei executa requisições HTTP, TCP, DNS e SSL exatas e customizadas, analisando as respostas contra padrões de expressões regulares (RegEx) ou *matchers* lógicos definidos pela comunidade.
+    O Nuclei, escrito em Go, lê modelos em YAML, muitos deles criados pela comunidade. Cada modelo diz qual requisição enviar, por HTTP, DNS, TCP ou SSL, e qual resposta indica o problema.
 
-    Como cada modelo define a requisição e a resposta esperada, o resultado se baseia no comportamento observado, e não só na versão anunciada. A execução concorrente e a saída em JSON facilitam o uso em *pipelines* de Integração e Entrega Contínuas (CI/CD).
+    Por isso, o resultado se baseia no comportamento observado, e não só na versão anunciada. A saída em JSON facilita o uso em integração contínua (CI/CD).
 
 **Principais Funcionalidades:**
 
@@ -124,9 +124,9 @@ nuclei -u https://staging.site.example -tags config,cve -severity critical,high,
 
 ??? info "Como funciona"
 
-    O Nessus, desenvolvido pela Tenable, é uma solução proprietária de varredura de vulnerabilidades. Em baixo nível, opera de forma arquiteturalmente análoga ao OpenVAS (que derivou de seu código *open-source* original), utilizando um motor que executa dezenas de milhares de *plugins* compilados, escritos na linguagem NASL (*Nessus Attack Scripting Language*).
+    O Nessus, da Tenable, é um produto comercial. Seu motor executa dezenas de milhares de *plugins*, escritos na linguagem NASL. O OpenVAS nasceu do código aberto original dele.
 
-    Além de inferir CVEs pela rede, a ferramenta pode entrar no sistema com credenciais e auditar seu estado interno. Os modelos de conformidade não estão disponíveis na edição Essentials.
+    Além de testar pela rede, ele pode entrar no sistema com credenciais e conferir a configuração por dentro. Os modelos de conformidade não estão disponíveis na edição Essentials.
 
 **Principais Funcionalidades:**
 
@@ -220,9 +220,9 @@ sudo systemctl start nessusd
 
 ??? info "Como funciona"
 
-    O OpenVAS (*Open Vulnerability Assessment System*) é um *framework* corporativo de código aberto destinado ao gerenciamento centralizado de vulnerabilidades. Em baixo nível, não consiste em um executável isolado, mas sim em uma arquitetura baseada em múltiplos serviços: um processo gerenciador (gvmd), um servidor web para a interface de usuário (gsad) e o motor de varredura subjacente (ospd-openvas).
+    O OpenVAS é formado por vários serviços: um gerencia as varreduras (gvmd), outro oferece a interface web (gsad) e outro executa os testes (ospd-openvas). Os testes, chamados NVTs, são escritos na linguagem NASL.
 
-    O motor processa rotinas de testes denominadas *Network Vulnerability Tests* (NVTs), que são rotinas específicas desenvolvidas na linguagem NASL (*Nessus Attack Scripting Language*). Diferentemente de *scanners* que realizam apenas *banner grabbing* (inferência passiva), o OpenVAS atua de forma determinística por meio de varreduras autenticadas. Ele interage com o sistema de arquivos local do alvo via protocolos de administração (SMB, SSH, WMI) para auditar diretamente chaves de registro, permissões de diretórios e níveis de *patching* do *kernel*.
+    Com credenciais, ele entra no sistema por SSH, SMB ou WMI e confere permissões, registro e atualizações instaladas. Assim, não depende só da versão que o serviço anuncia.
 
 **Principais Funcionalidades:**
 
@@ -282,9 +282,9 @@ sudo gvm-start
 
 ??? info "Como funciona"
 
-    Desenvolvido em linguagem Perl e fundamentado na biblioteca de rede *LibWhisker*, o Nikto é um *scanner* de código aberto projetado estritamente para a auditoria infraestrutural de servidores HTTP/HTTPS (Camada 7 do modelo OSI). Diferente de ferramentas de análise dinâmica de aplicações (DAST), que testam a lógica da aplicação em execução (buscando falhas como SQLi ou XSS), o Nikto foca na configuração do *host*.
+    O Nikto, escrito em Perl, envia milhares de requisições prontas e compara as respostas com um banco de mais de 7.000 testes: arquivos perigosos, diretórios padrão, *scripts* CGI vulneráveis e cabeçalhos de segurança ausentes.
 
-    Em baixo nível, ele envia milhares de requisições sequenciais predefinidas, avaliando as respostas do servidor (códigos HTTP, variação no tamanho da resposta e *banners*) contra um banco interno com mais de 7.000 testes de arquivos potencialmente perigosos (ex: install.php, web.config.bak), diretórios padrão ocultos, *scripts* CGI vulneráveis e ausência de cabeçalhos de segurança essenciais (*Security Headers*). Pelo volume de requisições, é uma ferramenta ruidosa, voltada a falhas de configuração conhecidas.
+    Ele avalia a configuração do servidor, e não a lógica da aplicação; por isso, não procura a fundo falhas como injeção de SQL ou XSS. O volume de requisições chama a atenção no servidor avaliado.
 
 **Principais Funcionalidades:**
 

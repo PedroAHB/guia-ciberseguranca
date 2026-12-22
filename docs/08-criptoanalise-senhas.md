@@ -41,9 +41,9 @@ Reúne ferramentas que avaliam a força de senhas a partir de *hashes* e geram l
 
 ??? info "Como funciona"
 
-    O Hashcat é um programa de recuperação de senhas desenvolvido em C, com *kernels* para CUDA, HIP, Metal e OpenCL, que usa Unidades de Processamento Gráfico (GPUs) e também CPUs. Em baixo nível, a ferramenta compila *kernels* específicos para cada algoritmo de *hash* suportado (mais de 780 modos, identificados numericamente) e distribui as tentativas entre os núcleos da GPU. A velocidade varia muito conforme o algoritmo e a placa.
+    O Hashcat divide as tentativas entre os núcleos da placa de vídeo e também pode usar o processador. Ele aceita mais de 780 tipos de *hash*, cada um identificado por um número, e a velocidade varia muito conforme o tipo e a placa.
 
-    O motor oferece vários modos de ataque, escolhidos com a opção `-a`, como dicionário direto (*Straight*), combinação de duas listas (*Combination*), máscara (*Brute-Force*) e híbridos. Nos ataques com regras (*Rule-Based*), uma sintaxe compacta de transformação (ex: capitalização, substituição de caracteres, adição de sufixos numéricos) é aplicada sobre cada palavra de uma *wordlist*, o que amplia o espaço de busca sem armazenar essas variações.
+    A opção `-a` escolhe como gerar as tentativas: lista de palavras, combinação de duas listas, máscara ou modos híbridos. Regras criam variações de cada palavra, como maiúsculas e números no fim, sem precisar guardá-las em arquivo.
 
 **Principais Funcionalidades:**
 
@@ -105,11 +105,9 @@ hashcat -m 1000 -a 0 hashes_teste.txt senhas_teste.txt
 
 ??? info "Como funciona"
 
-    O John the Ripper (JtR) é um programa de teste de senhas desenvolvido em C. A variante *jumbo*, mantida pela comunidade, acrescenta centenas de tipos de *hash* e de cifras e o uso de GPU por OpenCL.
+    O John the Ripper, escrito em C, reconhece sozinho muitos tipos de *hash*. Programas auxiliares, com nome terminado em `2john`, extraem o *hash* de arquivos protegidos, como documentos do Office, ZIP, RAR e chaves SSH.
 
-    Ele identifica automaticamente o tipo de muitos *hashes*, e os conversores da família *\*2john* extraem hashes de formatos de arquivo proprietários e complexos (ex: documentos protegidos do Office, arquivos ZIP/RAR criptografados, chaves privadas SSH) para o formato de texto simples que o motor de quebra consegue processar.
-
-    O modo "Single Crack" usa os dados da própria conta (nome de usuário, campos GECOS e nome do diretório pessoal) como base para gerar candidatos, antes de recorrer a *wordlists*.
+    O modo *Single Crack* começa pelos dados da própria conta, como nome de usuário e pasta pessoal, antes de recorrer a listas. A edição *jumbo*, mantida pela comunidade, acrescenta centenas de formatos e o uso de GPU.
 
 **Principais Funcionalidades:**
 
@@ -178,9 +176,9 @@ john --wordlist=senhas_teste.txt hashes_teste.txt
 
 ??? info "Como funciona"
 
-    O Crunch é um gerador de *wordlists* customizadas escrito em C, projetado para produzir combinações sistemáticas e exaustivas de caracteres de acordo com parâmetros rígidos definidos pelo operador (comprimento mínimo/máximo, conjunto de caracteres, padrões estruturais fixos). Diferente de *wordlists* estáticas pré-compiladas (como a rockyou.txt), que representam senhas reais previamente vazadas, o Crunch opera de forma puramente combinatória e determinística, iterando metodicamente por todo o espaço amostral definido pelos parâmetros de entrada.
+    O Crunch, escrito em C, gera todas as combinações possíveis com o tamanho e os caracteres informados. É diferente de listas como a rockyou.txt, que reúnem senhas reais já vazadas.
 
-    A opção de padrões (-t) fixa partes conhecidas da senha (ex: o nome da empresa) e varia apenas as posições restantes (ex: dígitos de ano ou caracteres especiais), o que reduz o espaço de busca em relação a uma força bruta genérica.
+    A opção `-t` fixa as partes conhecidas e varia só o resto, o que reduz a lista. Sem ela, o arquivo cresce rápido a cada caractere a mais.
 
 **Principais Funcionalidades:**
 

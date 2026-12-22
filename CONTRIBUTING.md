@@ -57,7 +57,7 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 3. `**Para que serve:**`, uma frase de até 20 palavras, começando por verbo
 4. Tabela `Ficha rápida`, com Destaca-se em, Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Em "Destaca-se em", diga em poucas palavras, sem jargão, por que escolher esta ferramenta e não outra da categoria, sem repetir "Para que serve". Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
 5. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
-6. Bloco recolhível `??? info "Como funciona"`, com a descrição técnica em 2 ou 3 parágrafos
+6. Bloco recolhível `??? info "Como funciona"`, com 2 ou 3 parágrafos curtos, até cerca de 80 palavras: como a ferramenta trabalha e o que isso significa para quem usa
 7. `Principais Funcionalidades`, em tabela `Função` / `Para que é útil`, sem detalhar como executar
 8. `**Escolha quando:**` e `**Prefira outra quando:**`, uma frase cada; a segunda termina com link para outra ferramenta do guia
 9. `**Atenção:**`, opcional, com o principal cuidado em uma frase
