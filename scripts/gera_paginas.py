@@ -26,12 +26,13 @@ def ler_fichas(docs: pathlib.Path) -> list[dict]:
             titulo = secao.partition("\n")[0].strip()
             m = TITULO.match(titulo)
             uso = re.search(r"(?m)^\*\*Para que serve:\*\* (.+)$", secao)
+            quando = re.search(r"(?m)^\*\*Escolha quando:\*\* (.+)$", secao)
             rapida = dict(c for l in secao.splitlines() if len(c := celulas(l)) == 2 and c[0] in FICHA_RAPIDA)
-            if not m or not uso or set(rapida) != set(FICHA_RAPIDA):
+            if not m or not uso or not quando or set(rapida) != set(FICHA_RAPIDA):
                 raise ValueError(f"{arquivo.name}: ficha fora do formato, rode scripts/check_fichas.py: {titulo}")
             fichas.append({
                 "arquivo": arquivo.name, "capitulo": arquivo.name[:2], "categoria": categoria, "id": m.group(5),
-                "nome": m.group(6).partition(" ")[2], "versao": m.group(4), "uso": uso.group(1), "rapida": rapida,
+                "nome": m.group(6).partition(" ")[2], "versao": m.group(4), "uso": uso.group(1), "quando": quando.group(1), "rapida": rapida,
                 "etiquetas": " ".join(e.group(0) for e in ETIQUETA.finditer(secao)), "avulsa": QUADRO in secao, "revisado": revisado, "texto": secao,
             })
     return fichas
@@ -78,6 +79,7 @@ def catalogo(fichas: list[dict]) -> str:
         "capitulo": int(f["capitulo"]),
         "categoria": puro(f["categoria"].partition(" ")[2]),
         "para_que_serve": puro(f["uso"]),
+        "escolha_quando": puro(f["quando"]),
         "destaca_se_em": puro(f["rapida"]["Destaca-se em"]),
         "versao": f["versao"],
         "interface": puro(f["rapida"]["Interface"]),

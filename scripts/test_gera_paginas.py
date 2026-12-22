@@ -90,6 +90,7 @@ class GeraPaginas(unittest.TestCase):
         self.assertEqual((crunch["capitulo"], crunch["vem_no_kali"]), (8, True))
         self.assertEqual(crunch["instalacao_no_kali"], "Já vem instalada (pacote crunch)")
         self.assertEqual(crunch["etiquetas"], ["senhas", "terminal"])
+        self.assertIn(f"**Escolha quando:** {crunch['escolha_quando']}", self.ler(CAP))
         self.editar(CAP, "**Para que serve:** Gerar listas", "**Para que serve:** Criar listas")
         self.assertIn("desatualizado: catalogo.json", self.rodar("--check")[1])
 

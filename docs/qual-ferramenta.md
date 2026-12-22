@@ -4,7 +4,7 @@ description: "Escolha a ferramenta pelo que você precisa fazer: cada linha most
 
 # Qual Ferramenta Usar?
 
-Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a três ferramentas do guia e quando preferir cada uma. Se já sabe o nome, use o [Índice de ferramentas](indice-ferramentas.md).
+Parta do que você precisa fazer. Cada linha vale sozinha e mostra de uma a três ferramentas do guia e quando preferir cada uma. Se já sabe o nome, use o [Índice de ferramentas](indice-ferramentas.md). Ficou em dúvida entre duas ou três? Use [Comparar ferramentas](comparar.md).
 
 \* Não vem por padrão no Kali: veja [Instalação das ferramentas](index.md#instalacao-das-ferramentas).
 

@@ -24,7 +24,7 @@ Cada categoria abre com uma tabela que compara as ferramentas. Em seguida, cada 
 
 ## Categorias
 
-Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferramentas.md), de A a Z. Não sabe o nome? Veja [Qual ferramenta usar?](qual-ferramenta.md), por necessidade.
+Procura uma ferramenta específica? Veja o [Índice de ferramentas](indice-ferramentas.md), de A a Z. Não sabe o nome? Veja [Qual ferramenta usar?](qual-ferramenta.md), por necessidade. Em dúvida entre duas ou três? Use [Comparar ferramentas](comparar.md).
 
 <div class="grid cards" markdown>
 

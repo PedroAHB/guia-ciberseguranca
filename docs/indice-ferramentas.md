@@ -4,7 +4,7 @@ description: "Índice de A a Z das 50 ferramentas do guia, com a categoria e a u
 
 # Índice de Ferramentas
 
-As 50 ferramentas do guia em ordem alfabética, com a categoria e para que cada uma serve. Clique no nome para abrir a ficha. Se não souber o nome, veja [Qual ferramenta usar?](qual-ferramenta.md).
+As 50 ferramentas do guia em ordem alfabética, com a categoria e para que cada uma serve. Clique no nome para abrir a ficha. Se não souber o nome, veja [Qual ferramenta usar?](qual-ferramenta.md). Para ver duas ou três lado a lado, use [Comparar ferramentas](comparar.md).
 
 \* Não vem por padrão no Kali: veja [Instalação das ferramentas](index.md#instalacao-das-ferramentas).
 

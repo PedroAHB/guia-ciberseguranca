@@ -200,3 +200,55 @@
 .md-typeset .avisar-erro {
   font-size: 0.64rem;
 }
+
+/* Comparação de ferramentas, montada por assets/js/comparar.js. */
+.md-typeset .comparar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.6rem 0.8rem;
+}
+
+.md-typeset .comparar label {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 700;
+}
+
+.md-typeset .comparar select {
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.2rem;
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-weight: 400;
+}
+
+.md-typeset :is(.comparar select, .comparador .md-typeset__scrollwrap):focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.md-typeset .comparador .md-typeset__scrollwrap {
+  margin-inline: 0;
+}
+
+.md-typeset .comparador table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
+.md-typeset .comparador :is(td, thead th) {
+  min-width: 7rem;
+}
+
+/* O nome de cada linha continua visível quando a tabela rola para o lado. */
+.md-typeset .comparador :is(tbody th, thead td) {
+  position: sticky;
+  left: 0;
+  min-width: 0;
+  border-top: 0.05rem solid var(--md-typeset-table-color);
+  background-color: var(--md-default-bg-color);
+}
