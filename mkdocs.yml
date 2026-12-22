@@ -90,6 +90,9 @@ copyright: Conteúdo licenciado sob CC BY 4.0 — Pedro Augusto Hackner Bittenco
 extra_css:
   - assets/css/extra.css
 
+extra_javascript:
+  - assets/js/etiquetas.js
+
 nav:
   - Início: index.md
   - Índice de ferramentas: indice-ferramentas.md

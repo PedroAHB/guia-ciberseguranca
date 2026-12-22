@@ -138,7 +138,7 @@
 }
 
 /* Links no meio do texto: sublinhados, porque só a cor não os distingue do texto ao redor. */
-.md-typeset :is(p, li, td) a:not(.md-button, pre a) {
+.md-typeset :is(p, li, td) a:not(.md-button, .tool-tag, pre a) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -147,4 +147,51 @@
 [data-md-color-scheme="slate"] {
   --md-code-hl-number-color: #f08a7e;
   --md-code-hl-constant-color: #a99bee;
+}
+
+/* Filtro do índice, montado por assets/js/etiquetas.js. */
+.md-typeset .filtro fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.md-typeset .filtro legend {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.md-typeset .filtro label {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  min-height: 1.2rem;
+  cursor: pointer;
+}
+
+.md-typeset .filtro label:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.md-typeset .filtro input {
+  accent-color: var(--md-accent-fg-color);
+}
+
+/* O tema remove o contorno de foco dos campos. */
+.md-typeset .filtro input:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.md-typeset .filtro button {
+  margin-left: 0.6rem;
+  padding: 0.2em 0.9em;
+}
+
+.md-typeset .filtro [hidden] {
+  display: none;
 }
