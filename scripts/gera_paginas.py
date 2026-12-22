@@ -27,7 +27,7 @@ def ler_fichas(docs: pathlib.Path) -> list[dict]:
             fichas.append({
                 "arquivo": arquivo.name, "capitulo": arquivo.name[:2], "categoria": categoria, "id": m.group(5),
                 "nome": m.group(6).partition(" ")[2], "versao": m.group(4), "uso": uso.group(1), "rapida": rapida,
-                "etiquetas": " ".join(e.group(0) for e in ETIQUETA.finditer(secao)), "avulsa": QUADRO in secao,
+                "etiquetas": " ".join(e.group(0) for e in ETIQUETA.finditer(secao)), "avulsa": QUADRO in secao, "texto": secao,
             })
     return fichas
 

@@ -1,0 +1,69 @@
+name: Comandos no Kali
+
+# Confere uma vez por semana se os programas e as opções das fichas existem no Kali atual.
+# Só lê a ajuda e o manual: nenhum comando do guia é executado, e a conferência roda sem rede.
+# Mantém uma única issue: abre, atualiza ou fecha. Nunca altera as fichas.
+on:
+  schedule:
+    - cron: "13 8 * * 1" # segundas, 08:13 UTC
+  workflow_dispatch: {}
+
+# Padrão restritivo: somente leitura. O job eleva apenas o necessário.
+permissions:
+  contents: read
+
+concurrency:
+  group: comandos
+  cancel-in-progress: false
+
+jobs:
+  comandos:
+    name: Conferir comandos
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write # abrir, atualizar e fechar a issue de comandos
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Sem versão fixa, de propósito: o objetivo é conferir o Kali como está hoje.
+      - name: Instalar as ferramentas em um Kali
+        run: |
+          python3 scripts/confere_comandos.py --pacotes > pacotes.txt
+          docker run --name preparo -v "$PWD:/guia:ro" -e DEBIAN_FRONTEND=noninteractive -e PIPX_BIN_DIR=/usr/local/bin \
+            kalilinux/kali-rolling bash -euo pipefail -c '
+              { read -r apt; read -r pipx; } < /guia/pacotes.txt
+              rm -f /etc/dpkg/dpkg.cfg.d/*exclude* # a imagem descarta os manuais
+              apt-get -qq update
+              existem=""
+              for p in $apt; do
+                if apt-cache show "$p" > /dev/null 2>&1; then existem="$existem $p"; fi # o que faltar vai para a issue
+              done
+              apt-get -qq install -y python3 man-db pipx $existem > /tmp/apt.log 2>&1 || { tail -40 /tmp/apt.log; exit 1; }
+              for p in $pipx; do pipx install "$p"; done'
+          docker commit preparo kali-guia > /dev/null
+
+      - name: Conferir sem rede
+        run: |
+          docker run --rm --network none -v "$PWD:/guia:ro" kali-guia \
+            python3 /guia/scripts/confere_comandos.py /guia/docs > corpo.md
+          cat corpo.md
+
+      - name: Abrir, atualizar ou fechar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create comandos --description "Comandos do guia que mudaram no Kali" --color 1a5fd6 --force
+          numero=$(gh issue list --label comandos --state open --json number --jq '.[0].number // empty')
+          if [ -s corpo.md ] && [ -n "$numero" ]; then
+            gh issue edit "$numero" --body-file corpo.md
+          elif [ -s corpo.md ]; then
+            gh issue create --title "Comandos a corrigir no guia" --label comandos --body-file corpo.md
+          elif [ -n "$numero" ]; then
+            gh issue close "$numero" --comment "Todos os comandos conferidos existem no Kali atual."
+          fi

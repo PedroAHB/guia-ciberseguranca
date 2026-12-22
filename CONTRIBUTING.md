@@ -100,6 +100,7 @@ Ao adotar um campo novo no modelo, atualize a lista `CAMPOS` do script.
 - Informe a **versão da ferramenta** sobre a qual o conteúdo foi escrito.
 - Ao conferir as versões de um capítulo, atualize `revisado: AAAA-MM-DD` no front matter; a data aparece no fim da página.
 - Toda segunda, o workflow `versoes.yml` lista em uma única issue as fichas com versão vencida. Uma ferramenta nova só precisa de configuração se o "Site oficial" não for o GitHub: acrescente a fonte em `FONTES`, em `scripts/confere_versoes.py`.
+- Toda segunda, o workflow `comandos.yml` instala as ferramentas em um Kali e lista em outra issue os programas e as opções das fichas que não existem mais. Ele só lê a ajuda e o manual. Se uma opção existir, mas a ajuda não a mostrar, confirme no código do projeto e acrescente em `SEM_AJUDA`, em `scripts/confere_comandos.py`.
 - Cite a **fonte oficial** (documentação, man page ou repositório do projeto) para comandos e parâmetros.
 - Nos comandos, escreva `<marcador>` onde o leitor deve pôr um valor, com nomes já usados no guia (`<alvo>`, `<rede>`, `<arquivo>`, `<wordlist>`). Use colchetes só quando fizerem parte da sintaxe.
 - Escreva em português, mantendo termos técnicos consagrados em inglês em *itálico*.
