@@ -197,7 +197,7 @@ show hosts
 
 **Prefira outra quando:** só precisar de e-mails e de uma coleta rápida: use o [theHarvester](#11-theharvester).
 
-**Atenção:** O modo ativo interage com a infraestrutura do alvo; exige escopo autorizado.
+**Atenção:** O modo ativo interage com a infraestrutura do alvo; exige escopo autorizado. No Kali, a primeira execução baixa dados extras (libpostal) e pede a senha do `sudo`.
 
 **Sintaxe e Comandos Principais:**
 
