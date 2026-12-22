@@ -2,7 +2,7 @@
 # Documentação: https://docs.github.com/pt/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 updates:
-  # Dependências Python do build do site (requirements.txt)
+  # Dependências Python do build do site (requirements.in e requirements.txt, este com hashes)
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -15,6 +15,13 @@ updates:
       include: "scope"
     labels:
       - "dependencies"
+    # Inclui as dependências indiretas, que também ficam fixadas. Tudo chega em um PR por semana.
+    allow:
+      - dependency-type: "all"
+    groups:
+      python:
+        patterns:
+          - "*"
     ignore:
       # MkDocs 2.x é uma reescrita incompatível com o Material for MkDocs e com os plugins atuais.
       # A migração do site segue outro caminho (Zensical); não aceitar 2.x automaticamente.

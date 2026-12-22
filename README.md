@@ -31,7 +31,7 @@ O guia é dividido em 11 capítulos, cada um cobrindo uma categoria de ferrament
 
 ## Rodando o site localmente
 
-Pré-requisitos: Python 3.11+ (exigido pelo `mkdocs-material` 9.8 e pelo `pymdown-extensions` 13.x).
+Pré-requisitos: Python 3.11.5+ (exigido pelo `pymdown-extensions` 14.x).
 
 ```bash
 python -m venv .venv
@@ -47,7 +47,7 @@ Depois, acesse `http://127.0.0.1:8000` no navegador. Qualquer alteração nos ar
 ### Ambiente isolado e dependências fixadas
 
 - Use sempre um ambiente virtual (`.venv/`, já ignorado pelo git) para não misturar as dependências do site com as do sistema ou do Kali.
-- As versões em `requirements.txt` são fixadas com `==`, de modo que todos (incluindo o deploy) constroem o site com exatamente as mesmas versões. Atualizações chegam por PRs do Dependabot.
+- O `requirements.txt` fixa a versão e o hash de todas as dependências, inclusive as indiretas. O `pip` recusa um pacote diferente do conferido, tanto no seu computador quanto no deploy. Atualizações chegam por PRs do Dependabot.
 
 ### Hooks de pre-commit
 

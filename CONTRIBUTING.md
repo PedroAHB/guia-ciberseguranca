@@ -11,7 +11,7 @@ Obrigado pelo interesse em melhorar o **Guia Cibersegurança**! Este documento d
 
 ## Ambiente local
 
-Pré-requisitos: Python 3.11+ e Git.
+Pré-requisitos: Python 3.11.5+ e Git.
 
 ```bash
 git clone https://github.com/PedroAHB/guia-ciberseguranca.git
@@ -159,7 +159,7 @@ Co-authored-by: Nome <email>
 
 ## Dependências e GitHub Actions
 
-- Dependências em `requirements.txt` ficam fixadas em versão exata (`==`). Atualize uma por PR.
+- As dependências diretas ficam em `requirements.in`, em versão exata (`==`). O `requirements.txt` é gerado a partir dele, com o hash de cada pacote: não o edite à mão. Depois de mudar o `requirements.in`, instale o `pip-tools` e rode `pip-compile --generate-hashes --strip-extras requirements.in`.
 - Workflows declaram `permissions:` mínimas e fixam actions pelo **SHA completo**, com a versão em comentário.
 - Evite `pull_request_target` e não interpole `${{ github.event.* }}` diretamente em `run:`.
 
