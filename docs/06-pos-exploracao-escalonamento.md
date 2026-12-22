@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para revisar permissões, credenciais e privilégios em Linux, Windows e Active Directory: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 6. Pós-Exploração e Escalonamento de Privilégios
@@ -19,7 +19,7 @@ Reúne ferramentas que mostram como permissões, configurações e credenciais p
 
 **Também úteis nesta categoria:** [NetExec](05-exploracao-servicos-bancos-dados.md#54-netexec-nxc), para avaliar credenciais e permissões em redes Windows e *Active Directory*.
 
-## 6.1 PEASS-ng (LinPEAS / WinPEAS) <span class="tool-version">build 2026-11-30</span> { #61-peas-suite-linpeas-winpeas data-toc-label="6.1 PEASS-ng" }
+## 6.1 PEASS-ng (LinPEAS / WinPEAS) <span class="tool-version">build 2026-12-21</span> { #61-peas-suite-linpeas-winpeas data-toc-label="6.1 PEASS-ng" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">windows</span> <span class="tool-tag">terminal</span>
 
@@ -159,7 +159,7 @@ sekurlsa::logonpasswords
 
 **Veja também:** [PEASS-ng](#61-peas-suite-linpeas-winpeas) (alternativa: procura credenciais expostas em arquivos) · [Hashcat](08-criptoanalise-senhas.md#81-hashcat) (complemento: avalia a força dos *hashes*) · [BloodHound](#63-bloodhound) (complemento: mostra relações de risco no domínio)
 
-## 6.3 BloodHound <span class="tool-version">v9.10.1</span> { #63-bloodhound data-toc-label="6.3 BloodHound" }
+## 6.3 BloodHound <span class="tool-version">v9.11.2</span> { #63-bloodhound data-toc-label="6.3 BloodHound" }
 
 <span class="tool-tag">active-directory</span> <span class="tool-tag">windows</span> <span class="tool-tag">interface-gráfica</span>
 

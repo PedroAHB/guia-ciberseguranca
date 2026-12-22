@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para encontrar vulnerabilidades e configurações inseguras em sistemas e servidores: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 3. Análise de Vulnerabilidades
@@ -171,7 +171,7 @@ sudo systemctl start nessusd
 
 **Veja também:** [Nuclei](#31-nuclei) (alternativa: verificações rápidas com modelos) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços da rede)
 
-## 3.3 OpenVAS (Greenbone Vulnerability Management) <span class="tool-version">GVM v26.43</span> { #33-openvas-greenbone-vulnerability-management data-toc-label="3.3 OpenVAS/GVM" }
+## 3.3 OpenVAS (Greenbone Vulnerability Management) <span class="tool-version">GVM v26.48</span> { #33-openvas-greenbone-vulnerability-management data-toc-label="3.3 OpenVAS/GVM" }
 
 <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">rede</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -331,7 +331,7 @@ nikto -h http://192.168.56.40 -Tuning 1,2,3 -Format txt -o relatorio_nikto.txt
 
 **Veja também:** [WPScan](04-seguranca-web-apis.md#45-wpscan) (alternativa: análise dedicada a WordPress) · [ZAP](04-seguranca-web-apis.md#42-zap-zed-attack-proxy) (alternativa: percorre e analisa a aplicação web) · [SSLyze](#35-sslyze) (complemento: confere a configuração TLS do servidor)
 
-## 3.5 SSLyze <span class="tool-version">v7.0.0</span> { #35-sslyze data-toc-label="3.5 SSLyze" }
+## 3.5 SSLyze <span class="tool-version">v7.0.1</span> { #35-sslyze data-toc-label="3.5 SSLyze" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 

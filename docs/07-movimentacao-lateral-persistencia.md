@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas de túneis, proxies e acesso remoto a redes internas: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 7. Movimentação Lateral e Persistência
@@ -18,7 +18,7 @@ Reúne ferramentas que criam túneis, usam *proxies* e dão acesso remoto a sist
 
 <!-- /gerado -->
 
-## 7.1 Chisel <span class="tool-version">v1.12.0</span> { #71-chisel data-toc-label="7.1 Chisel" }
+## 7.1 Chisel <span class="tool-version">v1.13.1</span> { #71-chisel data-toc-label="7.1 Chisel" }
 
 <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 

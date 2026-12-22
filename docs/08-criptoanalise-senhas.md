@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para avaliar a força de senhas a partir de hashes e gerar listas de palavras: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 8. Criptoanálise e Quebra de Senhas

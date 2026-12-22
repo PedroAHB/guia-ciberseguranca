@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para descobrir dispositivos, portas, serviços e sistemas em uma rede: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 2. Enumeração Ativa e Mapeamento de Rede

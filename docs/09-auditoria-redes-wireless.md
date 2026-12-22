@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para monitorar e avaliar redes Wi-Fi e dispositivos sem fio: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 9. Auditoria de Redes Sem Fio (Wireless/RF)

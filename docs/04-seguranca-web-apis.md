@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para analisar a segurança de sites, aplicações web e APIs: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 4. Segurança de Aplicações Web e APIs
@@ -23,7 +23,7 @@ Reúne ferramentas que analisam sites, aplicações web e APIs. Desenvolvedores 
 
 <!-- /gerado -->
 
-## 4.1 Burp Suite <span class="tool-version">v2026.11.3</span> { #41-burp-suite data-toc-label="4.1 Burp Suite" }
+## 4.1 Burp Suite <span class="tool-version">v2026.12.4</span> { #41-burp-suite data-toc-label="4.1 Burp Suite" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -166,7 +166,7 @@ zaproxy -cmd -quickurl https://staging.site.example -quickprogress -quickout rel
 
 **Veja também:** [Nikto](03-analise-vulnerabilidades.md#34-nikto) (alternativa: verifica só a configuração do servidor) · [ffuf](#44-ffuf-fuzz-faster-u-fool) (complemento: descobre conteúdo com listas de nomes) · [SQLmap](#43-sqlmap) (complemento: aprofunda a avaliação de injeção de SQL)
 
-## 4.3 SQLmap <span class="tool-version">v1.10.11</span> { #43-sqlmap data-toc-label="4.3 SQLmap" }
+## 4.3 SQLmap <span class="tool-version">v1.10.12</span> { #43-sqlmap data-toc-label="4.3 SQLmap" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -360,7 +360,7 @@ wpscan --url http://192.168.56.45 --enumerate vp,vt --format cli
 
 **Veja também:** [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (alternativa: verificações com modelos prontos) · [Nikto](03-analise-vulnerabilidades.md#34-nikto) (complemento: confere a configuração do servidor web)
 
-## 4.6 mitmproxy <span class="tool-version">v12.3.1</span> { #46-mitmproxy data-toc-label="4.6 mitmproxy" }
+## 4.6 mitmproxy <span class="tool-version">v12.3.2</span> { #46-mitmproxy data-toc-label="4.6 mitmproxy" }
 
 <span class="tool-tag">web</span> <span class="tool-tag">tráfego</span> <span class="tool-tag">terminal</span> <span class="tool-tag">interface-gráfica</span>
 

@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas de OSINT para reunir informações públicas sobre domínios, e-mails e organizações: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 1. Reconhecimento Passivo e OSINT
@@ -231,7 +231,7 @@ amass subs -names -d site.example
 
 **Veja também:** [SpiderFoot](#15-spiderfoot) (alternativa: pesquisa automática em muitas fontes) · [Nmap](02-enumeracao-mapeamento-rede.md#21-nmap-network-mapper) (complemento: mostra portas e serviços) · [DNSRecon](#16-dnsrecon) (complemento: detalha os registros DNS)
 
-## 1.4 Maltego <span class="tool-version">v4.14.1</span> { #14-maltego data-toc-label="1.4 Maltego" }
+## 1.4 Maltego <span class="tool-version">v4.15.0</span> { #14-maltego data-toc-label="1.4 Maltego" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">interface-gráfica</span>
 
@@ -387,7 +387,7 @@ spiderfoot -l 127.0.0.1:5001
 
 **Veja também:** [Maltego](#14-maltego) (alternativa: exploração visual em grafo) · [theHarvester](#11-theharvester) (alternativa: coleta rápida no terminal) · [Amass](#13-owasp-amass) (complemento: inventário profundo de subdomínios)
 
-## 1.6 DNSRecon <span class="tool-version">v1.6.3</span> { #16-dnsrecon data-toc-label="1.6 DNSRecon" }
+## 1.6 DNSRecon <span class="tool-version">v1.7.0</span> { #16-dnsrecon data-toc-label="1.6 DNSRecon" }
 
 <span class="tool-tag">osint</span> <span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>
 

@@ -1,6 +1,6 @@
 ---
 description: "Ferramentas para encontrar problemas de segurança em código, contêineres e infraestrutura: para que servem e quando usar cada uma."
-revisado: 2026-11-30
+revisado: 2026-12-22
 ---
 
 # 11. DevSecOps e Automação de Segurança
@@ -20,7 +20,7 @@ Reúne ferramentas que encontram problemas de segurança em código, contêinere
 
 <!-- /gerado -->
 
-## 11.1 Trivy <span class="tool-version">v0.76.2</span> { #111-trivy data-toc-label="11.1 Trivy" }
+## 11.1 Trivy <span class="tool-version">v0.77.0</span> { #111-trivy data-toc-label="11.1 Trivy" }
 
 <span class="tool-tag">contêineres</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -101,7 +101,7 @@ trivy image --exit-code 1 --severity CRITICAL,HIGH minha-imagem:teste
 
 **Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Nuclei](03-analise-vulnerabilidades.md#31-nuclei) (complemento: verifica aplicações em execução)
 
-## 11.2 Checkov <span class="tool-version">v3.4.12</span> { #112-checkov data-toc-label="11.2 Checkov" }
+## 11.2 Checkov <span class="tool-version">v3.4.15</span> { #112-checkov data-toc-label="11.2 Checkov" }
 
 <span class="tool-tag">código</span> <span class="tool-tag">contêineres</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -182,7 +182,7 @@ checkov -d ./infraestrutura_terraform --compact
 
 **Veja também:** [Semgrep](#113-semgrep) (complemento: encontra falhas no código-fonte) · [Nessus](03-analise-vulnerabilidades.md#32-nessus) (complemento: confere conformidade de sistemas em operação)
 
-## 11.3 Semgrep <span class="tool-version">v1.187.0</span> { #113-semgrep data-toc-label="11.3 Semgrep" }
+## 11.3 Semgrep <span class="tool-version">v1.190.0</span> { #113-semgrep data-toc-label="11.3 Semgrep" }
 
 <span class="tool-tag">código</span> <span class="tool-tag">vulnerabilidades</span> <span class="tool-tag">terminal</span> <span class="tool-tag">automação</span>
 
@@ -294,11 +294,11 @@ jobs:
 
       - name: Analisar código com Semgrep
         run: |
-          pipx install semgrep==1.187.0
+          pipx install semgrep==1.190.0
           semgrep scan --error --config p/python --config p/owasp-top-ten
 
       - name: Auditar IaC com Checkov
-        uses: bridgecrewio/checkov-action@6af769058023f4615614ef5304e7c909e8937bda # v12.3148.0
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12.3151.0
         with:
           directory: infraestrutura_terraform
           framework: terraform
@@ -316,6 +316,6 @@ jobs:
 ```
 
 !!! note "Mantenha as versões atualizadas"
-    As *actions* estão fixadas pelo SHA do *commit* e o Semgrep, pela versão, conferidos em novembro de 2026. Use uma ferramenta de atualização, como o Dependabot, para receber as correções.
+    As *actions* estão fixadas pelo SHA do *commit* e o Semgrep, pela versão, conferidos em dezembro de 2026. Use uma ferramenta de atualização, como o Dependabot, para receber as correções.
 
 </details>
