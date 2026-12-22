@@ -52,10 +52,10 @@ Ao criar uma página nova, adicione-a ao `nav:` do `mkdocs.yml`.
 
 Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 
-1. Título `## N.M Nome <span class="tool-version">versão</span> { #id-estável data-toc-label="N.M Nome" }`. O rótulo mantém a versão fora do sumário
+1. Título `## N.M Nome <span class="tool-version">versão</span> { #id-estável data-toc-label="N.M Nome curto" }`. O nome curto aparece no sumário e em todos os links para a ficha
 2. Etiquetas, de 2 a 4, com ao menos uma de assunto e uma de forma de uso: `<span class="tool-tag">rede</span> <span class="tool-tag">terminal</span>`
-3. `**Para que serve:**`, uma frase de até 20 palavras, começando por verbo, igual à do índice
-4. Tabela `Ficha rápida`, com Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
+3. `**Para que serve:**`, uma frase de até 20 palavras, começando por verbo
+4. Tabela `Ficha rápida`, com Destaca-se em, Interface, Licença, Sistemas, No Kali, Site oficial e Documentação, nessa ordem. Use só fontes oficiais e escreva "não confirmado" quando não houver fonte
 5. Quadro `!!! info "Instalação avulsa: não vem por padrão no Kali"`, com passos numerados e fontes, **só** para ferramentas fora do conjunto `kali-linux-default`
 6. Bloco recolhível `??? info "Como funciona"`, com a descrição técnica em 2 ou 3 parágrafos
 7. `Principais Funcionalidades`, em tabela `Função` / `Para que é útil`, sem detalhar como executar
@@ -67,7 +67,7 @@ Cada ferramenta é uma ficha com os mesmos campos, nesta ordem:
 
 O capítulo só tem fichas numeradas. Um exemplo que reúna várias ferramentas fica no fim, recolhido, depois de uma linha `---`.
 
-As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "Etiquetas" do índice:
+As etiquetas usam um vocabulário fechado, de até 15:
 
 | Tipo | Etiquetas |
 | ---- | --------- |
@@ -76,7 +76,15 @@ As etiquetas usam um vocabulário fechado, de até 15, e se repetem na coluna "E
 
 Para mudar o vocabulário, atualize esta tabela e as constantes `ASSUNTO` e `FORMA` do script.
 
-A ferramenta também precisa de uma linha na tabela de abertura do capítulo, com o nome ligado à ficha, os mesmos "Para que serve", Interface e Licença da ficha e a coluna "No Kali" preenchida. Inclua-a também no cartão da categoria, na home, e no [índice de ferramentas](docs/indice-ferramentas.md), em ordem alfabética, e em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md). Se for de instalação avulsa, marque-a com um asterisco nesses três lugares e acrescente-a à seção "Instalação das ferramentas". Outros quadros de aviso são opcionais.
+### Páginas geradas
+
+As tabelas de abertura dos capítulos, o [índice](docs/indice-ferramentas.md), os cartões, os totais e a lista de instalação da home saem das fichas. **Não edite o que está entre `<!-- gerado: … -->` e `<!-- /gerado -->`.** Depois de criar ou mudar uma ficha, rode:
+
+```bash
+python scripts/gera_paginas.py
+```
+
+À mão, só falta citar a ferramenta em ao menos uma linha de [Qual ferramenta usar?](docs/qual-ferramenta.md), com um asterisco (`\*`) se for de instalação avulsa. Outros quadros de aviso são opcionais.
 
 O build check confere esse formato em cada PR. Para rodar localmente:
 

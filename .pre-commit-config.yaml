@@ -10,3 +10,13 @@ repos:
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
     hooks:
       - id: gitleaks
+
+  # Atualiza tabelas, índice e home quando uma ficha muda. Se algo mudar, o commit para: revise e adicione.
+  - repo: local
+    hooks:
+      - id: gera-paginas
+        name: Gerar páginas a partir das fichas
+        entry: python scripts/gera_paginas.py
+        language: system
+        files: ^docs/.*\.md$
+        pass_filenames: false

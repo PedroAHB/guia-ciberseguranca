@@ -35,6 +35,11 @@ jobs:
       - name: Conferir o formato das fichas
         run: python scripts/check_fichas.py
 
+      - name: Conferir as páginas geradas a partir das fichas
+        run: |
+          python -m unittest discover scripts
+          python scripts/gera_paginas.py --check
+
       - name: Instalar bibliotecas de sistema (cairo para os cards sociais)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcairo2
 

@@ -4,11 +4,11 @@ Uso: python scripts/check_fichas.py [pasta_docs]
 
 Regras, por ferramenta (seções "## N.M Nome <selo da versão> { #NM-id data-toc-label }"):
   - título com a versão em <span class="tool-version">, id estável, sem repetição na página, e
-    data-toc-label igual a "N.M Nome", para o sumário mostrar só o nome;
+    data-toc-label "N.M Nome curto", usado no sumário e em todos os links para a ficha;
   - logo abaixo do título, de 2 a 4 etiquetas do vocabulário, com ao menos uma de assunto e uma de
-    forma de uso, iguais às do índice de A a Z;
-  - em seguida, "Para que serve" (até 25 palavras, igual ao índice), a ficha rápida com os campos de
-    FICHA_RAPIDA na ordem e "No Kali" coerente com a tabela do capítulo, os quadros de instalação ou aviso,
+    forma de uso;
+  - em seguida, "Para que serve" (até 20 palavras), a ficha rápida com os campos de FICHA_RAPIDA na ordem
+    e "No Kali" coerente com o quadro de instalação, os quadros de instalação ou aviso,
     quando houver, e o bloco recolhível "Como funciona", de 2 ou 3 parágrafos;
   - "Principais Funcionalidades" em tabela de duas colunas, e "Prefira outra quando" com um link para
     outra ficha;
@@ -17,17 +17,11 @@ Regras, por ferramenta (seções "## N.M Nome <selo da versão> { #NM-id data-to
   - "Veja também" no fim da ficha, com 2 ou 3 links para outras fichas, cada um marcado como alternativa ou
     complemento e com até 8 palavras, sem repetir a de "Prefira outra quando";
   - campos obrigatórios presentes uma vez e na ordem de CAMPOS;
-  - uma linha na tabela de abertura do capítulo, com as colunas de COLUNAS, o nome ligado à ficha e os
-    mesmos valores de "Para que serve", Interface e Licença da ficha;
   - "Atenção", opcional, logo depois de "Prefira outra quando";
-  - "Instalação avulsa" na tabela se, e somente se, a ficha tem o quadro de instalação,
-    com o link apontando para a própria ficha;
   - o quadro de instalação tem passos numerados e pelo menos uma fonte.
 O front matter de cada capítulo precisa de "revisado: AAAA-MM-DD", a data da última conferência das versões.
-Na home, os cartões de "Categorias" precisam listar todas as fichas, uma vez cada, e a lista de
-instalação avulsa e os totais precisam bater com os capítulos. O índice de A a Z precisa listar todas
-as fichas, uma vez cada, em ordem alfabética e com os mesmos asteriscos. Na página "Qual ferramenta usar?", cada ficha precisa
-aparecer ao menos uma vez, com de uma a três ferramentas por linha.
+Na página "Qual ferramenta usar?", cada ficha precisa aparecer ao menos uma vez, com de uma a três ferramentas
+por linha. As tabelas dos capítulos, o índice e as listas da home saem das fichas: veja gera_paginas.py.
 
 Ao adotar um campo novo no modelo de ficha, acrescente-o em CAMPOS.
 """
@@ -56,10 +50,9 @@ FORMA = {"terminal", "interface-gráfica", "automação"}
 ETIQUETA = re.compile(r'<span class="tool-tag">([^<]+)</span>')
 QUADRO = '!!! info "Instalação avulsa: não vem por padrão no Kali"'
 COLUNAS = ["Ferramenta", "Para que serve", "Destaca-se em", "Interface", "Licença", "No Kali"]
-FICHA_RAPIDA = ["Interface", "Licença", "Sistemas", "No Kali", "Site oficial", "Documentação"]
+FICHA_RAPIDA = ["Destaca-se em", "Interface", "Licença", "Sistemas", "No Kali", "Site oficial", "Documentação"]
 DETALHE = '??? info "Como funciona"'
 JA_VEM = "Já vem instalada"
-AVULSA = re.compile(r"^\[Instalação avulsa\]\(#([^)]+)\)$")
 TITULO = re.compile(
     r'^(\d+)\.(\d+) (.+?) <span class="tool-version">([^<]+)</span> \{ #([a-z0-9-]+) data-toc-label="([^"]+)" \}$'
 )
@@ -96,9 +89,8 @@ def ler_etiquetas(onde: str, linha: str) -> list[str]:
     return tags
 
 
-# {(arquivo, âncora): ...} das fichas, para comparar com o índice.
-etiquetas: dict[tuple[str, str], list[str]] = {}
-utilidades: dict[tuple[str, str], str] = {}
+nomes: dict[str, str] = {}  # {âncora: nome curto}
+# {(arquivo, âncora): destino} das fichas.
 alternativas: dict[tuple[str, str], tuple[str, str]] = {}
 vejas: dict[tuple[str, str], list[tuple[str, str]]] = {}
 VEJA = re.compile(r"\[[^\]]+\]\(([^)#]*)#([^)]+)\) \((?:alternativa|complemento): ([^()]+)\)")
@@ -113,29 +105,7 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
         datetime.date.fromisoformat(m_rev.group(1) if m_rev else "")
     except ValueError:
         erro(arquivo.name, 'front matter sem "revisado: AAAA-MM-DD" válido')
-    abertura, *secoes = re.split(r"(?m)^## ", texto)
-
-    tabela = [l for l in abertura.splitlines() if l.startswith("|")]
-    linhas: list[list[str]] = []
-    if len(tabela) < 3:
-        erro(arquivo.name, "tabela comparativa ausente")
-    else:
-        cabecalho = celulas(tabela[0])
-        if cabecalho != COLUNAS:
-            erro(arquivo.name, f"a tabela deve ter as colunas {COLUNAS}")
-        for l in tabela[2:]:
-            c = celulas(l)
-            if len(c) != len(cabecalho) or not all(c):
-                erro(arquivo.name, f"linha da tabela incompleta: {c[0]}")
-            linhas.append(c)
-
-    avulsas_tabela: set[str] = set()
-    for c in linhas:
-        m = AVULSA.match(c[-1])
-        if m:
-            avulsas_tabela.add(m.group(1))
-        elif c[-1] != JA_VEM:
-            erro(arquivo.name, f'"No Kali" inválido em {c[0]}: {c[-1]!r}')
+    _, *secoes = re.split(r"(?m)^## ", texto)
 
     fichas = 0
     ids: set[str] = set()
@@ -152,23 +122,23 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             continue
         if (int(m.group(1)), int(m.group(2))) != (capitulo, fichas):
             erro(onde, f"numeração esperada {capitulo}.{fichas}")
-        if m.group(6) != f"{numero} {m.group(3)}":
-            erro(onde, f'data-toc-label deve ser "{numero} {m.group(3)}"')
         ancora = m.group(5)
+        if not m.group(6).startswith(numero + " "):
+            erro(onde, f'data-toc-label deve começar com "{numero} "')
+        nomes[ancora] = m.group(6).removeprefix(numero + " ")
         if ancora in ids:
             erro(onde, f"id repetido: {ancora}")
         ids.add(ancora)
 
         limpo = sem_codigo(corpo)
         primeira, _, resto = limpo.lstrip().partition("\n")
-        etiquetas[(arquivo.name, ancora)] = ler_etiquetas(onde, primeira.strip())
+        ler_etiquetas(onde, primeira.strip())
         linha_uso, _, resto = resto.lstrip().partition("\n")
         uso = linha_uso.strip().removeprefix("**Para que serve:** ")
-        utilidades[(arquivo.name, ancora)] = uso
         if uso == linha_uso.strip():
             erro(onde, '"Para que serve" deve vir logo abaixo das etiquetas')
-        elif len(re.findall(r"[\w-]+", uso)) > 25:
-            erro(onde, '"Para que serve" com mais de 25 palavras')
+        elif len(re.findall(r"[\w-]+", uso)) > 20:
+            erro(onde, '"Para que serve" com mais de 20 palavras')
         rapida, _, resto = resto.lstrip().partition("\n\n")
         linhas_rapida = [celulas(l) for l in rapida.splitlines()]
         if [c[0] for c in linhas_rapida[2:]] != FICHA_RAPIDA or linhas_rapida[0][0] != "Ficha rápida":
@@ -181,16 +151,9 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             for campo in ("Site oficial", "Documentação"):
                 if not re.fullmatch(r"\[[^\]]+\]\(https://[^)\s]+\)", valores[campo]):
                     erro(onde, f"ficha rápida: {campo} deve ser um único link https")
-            esperado = "Instalação avulsa (" if ancora in avulsas_tabela else JA_VEM + " ("
+            esperado = "Instalação avulsa (" if QUADRO in limpo else JA_VEM + " ("
             if not valores["No Kali"].startswith(esperado):
-                erro(onde, '"No Kali" da ficha rápida diferente da tabela do capítulo')
-            linha = linhas[fichas - 1] if fichas <= len(linhas) else []
-            if len(linha) == len(COLUNAS):
-                m_nome = re.fullmatch(r"\[([^\]]+)\]\(#([^)]+)\)", linha[0])
-                if not m_nome or m_nome.group(2) != ancora:
-                    erro(onde, f"o nome na tabela deve ser um link para #{ancora}")
-                if [linha[1], linha[3], linha[4]] != [uso, valores["Interface"], valores["Licença"]]:
-                    erro(onde, "Para que serve, Interface ou Licença da tabela diferentes da ficha")
+                erro(onde, '"No Kali" da ficha rápida não combina com o quadro de instalação')
         if "**Atenção:**" in corpo and not re.search(r"(?m)^\*\*Prefira outra quando:\*\* .+\n\n\*\*Atenção:\*\* .+\.\n\n\*\*Sintaxe", corpo):
             erro(onde, '"Atenção" deve vir logo depois de "Prefira outra quando"')
         detalhe = re.findall(r"(?m)^" + re.escape(DETALHE) + r"\n\n((?:    [^\n]+\n|\n)+)", corpo)
@@ -262,75 +225,15 @@ def verificar_capitulo(arquivo: pathlib.Path) -> tuple[set[tuple[str, str]], int
             if not re.search(r"Fontes?: .*\]\(https://", quadro):
                 erro(onde, "quadro de instalação sem fonte")
 
-    if len(linhas) != fichas:
-        erro(arquivo.name, f"{len(linhas)} linhas na tabela para {fichas} fichas")
-    for a in sorted(avulsas_tabela - avulsas_fichas):
-        erro(arquivo.name, f"#{a} está como avulsa na tabela, mas a ficha não tem o quadro de instalação")
-    for a in sorted(avulsas_fichas - avulsas_tabela):
-        erro(arquivo.name, f"#{a} tem quadro de instalação, mas não está como avulsa na tabela")
     return {(arquivo.name, i) for i in ids}, fichas, {a: arquivo.name for a in avulsas_fichas}
 
 
-def verificar_home(home: pathlib.Path, fichas: set[tuple[str, str]], total: int, avulsas: dict[str, str]) -> None:
-    texto = home.read_text(encoding="utf-8")
-    if "## Categorias" not in texto:
-        erro(home.name, 'seção "Categorias" ausente')
-    else:
-        cartoes = texto.split("## Categorias", 1)[1].split("\n## ", 1)[0]
-        achados = re.findall(r"\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)?", cartoes)
-        links = [(f, a) for f, a, _ in achados]
-        if set(links) != fichas:
-            erro(home.name, f"cartões diferentes das fichas: {sorted(set(links) ^ fichas)}")
-        if len(links) != len(set(links)):
-            erro(home.name, "ferramenta repetida nos cartões")
-        marcadas = {a: f for f, a, asterisco in achados if asterisco}
-        if marcadas != avulsas:
-            erro(home.name, f"asteriscos diferentes da instalação avulsa: {sorted(set(marcadas) ^ set(avulsas))}")
-    if "## Instalação das ferramentas" not in texto:
-        erro(home.name, 'seção "Instalação das ferramentas" ausente')
-        return
-    secao = texto.split("## Instalação das ferramentas", 1)[1].split("\n## ", 1)[0]
-    listadas = {a: f for f, a in re.findall(r"^\| \[[^\]]+\]\(([^)#]+)#([^)]+)\)", secao, re.M)}
-    if listadas != avulsas:
-        diferenca = sorted(set(listadas.items()) ^ set(avulsas.items()))
-        erro(home.name, f"lista de instalação avulsa diferente dos capítulos: {diferenca}")
-    m = re.search(r"Das (\d+) ferramentas do guia, (\d+) já vêm .*?As outras (\d+) ", secao, re.S)
-    esperado = (total, total - len(avulsas), len(avulsas))
-    if not m or tuple(map(int, m.groups())) != esperado:
-        erro(home.name, f"totais da seção de instalação não batem; esperado {esperado}")
-
-
-def verificar_indice(indice: pathlib.Path, fichas: set[tuple[str, str]], avulsas: dict[str, str]) -> None:
-    if not indice.is_file():
-        erro(indice.name, "página ausente")
-        return
-    linha = re.compile(r"^\| \[([^\]]+)\]\(([0-9][^)#]*\.md)#([^)]+)\)(\\\*)? \| \[[^\]]+\]\(([^)#]+)\) \| (.+?) \| (.+?) \|$")
-    achados = []
-    for l in indice.read_text(encoding="utf-8").splitlines():
-        if not l.startswith("| ["):
-            continue
-        m = linha.match(l)
-        if not m:
-            erro(indice.name, f"linha fora do padrão: {l}")
-            continue
-        nome, arquivo, ancora, _, categoria, uso, tags = m.groups()
-        if uso != utilidades.get((arquivo, ancora)):
-            erro(indice.name, f'{nome}: "Para que serve" diferente do da ficha')
-        if ETIQUETA.findall(tags) != etiquetas.get((arquivo, ancora)):
-            erro(indice.name, f"{nome}: etiquetas diferentes das da ficha")
-        if arquivo != categoria:
-            erro(indice.name, f"{nome}: a ferramenta e a categoria apontam para capítulos diferentes")
-        if len(re.findall(r"[\w-]+", uso)) > 20:
-            erro(indice.name, f'{nome}: "Para que serve" com mais de 20 palavras')
-        achados.append(m)
-    links = [(m.group(2), m.group(3)) for m in achados]
-    if set(links) != fichas or len(links) != len(set(links)):
-        erro(indice.name, f"linhas diferentes das fichas: {sorted(set(links) ^ fichas)}")
-    if {m.group(3): m.group(2) for m in achados if m.group(4)} != avulsas:
-        erro(indice.name, "asteriscos diferentes da instalação avulsa")
-    nomes = [m.group(1).lower() for m in achados]
-    if nomes != sorted(nomes):
-        erro(indice.name, "linhas fora de ordem alfabética")
+def verificar_nomes(docs: pathlib.Path) -> None:
+    """Todo link para uma ficha usa o nome curto dela, o mesmo do sumário."""
+    for pagina in sorted(docs.glob("*.md")):
+        for texto, ancora in re.findall(r"\[([^\]]+)\]\((?:[^)#\s]*\.md)?#(\d+-[a-z0-9-]+)\)", pagina.read_text(encoding="utf-8")):
+            if ancora in nomes and texto not in (nomes[ancora], "Instalação avulsa"):
+                erro(pagina.name, f'link para #{ancora} com o texto "{texto}"; use "{nomes[ancora]}"')
 
 
 def verificar_necessidades(pagina: pathlib.Path, fichas: set[tuple[str, str]], avulsas: dict[str, str]) -> None:
@@ -376,8 +279,7 @@ def main() -> int:
         erro(arq, f'"Veja também" aponta para ficha inexistente: #{ancora}')
     for arq, ancora in sorted(todas - recebidos):
         erro(arq, f'#{ancora} não recebe nenhum link de "Veja também"')
-    verificar_home(docs / "index.md", todas, total, avulsas)
-    verificar_indice(docs / "indice-ferramentas.md", todas, avulsas)
+    verificar_nomes(docs)
     verificar_necessidades(docs / "qual-ferramenta.md", todas, avulsas)
     for e in erros:
         print(f"FALHA {e}")
