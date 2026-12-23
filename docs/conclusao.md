@@ -16,5 +16,5 @@ Este guia constitui um documento vivo, sujeito a atualizações contínuas à me
 
 <picture>
   <source type="image/avif" srcset="../assets/img/aviso-1024.avif 1024w, ../assets/img/aviso-2048.avif 2048w" sizes="(max-width: 960px) 100vw, 920px">
-  <img src="../assets/img/aviso.webp" width="2048" height="778" alt="Utilize esse guia com sabedoria e apenas em ambientes controlados" loading="lazy" decoding="async">
+  <img src="../assets/img/aviso.webp" width="2048" height="756" alt="Utilize esse guia com sabedoria e apenas em ambientes controlados" loading="lazy" decoding="async">
 </picture>
